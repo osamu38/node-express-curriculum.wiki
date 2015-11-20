@@ -1,23 +1,30 @@
 # Node.jsを始めてみよう
 
+## 目次
+
   1. Node.jsを導入しよう
   1. Expressを導入しよう
   1. Socket.IOを使って双方向通信を楽しんでみよう
 
 ## Node.jsを導入しよう
 
-```
+```JavaScript
 $ brew install nvm (nvmのinstall)
 $ vi .bash_profile (.bash_profileファイルを作成し、viで編集)
+```
 
+```
 # nvm設定
 [[ -s ~/.nvm/nvm.sh ]] && . ~/.nvm/nvm.sh
 nvm use default
 npm_dir=${NVM_PATH}_modules
 export NODE_PATH=$npm_dir
 
+```
+
 ↑を.bash_profileにコピペ
 
+```
 $ source ~/.bash_profile (.bash_profileを適用)
 $ nvm ls-remote (Node.jsのバージョンを一覧で表示)
 
