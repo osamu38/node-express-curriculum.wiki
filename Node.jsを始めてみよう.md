@@ -40,7 +40,7 @@ $ nvm alias default v5.0.0 (defaultで使用するNode.jsを設定)
 $ nvm use v5.0.0 (v5.0.0のNode.jsを使用)
 ```
 
-## Expressを導入しよう！
+## Expressを導入しよう
 
 ```
 $ cd 任意のディレクトリ (任意のディレクトリに移動)
