@@ -48,4 +48,4 @@
   <dd>双方向通信を実装するためのnode_modules。他の言語に比べてとても簡単に導入出来るため、この機能目当てにNode.jsを採用するプロジェクトも多い。</dd>
 </dl>
 
-[Node.jsを始めてみよう](Node.jsを始めてみよう)
+<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86" target="_blank">Node.jsを使ってみよう</a>
