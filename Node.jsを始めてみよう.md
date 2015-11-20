@@ -99,6 +99,18 @@ io.on('connection', function(socket) {
 });
 ```
 
+#### スマートフォンと連動させてアラートを表示させてみよう
+
+スマートフォンでPCに接続しているWifiと同じWifiに接続し、PCのシステム環境設定から
+
 ![](https://raw.githubusercontent.com/osamu38/node-express-socketio-sample/master/images/system.png)
+
+ネットワークを選択し
+
 ![](https://raw.githubusercontent.com/osamu38/node-express-socketio-sample/master/images/network.png)
+
+IPアドレス（192.168.1.5 みたいなやつ）に:3000を加えたURLにスマートフォンからアクセス！
+
+そのあとはRequestボタンを押して双方向通信を体感してください。
+
 <a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E9%80%A3%E6%90%BA%E3%81%95%E3%81%9B%E3%81%9D%E3%81%86" target="_blank">Node.jsとデータベースを連携させそう</a>
