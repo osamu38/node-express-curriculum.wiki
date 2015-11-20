@@ -43,7 +43,7 @@
   <dt>.bash_profile</dt>
   <dd>.bash_profileはTerminalを起動時に.bash_profileに記述されているShellScriptを実行してくれる。nvmはターミナル起動時だとpathが通っていないので使えないが、.bash_profileに記述するばいける。便利。</dd>
   <dt>Express</dt>
-  <dd>Node.js Web Application Framework。大した機能はないが、導入が非常に簡単でわかりやすい。おそらくNode.jsで一番使われているFramework。</dd>
+  <dd>Node.js Web Application Framework。大した機能はないが、導入が非常に簡単でわかりやすい。おそらくNode.jsで一番使われているFramework。このカリキュラムではExpressを使用する。</dd>
   <dt>Socket.IO</dt>
   <dd>双方向通信を実装するためのnode_modules。他の言語に比べてとても簡単に導入出来るため、この機能目当てにNode.jsを採用するプロジェクトも多い。</dd>
 </dl>
