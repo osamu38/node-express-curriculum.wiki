@@ -90,9 +90,6 @@ var socketIO = require('socket.io');
 var io = socketIO.listen(server);
 
 io.on('connection', function(socket) {
-    socket.on('disconnect', function() {
-        console.log('user disconnected.');
-    });
     socket.on('request', function() {
         socket.broadcast.emit('response');
     });
