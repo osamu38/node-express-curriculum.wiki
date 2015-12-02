@@ -32,12 +32,12 @@ $ nvm ls-remote (Node.jsのバージョンを一覧で表示)
 　v0.1.15
 　:
 　:
-　v4.2.2
 　v5.0.0
+　v5.1.0
 
-$ nvm install v5.0.0 (v5.0.0のNode.jsをinstall)
-$ nvm alias default v5.0.0 (defaultで使用するNode.jsを設定)
-$ nvm use v5.0.0 (v5.0.0のNode.jsを使用)
+$ nvm install v5.1.0 (v5.1.0のNode.jsをinstall)
+$ nvm alias default v5.1.0 (defaultで使用するNode.jsを設定)
+$ nvm use v5.1.0 (v5.1.0のNode.jsを使用)
 ```
 
 ## Expressを導入しよう
@@ -49,7 +49,7 @@ $ cd node-test (node-testに移動)
 $ npm install -g express-generator (グローバルでexpress-generatorを導入)
 $ express -e (expressのゴーストアプリを作成)
 $ cd . && npm install (必要なnode_modulesをinstall)
-$ DEBUG=node:* ./bin/www (アプリを立ち上げ)
+$ DEBUG=node-test:* npm start (アプリを立ち上げ)
 ```
 
 localhost:3000にアクセスしてExpressが表示されていればおkです。
