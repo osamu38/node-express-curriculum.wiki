@@ -16,3 +16,7 @@ $ nodemon [your node app] (あなたが最初にmkdirで作ったディレクト
 ```
 
 実は<a href="http://gulpjs.com/" target="_blank">gulp</a>というNode.js製のタスクランナーを導入すると、ソースコードを保存した際にサーバーを再起動させ、その後ブラウザを自動でリロードをすることも可能です。もし興味があれば<a href="https://github.com/nabeliwo" target="_blank">なべちゃん</a>が書いた記事、<a href="http://engineer.blue-corporation.jp/dev/gulp-nodemon-browser-sync/" target="_blank">gulpでnodemonとbrowser-syncを使ってサーバーの再起動からのブラウザ更新(ライブリロード)をする</a>を参考にしてみてください。
+
+#### MySQLを立ち上げよう
+
+話が横道に逸れてしまいましたが、MySQLを導入したいと思います。既にMySQLかMAMPをinstallしている人は導入を省いてください。
