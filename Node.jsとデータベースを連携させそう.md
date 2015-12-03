@@ -14,3 +14,5 @@ Node.jsで開発する際にサーバーサイドのソースを更新すると�
 $ npm install -g nodemon (nodemonをグローバルインストール)
 $ nodemon [your node app] (あなたが最初にmkdirで作ったディレクトリを監視)
 ```
+
+実は<a href="http://gulpjs.com/" target="_blank">gulp</a>というNode.js製のタスクランナーを導入すると、ソースコードを保存した際にブラウザ側で再起動をすることも可能です。もし興味があれば<a href="https://github.com/nabeliwo" target="_blank">なべちゃん</a>が書いた記事、<a href="http://engineer.blue-corporation.jp/dev/gulp-nodemon-browser-sync/" target="_blank">gulpでnodemonとbrowser-syncを使ってサーバーの再起動からのブラウザ更新(ライブリロード)をする</a>を参考にしてみてください。
