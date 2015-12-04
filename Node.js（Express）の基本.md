@@ -95,6 +95,27 @@ res.render('index', { title: 'Express' });
 
 ちなみに今回は<a href="http://www.embeddedjs.com/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
 
+#### app.js（サーバーサイド）
+
+app.jsはExpressの設定周りを担っています。ここでは書ききれないほど色々なことをしています。例えば、使用するtemplate engineの定義などもここでやっています。
+
+#### package.json（サーバーサイドとクライアントサイド）
+
+アプリケーションで使うnpmモジュールの管理をしています。なのでアプリケーションを作る上で必要なmoduleがあれば必ずここに記述しなければいけません。でも毎回`npm install`するたびにpackage.jsonに記述するのは非常に手間です。
+なので`npm install`するときは`--save`もしくは`--save-dev`オプションを追加してみてください。
+
+`--save`を追加するとpackage.jsonの`"dependencies"`に`npm install`したタイミングでmoduleを記述してくれます。
+
+`--save-dev`を追加するとpackage.jsonの`"devDependencies"`に`npm install`したタイミングでmoduleを記述してくれます。
+
+`"dependencies"`と`"devDependencies"`はどのような違いがあるかと言うと、`"dependencies"`は本番でも使うmodule、`"devDependencies"`は開発環境のときにしか使わないmoduleです。
+
+例）
+```
+$ npm install --save mysql (mysqlは本番でも使うmoduleなので--save)
+$ npm install --save-dev gulp (gulpは開発環境にしか使わないmoduleなので--save-dev)
+```
+
 ## Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
 Node.jsで開発する際にサーバーサイドのソースを更新するとその度に`control + c`でサーバーを停止させ、`DEBUG=node-test:* npm start`でサーバーを起動するのは非常に面倒です。なのでソースコードを保存した際に、自動で再起動をかけてくれるmodule、<a href="https://github.com/remy/nodemon" target="_blank">nodemon</a>を導入しましょう。
