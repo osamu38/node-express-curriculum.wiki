@@ -52,7 +52,11 @@ $ cd . && npm install (必要なnode_modulesをinstall)
 $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 ```
 
-localhost:3000にアクセスしてExpressが表示されていればおkです。
+ブラウザからlocalhost:3000にアクセスして
+
+![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
+
+このように表示されていればおkです。
 
 ## Socket.IOを使って双方向通信を楽しんでみよう
 
