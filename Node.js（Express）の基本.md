@@ -1,11 +1,11 @@
-# Node.js(Express)の基本
+# Node.js（Express）の基本
 
 ## 目次
 
-  1. Node.js(Express)の基本
+  1. Node.js（Express）の基本
   1. Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
-## Node.js(Express)の基本
+## Node.js（Express）の基本
 
 
 今回はExpressというFrameworkを利用して作業します。
