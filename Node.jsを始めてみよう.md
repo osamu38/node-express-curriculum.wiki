@@ -110,4 +110,4 @@ IPアドレス（192.168.1.5 みたいなやつ）に:3000を加えたURLにス�
 
 そのあとはRequestボタンを押して双方向通信を体感してください。
 
-<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E9%80%A3%E6%90%BA%E3%81%95%E3%81%9B%E3%81%9D%E3%81%86">Node.jsとデータベースを連携させそう</a>
+<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%EF%BC%88Express%EF%BC%89%E3%81%AE%E5%9F%BA%E6%9C%AC">Node.js（Express）の基本</a>
