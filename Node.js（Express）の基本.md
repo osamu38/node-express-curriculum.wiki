@@ -35,19 +35,21 @@ Expressで使うmoduleやあなたが`npm install`したmoduleが入る場所。
 
 #### routes（サーバーサイド）
 
+このディレクトリではどのURLにリクエストがきた時にこの関数を実行する
+
 #### views（クライアントサイド寄りのサーバーサイド）
 
 ここには`index.ejs`や`error.ejs`などのファイルが置いてあると思います。これらは画面側を作る上で必要なviewファイルです。既にhtmlを勉強している人ならわかると思いますが、`index.html`と変わりません。唯一の違いはサーバーサイドからこのファイルに対して動的な値を渡すことが出来ます。
 `routes`の中の`index.js`の6行目で
 
-```
+```JavaScript
 res.render('index', { title: 'Express' });
 ```
 
 と書いてあります。これは`index.ejs`ファイルに対して`title`というkeyで`Express`というvalueを渡しています。
 そのため、`index.ejs`内で
 
-```
+```HTML
 <!DOCTYPE html>
 <html>
   <head>
@@ -63,7 +65,7 @@ res.render('index', { title: 'Express' });
 
 にある`<%= title %>`部分に`Express`という値が渡るため、
 
-```
+```HTML
 <!DOCTYPE html>
 <html>
   <head>
