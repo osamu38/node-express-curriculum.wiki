@@ -77,7 +77,11 @@ res.render('index', { title: 'Express' });
 </html>
 ```
 
-`localhost:3000`では、このような表示になっていると思われます。このように動的な値を表示できるviewファイルをtemplate engineと呼びます。
+となり
+
+![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
+
+このように表示されます。このように動的な値を表示できるviewファイルをtemplate engineと呼びます。
 
 ## Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
