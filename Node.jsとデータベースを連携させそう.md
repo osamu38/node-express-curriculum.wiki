@@ -7,4 +7,4 @@
 
 ## MySQLを立ち上げよう
 
-話が横道に逸れてしまいましたが、MySQLを導入したいと思います。既にMySQLかMAMPをinstallしている人は導入を省いてください。
+MySQLを導入したいと思います。既にMySQLかMAMPをinstallしている人は導入を省いてください。
