@@ -43,7 +43,7 @@ router.get('/', function(req, res, next) {
 });
 ```
 
-このように書いてあります。これは`'/'`に対して`get`リクエストがきた時に`'index'`をレンダリング（描画）しています。
+このように書いてあります。これは`'/'`に対してリクエストがきた時に`'index'`をレンダリング（描画）しています。
 
 #### views（クライアントサイド寄りのサーバーサイド）
 
@@ -92,6 +92,8 @@ res.render('index', { title: 'Express' });
 ![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
 
 このように表示されます。このように動的な値を表示できるviewファイルをtemplate engineと呼びます。
+
+ちなみに今回は<a href="http://www.embeddedjs.com/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
 
 ## Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
