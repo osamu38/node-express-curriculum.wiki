@@ -86,7 +86,7 @@ res.render('index', { title: 'Express' });
 
 となり
 
-![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
+<img src="https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png">
 
 このように表示されます。このように動的な値を表示できるviewファイルをtemplate engineと呼びます。
 
