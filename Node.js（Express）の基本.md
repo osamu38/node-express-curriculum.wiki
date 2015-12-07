@@ -24,14 +24,14 @@ Expressを利用するとあなたが作成した任意のディレクトリ以�
 
 <dl>
   <dt>bin（サーバーサイド）</dt>
-  <dd>binの中にwwwというファイルが存在します。このwwwファイルをターミナルから`node ./bin/www`と叩くことによってサーバーを起動させ、アプリケーションがスタートします。</dd>
+  <dd>binの中にwwwというファイルが存在します。このwwwファイルをターミナルから<code>node ./bin/www</code>と叩くことによってサーバーを起動させ、アプリケーションがスタートします。</dd>
   <dt>node_modules（サーバーサイドとクライアントサイド）</dt>
-  <dd>Expressで使うmoduleやあなたが`npm install`したmoduleが入る場所。作業をする上でこのディレクトリをいじることはない。</dd>
+  <dd>Expressで使うmoduleやあなたが<code>npm install</code>したmoduleが入る場所。作業をする上でこのディレクトリをいじることはない。</dd>
   <dt>public（クライアントサイド）</dt>
-  <dd>静的なファイルの保管場所。中を見ると`images`や`javascripts`や`stylesheets`などのフォルダがあり、`images`には画像を置き、`javascripts`にはクライアントサイドのJavaScriptファイルを置きます。`stylesheets`にはCSSファイルを置きます。</dd>
+  <dd>静的なファイルの保管場所。中を見ると<code>images</code>や<code>javascripts</code>や<code>stylesheets</code>などのフォルダがあり、<code>images</code>には画像を置き、<code>javascripts</code>にはクライアントサイドのJavaScriptファイルを置きます。<code>stylesheets</code>にはCSSファイルを置きます。</dd>
   <dt>routes（サーバーサイド）</dt>
   <dd>
-このディレクトリでは**どのURLにリクエストがきた時に何をするか**を定義します。例えば`index.js`では
+このディレクトリでは<strong>どのURLにリクエストがきた時に何をするか</strong>を定義します。例えば<code>index.js</code>では
 
 ```JavaScript
 router.get('/', function(req, res, next) {
@@ -39,20 +39,20 @@ router.get('/', function(req, res, next) {
 });
 ```
 
-このように書いてあります。これは`'/'`に対してリクエストがきた時に`'index'`をレンダリング（描画）しています。
+このように書いてあります。これは<code>'/'</code>に対してリクエストがきた時に<code>'index'</code>をレンダリング（描画）しています。
   </dd>
   <dt>views（クライアントサイド寄りのサーバーサイド）</dt>
   <dd>
 
-ここには`index.ejs`や`error.ejs`などのファイルが置いてあると思います。これらは画面側を作る上で必要なviewファイルです。既にhtmlを勉強している人ならわかると思いますが、`index.html`と変わりません。唯一の違いはサーバーサイドからこのファイルに対して動的な値を渡すことが出来ます。
-`routes`の中の`index.js`の6行目で
+ここには<code>index.ejs</code>や<code>error.ejs</code>などのファイルが置いてあると思います。これらは画面側を作る上で必要なviewファイルです。既にhtmlを勉強している人ならわかると思いますが、<code>index.html</code>と変わりません。唯一の違いはサーバーサイドからこのファイルに対して動的な値を渡すことが出来ます。
+<code>routes</code>の中の<code>index.js</code>の6行目で
 
 ```JavaScript
 res.render('index', { title: 'Express' });
 ```
 
-と書いてあります。これは`index.ejs`ファイルに対して`title`というkeyで`Express`というvalueを渡しています。
-そのため、`index.ejs`内で
+と書いてあります。これは<code>index.ejs</code>ファイルに対して<code>title</code>というkeyで<code>Express</code>というvalueを渡しています。
+そのため、<code>index.ejs</code>内で
 
 ```HTML
 <!DOCTYPE html>
@@ -68,7 +68,7 @@ res.render('index', { title: 'Express' });
 </html>
 ```
 
-にある`<%= title %>`部分に`Express`という値が渡るため、
+にある<code><%= title %></code>部分に<code>Express</code>という値が渡るため、
 
 ```HTML
 <!DOCTYPE html>
