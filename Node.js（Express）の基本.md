@@ -111,6 +111,8 @@ $ npm install --save mysql (mysqlは本番でも使うmoduleなので--save)
 $ npm install --save-dev gulp (gulpは開発環境にしか使わないmoduleなので--save-dev)
 ```
 
+npmの使い方についてわかりやすく説明してある記事を見つけたので、詳しく知りたい人は<a href="http://qiita.com/yoh-nak/items/8446bf12094c729d00fe">npmコマンドの使い方</a>をみてください。
+
 ## Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
 Node.jsで開発する際にサーバーサイドのソースを更新するとその度に`control + c`でサーバーを停止させ、`DEBUG=node-test:* npm start`でサーバーを起動するのは非常に面倒です。なのでソースコードを保存した際に、自動で再起動をかけてくれるmodule、<a href="https://github.com/remy/nodemon" target="_blank">nodemon</a>を導入しましょう。
