@@ -27,7 +27,7 @@
 </html>
 ```
 
-テキストエディタを起動し、`index.html`というファイルを作成し、上に書いている内容をコピペし、ブラウザ（Chrome）でindex.htmlを開いたら準備完了です。（ちなみにブラウザの開き方は`index.html`ファイルをダブルクリックするだけです。）
+テキストエディタを起動し、`index.html`というファイルを作成し、上に書いている内容をコピペし、ブラウザでindex.htmlを開いたら準備完了です。（ちなみにブラウザの開き方は`index.html`ファイルをダブルクリックするだけです。）
 
 #### JavaScriptの始め方
 
@@ -43,6 +43,7 @@ alert('Hello World');
 
 上の文を書いたあとに、ブラウザでリロードをかけてみましょう。
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/alert.png)
 
 このようなアラートが出てきたと思います。
 
@@ -62,5 +63,5 @@ console.log('Hello World');
 Macの場合は Command + Option + I を同時押しすることで利用することができます。
 ではさっそく`Chrome Developer Tools`を起動してみましょう。
 
-
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/chrome_developer_tools_element.png)
 
