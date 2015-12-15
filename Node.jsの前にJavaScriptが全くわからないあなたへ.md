@@ -63,5 +63,5 @@ console.log('Hello World');
 Macの場合は Command + Option + I を同時押しすることで利用することができます。
 ではさっそく`Chrome Developer Tools`を起動してみましょう。
 
-![](https://github.com/osamu38/node-express-curriculum/blob/master/images/chrome_developer_tools_element.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/3adc76b5cc9149f8834c46d49ee2be45ca60b240/images/chrome_developer_tools_element.png)
 
