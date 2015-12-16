@@ -18,11 +18,9 @@
 <title>JavaScriptの練習</title>
 </head>
 <body>
-
 <script>
 // ここにJavaScriptを書いていきます
 </script>
-
 </body>
 </html>
 ```
