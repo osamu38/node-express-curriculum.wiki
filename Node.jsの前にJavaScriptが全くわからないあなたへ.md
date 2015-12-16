@@ -48,9 +48,7 @@ alert('Hello World');
 では次に
 
 ``` JavaScript
-<script>
 console.log('Hello World');
-</script>
 ```
 
 こちらに書き換えて、ブラウザでリロードしてみましょう。
@@ -74,10 +72,8 @@ Macの場合は Command + Option + I を同時押しすることで利用する�
 #### 変数を宣言してみよう！
 
 ``` JavaScript
-<script>
 var string = 'JavaScriptの練習';
 console.log(string);
-</script>
 ```
 
 `var`が出てきましたね。`var`を変数を定義する際に使われるものです。
@@ -94,14 +90,12 @@ console.log(string);
 #### 四則計算してみよう
 
 ``` JavaScript
-<script>
 var num1 = 6;
 var num2 = 24;
 console.log(num1 + num2);
 console.log(num1 - num2);
 console.log(num1 * num2);
 console.log(num1 / num2);
-</script>
 ```
 
 これはわかりやすいですね！
@@ -110,11 +104,9 @@ console.log(num1 / num2);
 他にも`%`などがありますが、自分で調べてみてください。
 
 ``` JavaScript
-<script>
 var num1 = '6';
 var num2 = '24';
 console.log(num1 + num2);
-</script>
 ```
 
 次に数字を文字列として足した場合どのようになるでしょうか？
@@ -122,11 +114,9 @@ console.log(num1 + num2);
 答えは`624`です。文字列として定義してあるものは計算することができません。数字を定義する際は`''`や`""`で括わないようにしましょう。
 
 ``` JavaScript
-<script>
 var str1 = 'Git';
 var str2 = 'Hub';
 console.log(str1 + str2);
-</script>
 ```
 
 上の例を見ればなんとなくわかると思いますが、単純に文字列を結合したい場合でも`+`を用いるので、覚えておいてください。
@@ -137,12 +127,10 @@ console.log(str1 + str2);
 そんな時に使えるのが**配列**です。
 
 ``` JavaScript
-<script>
 var nameList = ['arata', 'watababe', 'totani'];
 console.log(nameList[0]);
 console.log(nameList[1]);
 console.log(nameList[2]);
-</script>
 ```
 
 ##### 定義方法
@@ -189,5 +177,24 @@ console.log(arata.bloodType);
 #### 汎用的な処理をひとつにまとめてみよう
 
 ```JavaScript
-
+function add(x, y) {
+    return x + y;
+}
+console.log(add(11, 23));
 ```
+
+ついに出てきましたね！これが**関数**です。
+
+`function 関数名(引数1, 引数2, ...) {}`
+
+このような形で定義でき、処理を中に書いていきます。
+
+`関数名(引数1, 引数2, ...);`
+
+という形で実行できます。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/function.png)
+
+
+
+
