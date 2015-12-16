@@ -1,0 +1,1 @@
+## Node.jsの前にJavaScriptが全くわからないあなたへ 〜その2〜
