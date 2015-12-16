@@ -73,3 +73,38 @@ Macの場合は Command + Option + I を同時押しすることで利用する�
 
 ではデバッグの際に`alert`と`console.log`のどっちを使えばいいか？という質問がよくあるので答えておきますと、基本的には`console.log`を使った方が良いと思います。それは`alert`を使ってデバッグするとJavaScriptの処理がその時点で止まってしまうため、開発者からするとストレスだからです。
 
+#### 変数を宣言してみよう！
+
+``` JavaScript
+<script>
+var string = 'JavaScriptの練習';
+console.log(string);
+</script>
+```
+
+`var`が出てきましたね。`var`を変数を定義する際に使われるものです。
+
+`var`の後に変数名(string)を定義し、そこに文字列('JavaScriptの練習')を代入しています。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/variable.png)
+
+こんな感じですね！そしてそのあとに`console.log(string);`をしているのでconsoleに`'JavaScriptの練習'`を表示させることができます。
+
+ちなみに文字列は必ず`''`(シングルクォーテーション)か`""`(ダブルクォーテーション)で括ってあげる必要があります。変数には必要ありません。次に出てくる数字や
+
+#### 四則計算してみよう
+
+``` JavaScript
+<script>
+var num1 = 6;
+var num2 = 24;
+console.log(num1 + num2);
+console.log(num1 - num2);
+console.log(num1 * num2);
+console.log(num1 / num2);
+</script>
+```
+
+
+
+
