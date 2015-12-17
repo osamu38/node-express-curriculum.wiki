@@ -75,10 +75,34 @@ delay(function() {
 });
 ```
 
-いきなり難易度を上げてみました。おそらく初見では何を書いているかわからないと思いますが、1つ1つ解いていけば以外と簡単です。
+この関数を実行するとコンソールに`'delaying...'`が表示され、2秒後に`'finish!!'`が表示されるプログラムです。
+
+割と難易度を上げてみました。おそらく初見では何を書いているかわからないと思いますが、1つ1つ解いていけば以外と簡単です。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/callback.png)
 
 まず`function delay(callback) {}`でdelayという関数を作成し、callbackという引数をつくります。
 
-内部の処理をひとまず置いといて、`delay();`で実行します。このとき引数に`function() { console.log('finish!!'); }`を与えます。実は引数には数値以外にも文字列やオブジェクトや配列、関数も渡すことができます。
+内部の処理をひとまず置いといて、`delay();`で実行します。このとき引数に`function() { console.log('finish!!'); }`を与えます。つまりdelayの引数、callbackには`function() { console.log('finish!!'); }`が渡ってきます。
+
+ちなみに実は引数には数値以外にも文字列やオブジェクトや配列、関数も渡すことができます。
+
+それでは内部の処理を見てみましょう。
+
+```JavaScript
+// 中略
+    console.log('delaying...'); // コンソールにdelaying...が表示され
+    setTimeout(function() { // 2秒後に
+        callback(); // callbackが実行される
+    }, 2000);
+// 中略
+```
+
+setTimeoutは一定時間後に関数を実行する処理です。
+
+`setTimeout();`は第一引数に関数、第二引数にミリ秒を指定します。
+
+そしてこのsetTimeout内の関数で`callback();`が実行されるので、delayの引数の関数が実行されます。
+
 
 
