@@ -127,7 +127,7 @@ console.log(str1 + str2);
 そんな時に使えるのが**配列**です。
 
 ``` JavaScript
-var nameList = ['arata', 'watababe', 'totani'];
+var nameList = ['arata', 'watanabe', 'totani'];
 console.log(nameList[0]);
 console.log(nameList[1]);
 console.log(nameList[2]);
