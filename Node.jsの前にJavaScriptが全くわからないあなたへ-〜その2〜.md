@@ -77,7 +77,7 @@ delay(function() {
 
 この関数を実行するとコンソールに`'delaying...'`が表示され、2秒後に`'finish!!'`が表示されるプログラムです。
 
-割と難易度を上げてみました。おそらく初見では何を書いているかわからないと思いますが、1つ1つ解いていけば以外と簡単です。
+割と難易度を上げてみました。おそらく初見では何を書いているかわからないと思いますが、1つ1つ解いていけば割と簡単です。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/callback.png)
 
