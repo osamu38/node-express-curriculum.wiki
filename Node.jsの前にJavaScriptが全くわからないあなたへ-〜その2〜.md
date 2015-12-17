@@ -79,6 +79,6 @@ delay(function() {
 
 まず`function delay(callback) {}`でdelayという関数を作成し、callbackという引数をつくります。
 
-内部の処理をひとまず置いといて、`delay();`で実行します。このとき引数に関数（`function() { console.log('finish!!'); }`）を与えます。実は引数には数値以外にも文字列やオブジェクトや配列、関数も渡すことができます。
+内部の処理をひとまず置いといて、`delay();`で実行します。このとき引数に`function() { console.log('finish!!'); }`を与えます。実は引数には数値以外にも文字列やオブジェクトや配列、関数も渡すことができます。
 
 
