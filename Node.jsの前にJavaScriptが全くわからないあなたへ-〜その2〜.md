@@ -196,4 +196,6 @@ var nameList = ['arata', 'watanabe', 'totani', 'shibue'];
 * `nameList[n]`で配列のn番目の値が取得できます。
 
 
+まぁここまでやればなんとなくNode.jsも理解できるでしょう！（適当
+またわからなくなったらこの文章を読んで理解してみましょう！
 
