@@ -2,9 +2,16 @@
 
 ## 目次
 
+  1. 事前知識
   1. Node.jsを導入しよう
-  2. Expressを導入しよう
-  3. Socket.IOを使って双方向通信を楽しんでみよう
+  1. Expressを導入しよう
+  1. Socket.IOを使って双方向通信を楽しんでみよう
+
+## 事前知識
+
+* 簡単なHTMLの知識
+* 簡単なJavaScriptの知識
+* 簡単なLinuxコマンドの知識
 
 ## Node.jsを導入しよう
 
