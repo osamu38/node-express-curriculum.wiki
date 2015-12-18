@@ -176,3 +176,4 @@ for文の定義方法は`for (var i = 初期値; 繰り返し条件; i++) {}`で
 
 やはりパッと見だと、`var i = 0; i < 10; i++`の部分がどうしてもわかりずらいので、具体的に説明します。
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/for.png)
