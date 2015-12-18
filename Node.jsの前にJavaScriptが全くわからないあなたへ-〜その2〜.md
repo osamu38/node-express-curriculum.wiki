@@ -197,5 +197,6 @@ var nameList = ['arata', 'watanabe', 'totani', 'shibue'];
 
 
 まぁここまでやればなんとなくNode.jsも理解できるでしょう！（適当
+
 またわからなくなったらこの文章を読んで理解してみましょう！
 
