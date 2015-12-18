@@ -201,6 +201,5 @@ console.log(add(11, 23));
 
 説明を省いていましたが引数は**"ひきすう"**と呼びます。1つの関数に何個でも引数を設定できるので、汎用性の高い関数を作ることができます。
 
-
-
+<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%AE%E5%89%8D%E3%81%ABJavaScript%E3%81%8C%E5%85%A8%E3%81%8F%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%81%82%E3%81%AA%E3%81%9F%E3%81%B8-%E3%80%9C%E3%81%9D%E3%81%AE2%E3%80%9C">Node.jsの前にJavaScriptが全くわからないあなたへ 〜その2〜</a>
 
