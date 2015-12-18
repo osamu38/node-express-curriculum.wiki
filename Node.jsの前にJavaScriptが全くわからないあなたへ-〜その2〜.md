@@ -177,3 +177,23 @@ for文の定義方法は`for (var i = 初期値; 繰り返し条件; i++) {}`で
 やはりパッと見だと、`var i = 0; i < 10; i++`の部分がどうしてもわかりずらいので、具体的に説明します。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/for.png)
+
+このような感じです。わかったでしょうか？簡単に言えば10回分処理を繰り返し、その間0~9まで`i`が変化しています。
+
+for文を使えば面倒な処理をまとめて1度に実行できるので、とても楽ができますね！
+
+#### 繰り返し処理をしてみよう（応用編）
+
+```JavaScript
+var nameList = ['arata', 'watanabe', 'totani', 'shibue'];
+```
+
+今回も問題形式です。`nameList`の配列の中を1つずつfor文を用いてコンソールに表示させてみましょう。
+
+##### ヒント
+
+* `nameList.length`で配列の個数を取得できます。
+* `nameList[n]`で配列のn番目の値が取得できます。
+
+
+
