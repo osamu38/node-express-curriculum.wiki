@@ -90,15 +90,28 @@ MySQLを起動出来たので、実際に使ってみましょう！ここから
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_table_name.png)
 
-そうするとテーブル名の入力欄がでてくるので、`posts`と入力し**追加**を押します。
+そうするとテーブル名の入力欄がでてくるので、`boards`と入力し**追加**を押します。ついでに`messages`テーブルも追加しましょう。
 
-テーブルは作成できましたので、次はフィールドを入力していきます。
+テーブルは作成できましたので、次はカラムを入力していきます。
 
-![](https://github.com/osamu38/node-express-curriculum/blob/master/images/table_structure.png)
+既にidが入力されている状態ですが、これを↓のようなカラムになるように設定してください。
 
-既にidが入力されている状態ですが、これを↓のようなフィールドになるように設定してください。
+### boardsテーブル
 
-![](https://github.com/osamu38/node-express-curriculum/blob/master/images/table_field.png)
+|カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
+|---|---|---|---|---|---|---|---|---|---|
+|board_id|INT|11|false|false|false|false|PRI||auto_increment|
+|title|VARCHAR|255|false|false|false|false|||None|
+|created_at|DATETIME||false|false|false|false|||None|
+
+### messagesテーブル
+
+|カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
+|---|---|---|---|---|---|---|---|---|---|
+|message_id|INT|11|false|false|false|false|PRI||auto_increment|
+|board_id|INT|11|false|false|false|false|||None|
+|message|TEXT||false|false|false|false|||None|
+|created_at|DATETIME||false|false|false|false|||None|
 
 ここまででデータベース周りの設定は終了です。お疲れさまでした。
 
