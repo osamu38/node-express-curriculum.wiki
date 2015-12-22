@@ -28,6 +28,8 @@ $ mysql.server start
 
 ## MySQLを使ってみよう
 
+#### Sequel ProをMySQLに接続させてみよう
+
 MySQLを起動出来たので、実際に使ってみましょう！ここからは直接ターミナルでMySQLをいじってもいいのですが、GUIの[Sequel Pro](http://www.sequelpro.com/)が使いやすいので、こちらを導入して作業してみましょう！
 
 [公式サイト](http://www.sequelpro.com/)でダウンロードします。
@@ -44,7 +46,7 @@ MySQLを起動出来たので、実際に使ってみましょう！ここから
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/sequel_pro_data_input.png)
 
-初期画面が表示されます。中央にデータベースに接続するためのフォームがありますので
+初期画面が表示されます。中央にMySQLに接続するためのフォームがありますので
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/connect_database.png)
 
@@ -56,7 +58,46 @@ MySQLを起動出来たので、実際に使ってみましょう！ここから
 
 ユーザ名は`root`を入力してください。
 
-他の項目は空白の状態で大丈夫です。入力が終わったら右下の**接続**を押しましょう。
+他の項目は空白の状態で大丈夫です。入力が終わったら右下の**接続**を押す前に左下の**お気に入り追加**をしておくと、次回接続するときが楽になるのでやっておきましょう。
 
-これでデータベース接続完了です。
+これでMySQLとの接続完了です。
 
+#### Sequel Proでデータベースを作成してみよう
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/use_database.png)
+
+接続が完了すると↑のような画面がでてきます。
+
+左上の`データベースを選択...`を押し
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_database.png)
+
+その下の`データベースを追加...`を押してください。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_database_name.png)
+
+データベースの名前は掲示板サービスを作りたいので`bulletin_board`にしましょう。入力が完了したら他はいじらずに**追加**を押してください。
+
+これでデータベース作成です。
+
+#### Sequel Proでテーブルを作成してみよう
+
+ここからはテーブルの作成です。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_table.png)
+
+初期画面の左下にある**+**のアイコンを押しましょう
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_table_name.png)
+
+そうするとテーブル名の入力欄がでてくるので、`posts`と入力し**追加**を押します。
+
+テーブルは作成できましたので、次はフィールドを入力していきます。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/table_structure.png)
+
+既にidが入力されている状態ですが、これを↓のようなフィールドになるように設定してください。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/table_field.png)
+
+ここまででデータベース周りの設定は終了です。お疲れさまでした。
