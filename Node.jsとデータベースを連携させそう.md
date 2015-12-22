@@ -14,7 +14,7 @@ MySQLを導入したいと思います。既にMySQLかMAMPをinstallしてい�
 $ brew install mysql
 ```
 
-これで導入は完了です。
+これで導入完了です。
 
 ## MySQLを立ち上げよう
 
