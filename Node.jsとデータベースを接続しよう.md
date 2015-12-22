@@ -20,3 +20,12 @@
 </body>
 ```
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/form.png)
+
+これでデータを送るためのフォームができましたね。
+
+`form`の`action`というのはデータを送るURL先です。今回だと`/`ですね。
+
+`form`の`method`というのはデータを送るときの形式です。今回は`post`ですね。
+
+
