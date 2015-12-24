@@ -75,13 +75,18 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
+実際にフォームに値を入力して**ボードを作成**を押したあとにサーバーで値が取得されているか見てみましょう。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/form_1.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/form_2.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/form_3.png)
 
+ちゃんと`Gizumo`という文字列が取得できていますね！クライアント（index.ejs）で作ったフォームからサーバーに値を送ることができました。
+
+
+
+
 
 ```
 $ npm install --save moment
 ```
-
