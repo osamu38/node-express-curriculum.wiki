@@ -1,12 +1,23 @@
-# Node.js（Express）の基本
+# Node.jsとExpressの基本
 
 ## 目次
 
-  1. Node.js（Express）の基本
+  1. Node.jsの基本
+  1. Expressの基本
   1. Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
-## Node.js（Express）の基本
+## Node.jsの基本
 
+Node.jsはクライアントのJavaScriptと基本的には一緒ですが、少し違う部分があるので知っておきましょう。
+
+* サーバーサイドのソースをいじってもサーバーを再起動しないと、反映されない
+* `console.log();`で表示される場所がターミナル
+* `require`を使って他の~.jsを利用できる
+* `this`の参照の違い
+
+などがあります。他にも違いはあるのですが、ひとまずここらへんを理解しておきましょう。
+
+## Expressの基本
 
 今回はExpressというFrameworkを利用して作業します。
 Expressを利用するとあなたが作成した任意のディレクトリ以下に
