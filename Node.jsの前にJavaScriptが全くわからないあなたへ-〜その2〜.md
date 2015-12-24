@@ -111,9 +111,9 @@ delay(function() {
 ```JavaScript
 var bool = false;
 if (bool) {
-    console.log('true');
+    console.log('真実です');
 } else {
-    console.log('false');
+    console.log('虚偽です');
 }
 ```
 
@@ -137,7 +137,7 @@ if (条件式) {
 
 のような構文で出来上がっており、`()`の中に条件式を入れます。今回の場合は`bool`が入っています。`bool`には`false`が代入されているため、`else`側の処理が実行されます。
 
-試しに`bool`に`true`を代入してみてください。コンソールに`'true'`が表示されると思います。
+試しに`bool`に`true`を代入してみてください。コンソールに`'真実です'`が表示されると思います。
 
 #### 条件式を細かく設定してみましょう！
 
