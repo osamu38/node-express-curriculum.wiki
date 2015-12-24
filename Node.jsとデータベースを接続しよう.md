@@ -130,4 +130,80 @@ module.exports = router;
 
 ## データベースと接続しよう
 
+Node.jsでデータベース（MySQL）に接続するためには接続するためのライブラリをいれてあげないといけません。なので<a href="https://github.com/felixge/node-mysql">mysql</a>というライブラリを入れましょう。
+
+```
+$ npm install --save mysql
+```
+
+これで`mysql`ライブラリを使用する準備はできましたが、接続するための関数は様々な箇所で使うため汎用的な関数にしなければいけません。
+なので今回は`mysqlConnection.js`という自前のjsファイルを作成し、それを`routes/index.js`でrequireできるような形で実装しましょう。
+
+#### 汎用的なデータベース接続モジュールを作成しよう
+
+```JavaScript
+var mysql = require('mysql');
+
+var connection = mysql.createConnection({
+    host: '127.0.0.1',
+    user: 'root',
+    password: '',
+    database: 'bulletin_board'
+});
+
+module.exports = connection;
+```
+
+先ほど`var moment = require('moment')`したように`var mysql = require('mysql')`をします。これでnpmでインストールしたmysqlが使えるようになります。
+
+そして`mysql.connection()`でデータベースの情報をオブジェクトにして引数に渡し、その返り値を`connection`という変数に代入します。
+
+最後に`module.exports = connection;`で外部から`require`できる形にします。
+
+これで`mysqlConnection.js`は完成です。データベースに接続するモジュールが完成しましたね！
+
+#### データベースにデータを入れてみよう
+
+```JavaScript
+var express = require('express');
+var router = express.Router();
+var moment = require('moment');
+var connection = require('../mysqlConnection');
+
+/* GET home page. */
+router.get('/', function(req, res) {
+  res.render('index', { title: 'Express' });
+});
+
+router.post('/', function(req, res) {
+  var title = req.body.title;
+  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
+  var query = 'INSERT INTO boards (title, created_at) VALUES ("' + title + '", ' + '"' + createdAt + '")';
+  connection.query(query, function(err, rows) {
+    res.redirect('/');
+  });
+});
+
+module.exports = router;
+```
+
+では作った`mysqlConnection.js`をさっそく利用しましょう。
+
+`var connection = require('../mysqlConnection');`　いつものとおり`require`で呼び出すことができます。しかし今回の場合は自作したモジュールなので`require`するときにパスを通してあげないといけないです。`routes/index.js`から見て`mysqlConnection.js`はひとつ上の階層なので`require('../mysqlConnection');`のようにしてパスを通してあげましょう。また`.js`の部分は省略できます。
+
+データベースに接続する前にMySQLのクエリーを作りましょう。クエリーの書き方は既に勉強していると思うので割愛しますが、素でMySQLを書くのと違い、文字列を`+`を使って結合します。
+
+では`connection.query();`について説明します。`connection`の`query`メソッドは第一引数にMySQLのクエリー、第二引数にcallback関数をとります。この第一引数のクエリーを実行することによって、データがデータベースに蓄積されます。そしてcallback関数が実行されます。
+
+callback関数内では`res.redirect('/');`をしています。`res.redirect()`は第一引数にURLをとります。そしてこのURLに移動するだけです。今回だと`'/'`なので`localhost:3000/`に移動するだけですね！
+
+では実際に動かしてみましょう。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/form_5.png)
+
+ボード作成を押して、Sequel Proを見てみると、、、
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/insert_database.png)
+
+おお！データベースにデータを追加することができました！意外と簡単でしたかね？次回はデータベースに入れたデータを取り出せるようになってみましょう。
 
