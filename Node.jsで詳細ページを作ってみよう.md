@@ -44,8 +44,17 @@ router.get('/:board_id', function(req, res) {
   var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards WHERE board_id = ' + boardId;
   connection.query(query, function(err, rows) {
     res.render('board', {
-      title: 'はじめてのNode.js',
-      board: rows[0]
+        board: rows[0]
+    });
+  });
+});
+
+router.post('/', function(req, res) {
+  var boardId = req.params.board_id;
+  var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards WHERE board_id = ' + boardId;
+  connection.query(query, function(err, rows) {
+    res.render('board', {
+        board: rows[0]
     });
   });
 });
@@ -60,7 +69,35 @@ module.exports = router;
 
 次にViewファイルの作成をします。
 
-
+```HTML
+<!DOCTYPE html>
+<html>
+<head>
+<title><%= title %></title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<link rel='stylesheet' href='/stylesheets/style.css'>
+</head>
+<body>
+<form action="/" method="post" class="board-form">
+    タイトル: <input type="text" name="title" class="input"><br>
+    <br>
+    <button type="submit" class="submit">ボード作成</button>
+</form>
+<ul class="main-list">
+    <% boardList.forEach(function(boardItem) { %>
+        <li class="main-list__item">
+            <div class="board">
+                <p class="board__title"><%= boardItem.title %></p>
+                <p class="board__date"><%= boardItem.created_at %></p>
+            </div>
+        </li>
+    <% }); %>
+</ul>
+</body>
+</html>
+```
 
 
 
