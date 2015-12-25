@@ -48,16 +48,18 @@ router.get('/', function(req, res) {
 
 ## 取得したデータを表示させてみよう
 
-ではデータも取得してViewに渡せたので、View側で取得した値を展開しましょう。`views/index.ejs`を編集します。
+データも取得してViewに渡せたので、View側で取得した値を展開しましょう。`views/index.ejs`を編集します。
 
 ```HTML
 // 中略
 </form>
-<ul>
+<ul class="main-list">
 <% boardList.forEach(function(boardItem) { %>
-    <li>
-        <p><%= boardItem.title %></p>
-        <p><%= boardItem.created_at %></p>
+    <li class="main-list__item">
+        <div class="board">
+            <p class="board__title"><%= boardItem.title %></p>
+            <p class="board__date"><%= boardItem.created_at %></p>
+        </div>
     </li>
 <% }); %>
 </ul>
