@@ -16,10 +16,10 @@
 ```HTML
 <!-- 中略 -->
 <body>
-<form action="/" method="post">
-    タイトル: <input type="text" name="title"><br>
+<form action="/" method="post" class="board-form">
+    タイトル: <input type="text" name="title" class="input"><br>
     <br>
-    <button type="submit">ボード作成</button>
+    <button type="submit" class="submit">ボード作成</button>
 </form>
 </body>
 <!-- 中略 -->
@@ -207,4 +207,3 @@ callback関数内では`res.redirect('/');`をしています。`res.redirect()`
 おお！データベースにデータを追加することができました！意外と簡単でしたかね？練習も兼ねて追加で3件ぐらい投稿してみてください。
 
 <a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A7%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%8F%96%E5%BE%97%E3%81%97%E3%81%A6%E7%94%BB%E9%9D%A2%E3%81%AB%E8%A1%A8%E7%A4%BA%E3%81%95%E3%81%9B%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsでデータベースからデータを取得して表示させてみよう</a>
-
