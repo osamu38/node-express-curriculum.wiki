@@ -67,10 +67,16 @@ router.get('/', function(req, res) {
 // 中略
 ```
 
+前にも説明した通り、今回はEJSというtemplate engineを使っています。
 
+EJSではView側に配列が渡された場合に配列の`forEach(function() {});`というメソッドを使って展開していきます。forEach内のcallback関数の第一引数には配列内のオブジェクトがひとつずつ入っています。
 
+今回の場合だと`boardList`という配列をひとつずつ`boardItem`というオブジェクトに展開しています。あとは内部で`<%= boardItem.title %>`や`<%= boardItem.created_at %>`のようにアクセスすればいいだけなので、簡単ですね。
+
+では`'/'`にアクセスすると...
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/list_view.png)
 
+ちゃんとリストが表示されているのがわかると思います。これでデータベースから取得したデータをViewに表示することができましたね！
 
 ## 見栄えが寂しいのでスタイルを当ててみよう
