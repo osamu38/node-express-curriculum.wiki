@@ -229,7 +229,6 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 }
 ```
 
-
 スマートフォンで表示できるようにメタを追加しましょう。
 
 ```HTML
@@ -241,3 +240,9 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 <title><%= title %></title>
 <!-- 中略 -->
 ```
+
+CSSが反映されたされたあとのデザインがこちら
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/new_design.png)
+
+うん。前よりは少しだけデザインがよくなりましたね！見た目はやる気に関わってくるので重要です。
