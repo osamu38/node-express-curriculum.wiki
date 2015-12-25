@@ -52,18 +52,18 @@ router.get('/', function(req, res) {
 
 ```HTML
 // 中略
-</form>
-<ul class="main-list">
-    <% boardList.forEach(function(boardItem) { %>
-        <li class="main-list__item">
-            <div class="board">
-                <p class="board__title"><%= boardItem.title %></p>
-                <p class="board__date"><%= boardItem.created_at %></p>
-            </div>
-        </li>
-    <% }); %>
-</ul>
-</body>
+    </form>
+    <ul class="main-list">
+        <% boardList.forEach(function(boardItem) { %>
+            <li class="main-list__item">
+                <div class="board">
+                    <p class="board__title"><%= boardItem.title %></p>
+                    <p class="board__date"><%= boardItem.created_at %></p>
+                </div>
+            </li>
+        <% }); %>
+    </ul>
+</div>
 // 中略
 ```
 
@@ -178,8 +178,8 @@ input:-webkit-autofill, textarea:-webkit-autofill {
    Main
 */
 
-.main-list {
-    padding: 0 10px;
+.wrapper {
+    padding: 10px;
 }
 .main-list__item {
     margin-top: 10px;
@@ -203,9 +203,12 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     color: #ccc;
     text-align: right;
 }
-
+.board-title {
+    font-size: 18px;
+    font-weight: bold;
+}
 .board-form {
-    padding: 10px;
+    padding: 10px 0;
     margin-bottom: 10px;
     text-align: center;
 }
