@@ -149,6 +149,7 @@ body {
     line-height: 1.3;
     word-wrap: break-word;
     font-family: YuGothic, '游ゴシック', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+	background-color: #fafafa;
 }
 a {
     color: inherit;
@@ -190,6 +191,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     display: block;
     padding: 10px;
     border: 1px #ccc solid;
+    background-color: #fff;
 }
 .board__title {
     margin-bottom: 5px;
@@ -213,6 +215,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     font-size: 12px;
     vertical-align: middle;
     border: 1px #ccc solid;
+    background-color: #fff;
 }
 .submit {
     display: inline-block;
