@@ -54,18 +54,21 @@ router.get('/', function(req, res) {
 // 中略
 </form>
 <ul class="main-list">
-<% boardList.forEach(function(boardItem) { %>
-    <li class="main-list__item">
-        <div class="board">
-            <p class="board__title"><%= boardItem.title %></p>
-            <p class="board__date"><%= boardItem.created_at %></p>
-        </div>
-    </li>
-<% }); %>
+    <% boardList.forEach(function(boardItem) { %>
+        <li class="main-list__item">
+            <div class="board">
+                <p class="board__title"><%= boardItem.title %></p>
+                <p class="board__date"><%= boardItem.created_at %></p>
+            </div>
+        </li>
+    <% }); %>
 </ul>
 </body>
 // 中略
 ```
+
+
+
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/list_view.png)
 
