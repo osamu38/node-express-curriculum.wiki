@@ -63,7 +63,7 @@ res.render('index', { title: 'Express' });
 ```
 
 と書いてあります。これは`index.ejs`ファイルに対して`title`というkeyで`Express`というvalueを渡しています。
-そのため、`index.ejs`内で
+そのため、`index.ejs`内の
 
 ```HTML
 <!DOCTYPE html>
@@ -79,7 +79,7 @@ res.render('index', { title: 'Express' });
 </html>
 ```
 
-にある`<%= title %>`部分に`Express`という値が渡るため、
+`<%= title %>`部分に`Express`という値が渡るため、
 
 ```HTML
 <!DOCTYPE html>
