@@ -205,5 +205,8 @@ callback関数内では`res.redirect('/');`をしています。`res.redirect()`
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/insert_database.png)
 
-おお！データベースにデータを追加することができました！意外と簡単でしたかね？次回はデータベースに入れたデータを取り出せるようになってみましょう。
+おお！データベースにデータを追加することができました！意外と簡単でしたかね？練習も兼ねて追加で3件ぐらい投稿してみてください。
+
+
+
 
