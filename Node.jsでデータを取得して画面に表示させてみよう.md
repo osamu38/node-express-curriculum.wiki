@@ -134,7 +134,7 @@ table {
 }
 
 /*
-   BaseStyle
+   Base
 */
 
 html {
@@ -172,6 +172,10 @@ input, textarea, button {
 input:-webkit-autofill, textarea:-webkit-autofill {
     -webkit-box-shadow: 0 0 0px 1000px white inset;
 }
+
+/*
+   Main
+*/
 
 .main-list {
     padding: 0 10px;
@@ -215,6 +219,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     padding: 10px;
     font-size: 14px;
     font-weight: bold;
+    vertical-align: middle;
     border: 1px #ccc solid;
     background-color: #fff;
     -webkit-appearance: none;
