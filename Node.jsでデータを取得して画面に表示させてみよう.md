@@ -83,7 +83,153 @@ EJSではView側に配列が渡された場合に配列の`forEach(function() {}
 
 `public/stylesheets/style.css`を変更します。
 
-```JavaScript
+```CSS
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/*
+   BaseStyle
+*/
+
+html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.3;
+    word-wrap: break-word;
+    font-family: YuGothic, '游ゴシック', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+img {
+    vertical-align: middle;
+    -webkit-touch-callout: none;
+}
+ol, ul, li { list-style: none; }
+span, i { display: inline-block; }
+input, textarea, button {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border: none;
+    background-color: inherit;
+    color: inherit;
+    -webkit-appearance: none;
+}
+input:-webkit-autofill, textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px white inset;
+}
+
+.main-list {
+    padding: 0 10px;
+}
+.main-list__item {
+    margin-top: 10px;
+}
+.main-list__item:first-child {
+    margin-top: 0;
+}
+.board {
+    display: block;
+    padding: 10px;
+    border: 1px #ccc solid;
+}
+.board__title {
+    margin-bottom: 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.board__date {
+    font-size: 12px;
+    color: #ccc;
+    text-align: right;
+}
+
+.board-form {
+    padding: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.input {
+    display: inline-block;
+    padding: 10px;
+    font-size: 12px;
+    vertical-align: middle;
+    border: 1px #ccc solid;
+}
+.submit {
+    display: inline-block;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px #ccc solid;
+    background-color: #fff;
+    -webkit-appearance: none;
+}
+```
 
 
+スマートフォンで表示できるようにメタを追加しましょう。
+
+```HTML
+<!-- 中略 -->
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> <!-- ←追加 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <!-- ←追加 -->
+<meta name="format-detection" content="telephone=no"> <!-- ←追加 -->
+<title><%= title %></title>
+<!-- 中略 -->
 ```
