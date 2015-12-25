@@ -219,8 +219,8 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 }
 .submit {
     display: inline-block;
-    padding: 10px;
-    font-size: 14px;
+    padding: 7px 10px;
+    font-size: 15px;
     font-weight: bold;
     vertical-align: middle;
     border: 1px #ccc solid;
