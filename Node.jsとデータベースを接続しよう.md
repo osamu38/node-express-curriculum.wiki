@@ -16,11 +16,13 @@
 ```HTML
 <!-- 中略 -->
 <body>
-<form action="/" method="post" class="board-form">
-    タイトル: <input type="text" name="title" class="input"><br>
-    <br>
-    <button type="submit" class="submit">ボード作成</button>
-</form>
+<div class="wrapper">
+    <form action="/" method="post" class="board-form">
+        タイトル: <input type="text" name="title" class="input"><br>
+        <br>
+        <button type="submit" class="submit">ボード作成</button>
+    </form>
+</div>
 </body>
 <!-- 中略 -->
 ```
