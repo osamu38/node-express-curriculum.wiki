@@ -52,12 +52,24 @@ router.get('/:board_id', function(req, res) {
 module.exports = router;
 ```
 
-`app.js`で`routes/boards.js`は'/boards'というURLに紐付けをしたと思いますが、今回`routes/boards.js`内の処理に`router.get('/:board_id', ...`とあります。これは`/boards/3`のURLにアクセスがきたときとなります。
+`app.js`で`routes/boards.js`は`/boards`というURLに紐付けをしたと思います。
 
-そしてこの`:board_id`の取得方法が`req.params.board_id`です。フォームから送られた場合は`req.body.board_id`となりますので、間違えないようにしましょう。
+それでは`routes/boards.js`内の処理に`router.get('/:board_id', ...`はどのようなURLに紐づくかを説明していきます。
 
+|メソッド|ルーティング（app.js）|ルーティング（個別）|URL|
+|:---:|---|---|---|
+|GET|`app.use('/', routes);`|`router.get('/', ...`|localhost:3000|
+|POST|`app.use('/', routes);`|`router.post('/', ...`|localhost:3000|
+|POST|`app.use('/boards', boards);`|`router.post('/', ...`|localhost:3000/boards|
+|GET|`app.use('/boards', boards);`|`router.get('/:board_id', ...`|localhost:3000/boards/2|
 
-次にViewファイルの作成をします。
+このように`app.js`と個別のjsの両方を用いてルーティングしているのがわかると思います。
+
+そしてこの`:board_id`の取得方法が`req.params.board_id`です。
+
+フォームから送られた場合は`req.body.board_id`となりますので、間違えないようにしましょう。
+
+次に`/views/board.ejs`というViewファイルの作成をします。
 
 ```HTML
 <!DOCTYPE html>
@@ -72,16 +84,13 @@ module.exports = router;
 <body>
 <div class="wrapper">
     <p class="board-title"><%= board.title %></p>
-    <form action="/boards" method="post" class="board-form">
-        <input type="text" name="message" class="input">
-        <input type="hidden" name="board_id" value="<%= board.board_id %>">
-        <button type="submit" class="submit">投稿</button>
-    </form>
     <a href="/">トップへもどる</a>
 </div>
 </body>
 </html>
 ```
 
+これで
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/detail.png)
 
