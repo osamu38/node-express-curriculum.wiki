@@ -181,6 +181,11 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 .wrapper {
     padding: 10px;
 }
+.main-title {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
 .main-list__item {
     margin-top: 10px;
 }
@@ -203,13 +208,14 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     color: #ccc;
     text-align: right;
 }
-.board-title {
-    font-size: 18px;
-    font-weight: bold;
+.message__title {
+}
+.message__date {
+    font-size: 10px;
+    text-align: right;
 }
 .board-form {
-    padding: 10px 0;
-    margin-bottom: 10px;
+    margin: 20px 0;
     text-align: center;
 }
 .input {
