@@ -2,11 +2,11 @@
 
 ## 目次
 
+  1. 詳細ページを表示させてみよう
+  1. メッセージを投稿しよう
   1. 
-  1. Expressの基本
-  1. Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
-## ほげほげ
+## 詳細ページを表示させてみよう
 
 データベースとの連携はなんとなく理解できたと思うので、ここから詳細画面を作っていきましょう。
 
@@ -41,7 +41,7 @@ var connection = require('../mysqlConnection');
 
 router.get('/:board_id', function(req, res) {
   var boardId = req.params.board_id;
-  var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards WHERE board_id = ' + boardId;
+  var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(query, function(err, rows) {
     res.render('board', {
         board: rows[0]
@@ -69,6 +69,8 @@ module.exports = router;
 
 フォームから送られた場合は`req.body.board_id`となりますので、間違えないようにしましょう。
 
+ちなみにrowsは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`rows[0]`で展開して渡すとView側で使いやすくなります。
+
 次に`/views/board.ejs`というViewファイルの作成をします。
 
 ```HTML
@@ -90,7 +92,11 @@ module.exports = router;
 </html>
 ```
 
-これで
+これを作成したあとに、http://localhost:3000/boards/1のURLにアクセスしてみましょう。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/detail.png)
+
+このような画面が出てきたらおkです。
+
+## メッセージを投稿しよう
 
