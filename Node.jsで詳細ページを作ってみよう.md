@@ -49,14 +49,6 @@ router.get('/:board_id', function(req, res) {
   });
 });
 
-router.post('/', function(req, res) {
-  var boardId = req.params.board_id;
-  var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards WHERE board_id = ' + boardId;
-  connection.query(query, function(err, rows) {
-    res.redirect('/boards/' + boardId);
-  });
-});
-
 module.exports = router;
 ```
 
@@ -80,26 +72,16 @@ module.exports = router;
 <body>
 <div class="wrapper">
     <p class="board-title"><%= board.title %></p>
-    <ul class="main-list">
-        <% messageList.forEach(function(messageItem) { %>
-            <li class="main-list__item">
-                <div class="message">
-                    <p class="message__title"><%= messageItem.message %></p>
-                    <p class="message__date"><%= messageItem.created_at %></p>
-                </div>
-            </li>
-        <% }); %>
-    </ul>
     <form action="/boards" method="post" class="board-form">
         <input type="text" name="message" class="input">
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <button type="submit" class="submit">投稿</button>
     </form>
+    <a href="/">トップへもどる</a>
 </div>
 </body>
 </html>
 ```
-
 
 
 
