@@ -119,17 +119,7 @@ router.post('/', function(req, res) {
 
 
 ```HTML
-<!DOCTYPE html>
-<html>
-<head>
-<title><%= board.title %></title>
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="format-detection" content="telephone=no">
-<link rel='stylesheet' href='/stylesheets/style.css'>
-</head>
-<body>
-<div class="wrapper">
+    <!-- 中略 -->
     <p class="board-title"><%= board.title %></p>
     <form action="/boards" method="post" class="board-form">
         <input type="text" name="message" class="input">
@@ -137,7 +127,5 @@ router.post('/', function(req, res) {
         <button type="submit" class="submit">投稿</button>
     </form>
     <a href="/">トップへもどる</a>
-</div>
-</body>
-</html>
+    <!-- 中略 -->
 ```
