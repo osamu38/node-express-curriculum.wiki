@@ -20,6 +20,8 @@ var boards = require('./routes/boards'); // ←追加
 var app = express();
 // 中略
 
+
+
 // 中略
 app.use('/users', users);
 app.use('/boards', boards); // ←追加
