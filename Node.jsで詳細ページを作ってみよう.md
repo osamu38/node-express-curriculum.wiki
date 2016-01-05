@@ -53,9 +53,7 @@ router.post('/', function(req, res) {
   var boardId = req.params.board_id;
   var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards WHERE board_id = ' + boardId;
   connection.query(query, function(err, rows) {
-    res.render('board', {
-        board: rows[0]
-    });
+    res.redirect('boards/' + boardId);
   });
 });
 
