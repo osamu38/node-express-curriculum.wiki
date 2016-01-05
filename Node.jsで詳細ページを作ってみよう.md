@@ -51,9 +51,7 @@ router.get('/:board_id', function(req, res) {
 module.exports = router;
 ```
 
-`app.js`で`routes/boards.js`は`/boards`というURLに紐付けをしたと思います。
-
-それでは`routes/boards.js`内の処理に`router.get('/:board_id', ...`はどのようなURLに紐づくかを説明していきます。
+`routes/boards.js`内の処理で`router.get('/:board_id', ...`といった記述がありますが、どのようなURLに紐づくかを説明していきます。
 
 |メソッド|ルーティング（app.js）|ルーティング（個別）|URL|
 |:---:|---|---|---|
@@ -95,7 +93,51 @@ module.exports = router;
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/detail.png)
 
-このような画面が出てきたらおkです。
+このような画面が出てきたらおkです。こちらが詳細ページとなります。
 
 ## メッセージを投稿しよう
 
+```JavaScript
+// 中略
+var router = express.Router();
+var moment = require('moment'); // 追加
+var connection = require('../mysqlConnection');
+// 中略
+
+// 中略
+router.post('/', function(req, res) {
+  var message = req.body.message;
+  var boardId = req.body.board_id;
+  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
+  var query = 'INSERT INTO messages (message, board_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + createdAt + '")';
+  connection.query(query, function(err, rows) {
+    res.redirect('/boards/' + boardId);
+  });
+});
+// 中略
+```
+
+
+```HTML
+<!DOCTYPE html>
+<html>
+<head>
+<title><%= board.title %></title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<link rel='stylesheet' href='/stylesheets/style.css'>
+</head>
+<body>
+<div class="wrapper">
+    <p class="board-title"><%= board.title %></p>
+    <form action="/boards" method="post" class="board-form">
+        <input type="text" name="message" class="input">
+        <input type="hidden" name="board_id" value="<%= board.board_id %>">
+        <button type="submit" class="submit">投稿</button>
+    </form>
+    <a href="/">トップへもどる</a>
+</div>
+</body>
+</html>
+```
