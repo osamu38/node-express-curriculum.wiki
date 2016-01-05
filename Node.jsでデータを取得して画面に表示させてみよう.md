@@ -248,4 +248,6 @@ CSSが反映されたされたあとのデザインがこちら
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/new_design.png)
 
-前よりは少しだけデザインがよくなりましたね！見た目はやる気に関わってくるので重要です。
+前よりは少しだけデザインがよくなりましたね！見た目はやる気に関わってくるので、かっこいいスタイルをあててあげましょう。
+
+<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A7%E8%A9%B3%E7%B4%B0%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsで詳細ページを作ってみよう</a>
