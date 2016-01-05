@@ -71,28 +71,31 @@ module.exports = router;
 <!DOCTYPE html>
 <html>
 <head>
-<title><%= title %></title>
+<title><%= board.title %></title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
 <link rel='stylesheet' href='/stylesheets/style.css'>
 </head>
 <body>
-<form action="/" method="post" class="board-form">
-    タイトル: <input type="text" name="title" class="input"><br>
-    <br>
-    <button type="submit" class="submit">ボード作成</button>
-</form>
-<ul class="main-list">
-    <% boardList.forEach(function(boardItem) { %>
-        <li class="main-list__item">
-            <div class="board">
-                <p class="board__title"><%= boardItem.title %></p>
-                <p class="board__date"><%= boardItem.created_at %></p>
-            </div>
-        </li>
-    <% }); %>
-</ul>
+<div class="wrapper">
+    <p class="board-title"><%= board.title %></p>
+    <ul class="main-list">
+        <% messageList.forEach(function(messageItem) { %>
+            <li class="main-list__item">
+                <div class="message">
+                    <p class="message__title"><%= messageItem.message %></p>
+                    <p class="message__date"><%= messageItem.created_at %></p>
+                </div>
+            </li>
+        <% }); %>
+    </ul>
+    <form action="/boards" method="post" class="board-form">
+        <input type="text" name="message" class="input">
+        <input type="hidden" name="board_id" value="<%= board.board_id %>">
+        <button type="submit" class="submit">投稿</button>
+    </form>
+</div>
 </body>
 </html>
 ```
