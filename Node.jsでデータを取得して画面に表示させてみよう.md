@@ -208,6 +208,11 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     color: #ccc;
     text-align: right;
 }
+.white-bg {
+    padding: 10px;
+    border: 1px #ccc solid;
+    background-color: #fff;
+}
 .message__title {
 }
 .message__date {
