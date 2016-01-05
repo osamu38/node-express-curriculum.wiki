@@ -99,26 +99,7 @@ module.exports = router;
 
 ## メッセージを投稿しよう
 
-```JavaScript
-// 中略
-var router = express.Router();
-var moment = require('moment'); // 追加
-var connection = require('../mysqlConnection');
-// 中略
-
-// 中略
-router.post('/', function(req, res) {
-  var message = req.body.message;
-  var boardId = req.body.board_id;
-  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
-  var query = 'INSERT INTO messages (message, board_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + createdAt + '")';
-  connection.query(query, function(err, rows) {
-    res.redirect('/boards/' + boardId);
-  });
-});
-// 中略
-```
-
+では`/views/board.ejs`にメッセージを投稿するようのフォームを設置しましょう。
 
 ```HTML
     <!-- 中略 -->
@@ -131,3 +112,39 @@ router.post('/', function(req, res) {
     <a href="/">トップへもどる</a>
     <!-- 中略 -->
 ```
+
+前に作ったフォームと違うところは、`<input type="hidden" name="board_id" value="<%= board.board_id %>">`でしょう。
+
+サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって、画面側に見えない形でデータのやりとりをすることが可能です。
+
+```JavaScript
+var express = require('express');
+var router = express.Router();
+var moment = require('moment'); // 追加
+var connection = require('../mysqlConnection');
+
+router.get('/:board_id', function(req, res) {
+  var boardId = req.params.board_id;
+  var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  connection.query(query, function(err, rows) {
+    res.render('board', {
+        board: rows[0]
+    });
+  });
+});
+
+router.post('/', function(req, res) {
+  var message = req.body.message;
+  var boardId = req.body.board_id;
+  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
+  var query = 'INSERT INTO messages (message, board_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + createdAt + '")';
+  connection.query(query, function(err, rows) {
+    res.redirect('/boards/' + boardId);
+  });
+});
+
+module.exports = router;
+```
+
+特殊なことはしていませんね。では実際にPOSTしてみましょう。
+
