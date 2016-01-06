@@ -187,7 +187,7 @@ router.get('/:board_id', function(req, res) {
 
 本来であれば
 
-```
+```JavaScript
   var board, messages;
   connection.query(getBoardQuery, function(err, board) {
     board = board;
