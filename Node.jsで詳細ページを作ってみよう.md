@@ -245,6 +245,8 @@ JavaScriptは上から順番に処理されます。
 
 ②と③が**非同期処理**です。そのためいつ処理が終わるかわかりません。結果として④の時点では`board[0]`や`messages`には値が格納されていないため、エラーが起きてしまいます。
 
+では次にもともとのソースコードを見てみましょう。
+
 ```JavaScript
   connection.query(getBoardQuery, function(err, board) { // ①
     connection.query(getMessagesQuery, function(err, messages) { // ②（①の処理がいつ終わるかわかんないけど、次の処理はこれ）
