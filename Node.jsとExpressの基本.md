@@ -55,7 +55,7 @@ router.get('/', function(req, res, next) {
 
 #### views（クライアントサイド寄りのサーバーサイド）
 
-ここには`index.ejs`や`error.ejs`などのファイルが置いてあると思います。これらは画面側を作る上で必要なviewファイルです。既にhtmlを勉強している人ならわかると思いますが、`index.html`と変わりません。唯一の違いはサーバーサイドからこのファイルに対して動的な値を渡すことが出来ます。
+ここには`index.ejs`や`error.ejs`などのファイルが置いてあると思います。これらは画面側を作る上で必要なViewファイルです。既にhtmlを勉強している人ならわかると思いますが、`index.html`と変わりません。唯一の違いはサーバーサイドからこのファイルに対して動的な値を渡すことが出来ます。
 `routes`の中の`index.js`の6行目で
 
 ```JavaScript
@@ -99,7 +99,7 @@ res.render('index', { title: 'Express' });
 
 ![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
 
-このように表示されます。このように動的な値を表示できるviewファイルをtemplate engineと呼びます。
+このように表示されます。このように動的な値を表示できるViewファイルをtemplate engineと呼びます。
 
 ちなみに今回は<a href="http://www.embeddedjs.com/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
 
