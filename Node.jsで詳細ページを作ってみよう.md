@@ -4,7 +4,8 @@
 
   1. 詳細ページを表示させてみよう
   1. メッセージを投稿しよう
-  1. 
+  1. メッセージを表示させてみよう
+  1. トップページからリンクさせよう
 
 ## 詳細ページを表示させてみよう
 
@@ -42,10 +43,10 @@ var connection = require('../mysqlConnection');
 
 router.get('/:board_id', function(req, res) {
   var boardId = req.params.board_id;
-  var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
-  connection.query(query, function(err, rows) {
+  var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  connection.query(getBoardQuery, function(err, board) {
     res.render('board', {
-        board: rows[0]
+        board: board[0]
     });
   });
 });
@@ -68,7 +69,7 @@ module.exports = router;
 
 フォームから送られた場合は`req.body.board_id`となりますので、間違えないようにしましょう。
 
-ちなみにrowsは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`rows[0]`で展開して渡すとView側で使いやすくなります。
+ちなみにboardは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`board[0]`で展開して渡すとView側で使いやすくなります。
 
 次に`/views/board.ejs`というViewファイルの作成をします。
 
@@ -91,7 +92,7 @@ module.exports = router;
 </html>
 ```
 
-これを作成したあとに、http://localhost:3000/boards/1のURLにアクセスしてみましょう。
+これを作成したあとに、http://localhost:3000/boards/1にアクセスしてみましょう。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/detail.png)
 
@@ -115,7 +116,7 @@ module.exports = router;
 
 前に作ったフォームと違うところは、`<input type="hidden" name="board_id" value="<%= board.board_id %>">`でしょう。
 
-サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって、画面側に見えない形でデータのやりとりをすることが可能です。
+サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって画面側には見えない形でデータの送ることが可能です。
 
 ```JavaScript
 var express = require('express');
@@ -146,5 +147,120 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
-特殊なことはしていませんね。では実際にPOSTしてみましょう。
+前に作った投稿部分とほぼ同じロジックを使ってるので、説明を割愛します。
+では実際にPOSTしてみましょう。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/message_1.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/message_2.png)
+
+フォームからメッセージをPOSTすると...
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/message_3.png)
+
+ちゃんとメッセージがデータベースに格納されていますね！ではこのメッセージを画面に表示させてみましょう。
+
+## メッセージを表示させてみよう
+
+さっそく`routes/boards.js`を変更しましょう。
+
+```JavaScript
+// 中略
+router.get('/:board_id', function(req, res) {
+  var boardId = req.params.board_id;
+  var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  var getMessagesQuery = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages WHERE board_id = ' + boardId;
+  connection.query(getBoardQuery, function(err, board) {
+    connection.query(getMessagesQuery, function(err, messages) {
+      res.render('board', {
+        board: board[0],
+        messageList: messages
+      });
+    });
+  });
+});
+// 中略
+```
+
+`routes/boards.js`ではGETした場合の処理を書いていましたが、今回その処理の部分に変更を加えていきたいと思います。
+`var getMessagesQuery = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages WHERE board_id = ' + boardId;`　←このボードに紐付いたメッセージを取得するクエリーです。このクエリーをボードの情報を取得するクエリーの内部で投げています。
+
+本来であれば
+
+```
+  var board, messages;
+  connection.query(getBoardQuery, function(err, board) {
+    board = board;
+  });
+  connection.query(getMessagesQuery, function(err, messages) {
+    messages = messages;
+  });
+  res.render('board', {
+    board: board[0],
+    messageList: messages
+  });
+```
+
+といった形で処理をするとわかりやすいのですが、`connection.query();`は**非同期処理**なので、このようには書けません。
+
+では非同期処理とはなんなのか
+
+> Webブラウザは基本的に、JavaScriptコードを実行するとき、コードを上から順に1行ずつ実行します。
+また、関数を呼び出すと、その関数の実行が終了するまで（return文によって呼び出し元の関数に戻ってくるまで）次の行には進みません。
+さらに、JavaScriptコード実行中は他の処理は待ち状態になります。たとえば、マウスクリックイベントをイベントハンドラで処理している間にユーザーがキー入力を行っても、画面に入力した文字は反映されず、キー入力に対するイベントハンドラも実行されません（マウスクリックのハンドラの実行が終わった後に実行されます）。
+
+...よくわかりませんね。
+
+JavaScriptは上から順番に処理されます。
+
+```JavaScript
+  var board, messages; // ①
+  connection.query(getBoardQuery, function(err, board) { // ②
+    board = board; // ③
+  });
+  connection.query(getMessagesQuery, function(err, messages) { // ④
+    messages = messages; // ⑤
+  });
+  res.render('board', { // ⑥
+    board: board[0],
+    messageList: messages
+  });
+```
+
+みなさんはこのような順番で処理されると思いますが、実際は違います。
+
+```JavaScript
+  var board, messages; // ①
+  connection.query(getBoardQuery, function(err, board) { // ②（ひとまず処理を実行。いつ処理が終わるかわからない）
+    board = board; // ⑤か⑥（いつ処理が終わるかわからないので、⑤か⑥かわからない）
+  });
+  connection.query(getMessagesQuery, function(err, messages) { // ③（ひとまず処理を実行。いつ処理が終わるかわからない）
+    messages = messages; // ⑤か⑥（いつ処理が終わるかわからないので、⑤か⑥かわからない）
+  });
+  res.render('board', { // ④
+    board: board[0], // ④の時点ではboard[0]はundefined
+    messageList: messages // ④の時点ではmessagesはundefined
+  });
+```
+
+②と③が**非同期処理**です。そのためいつ処理が終わるかわかりません。結果として④の時点では`board[0]`や`messages`には値が格納されていないため、エラーが起きてしまいます。
+
+```JavaScript
+  connection.query(getBoardQuery, function(err, board) { // ①
+    connection.query(getMessagesQuery, function(err, messages) { // ②（①の処理がいつ終わるかわかんないけど、次の処理はこれ）
+      res.render('board', { // ③（②の処理がいつ終わるかわかんないけど、次の処理はこれ）
+        board: board[0], // ①の処理は終わっているのでboard[0]は存在する
+        messageList: messages // ②の処理は終わっているのでmessagesは存在する
+      });
+    });
+  });
+```
+
+といった感じで実装していたわけですね。非同期処理はネスト（インデント）が深くなりやすいのですが、これを解決する方法はたくさんあります。今後もJavaScriptをやる限り非同期処理とは向き合っていかなければいけないので、苦手意識をもたずに頑張りましょう。
+
+<a href="http://qiita.com/kiyodori/items/da434d169755cbb20447">詳しく知りたい人はこちら</a>
+
+
+## トップページからリンクさせよう
+
+
 
