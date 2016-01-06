@@ -56,7 +56,7 @@ module.exports = router;
 
 `routes/boards.js`内の処理で`router.get('/:board_id', ...`といった記述がありますが、どのようなURLに紐づくかを説明していきます。
 
-|メソッド|ルーティング（app.js）|ルーティング（個別）|URL|
+|メソッド|ルーティング（app.js）|ルーティング（個別のjs）|URL|
 |:---:|---|---|---|
 |GET|`app.use('/', routes);`|`router.get('/', ...`|localhost:3000|
 |POST|`app.use('/', routes);`|`router.post('/', ...`|localhost:3000|
