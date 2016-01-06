@@ -262,7 +262,57 @@ JavaScriptは上から順番に処理されます。
 
 <a href="http://qiita.com/kiyodori/items/da434d169755cbb20447">詳しく知りたい人はこちら</a>
 
+Viewに対してデータを渡すことはできたので、次にViewファイルをいじっていきましょう。
+
+```HTML
+    <!-- 中略 -->
+    <p class="main-title"><%= board.title %></p>
+    <% if (messageList.length) { %>
+        <div class="white-bg">
+            <ul class="main-list">
+                <% messageList.forEach(function(messageItem) { %>
+                    <li class="main-list__item">
+                        <div class="message">
+                            <p class="message__title"><%= messageItem.message %></p>
+                            <p class="message__date"><%= messageItem.created_at %></p>
+                        </div>
+                    </li>
+                <% }); %>
+            </ul>
+        </div>
+    <% } %>
+    <form action="/boards" method="post" class="board-form">
+    <!-- 中略 -->
+```
+
+
+これもトップページで作ったものと同じような実装ですが、今回はif文を使っています。
+
+`<% if (messageList.length) { %>`　これはメッセージが1件でもある場合のみリストを表示させるような処理をしています。
+
+他にも「ログインしているユーザー」や「ブロックされている」などで場合分けが可能です。
+
+![]()
 
 ## トップページからリンクさせよう
+
+URLを直接叩けばページを表示することができますが、出来ればボードをクリックしたらリンクする方が便利なのでつないでみましょう。
+
+```HTML
+                <!-- 中略 -->
+                <li class="main-list__item">
+                    <a href="/boards/<%= boardItem.board_id %>" class="message">
+                        <p class="message__title"><%= messageItem.message %></p>
+                        <p class="message__date"><%= messageItem.created_at %></p>
+                    </a>
+                </li>
+                <!-- 中略 -->
+```
+
+これでリンクを設定することができました。試しに押してみると遷移すると思います。
+
+ここまででNode.jsの基礎中の基礎編は完了です。
+
+
 
 
