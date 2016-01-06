@@ -292,7 +292,11 @@ Viewに対してデータを渡すことはできたので、次にViewファイ
 
 他にも「ログインしているユーザー」や「ブロックされている」などで場合分けが可能です。
 
+Viewも完成したので、さっそくlocalhost:3000/boards/1をみてみましょう。
+
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/message_4.png)
+
+メッセージが表示されるようになりました！これで詳細ページの実装は完了です。
 
 ## トップページからリンクさせよう
 
