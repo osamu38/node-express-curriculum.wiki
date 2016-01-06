@@ -67,7 +67,7 @@ module.exports = router;
 
 そしてこの`:board_id`の取得方法が`req.params.board_id`です。
 
-フォームから送られた場合は`req.body.board_id`となりますので、間違えないようにしましょう。
+フォームから送られた場合は`req.body.board_id`となるので、間違えないようにしましょう。
 
 ちなみにboardは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`board[0]`で展開して渡すとView側で使いやすくなります。
 
