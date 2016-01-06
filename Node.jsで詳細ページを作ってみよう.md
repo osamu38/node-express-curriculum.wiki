@@ -182,7 +182,8 @@ router.get('/:board_id', function(req, res) {
 ```
 
 `routes/boards.js`ではGETした場合の処理を書いていましたが、今回その処理の部分に変更を加えていきたいと思います。
-`var getMessagesQuery = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages WHERE board_id = ' + boardId;`　←このボードに紐付いたメッセージを取得するクエリーです。このクエリーをボードの情報を取得するクエリーの内部で投げています。
+
+なぜか`connection.query();`の中に`connection.query();`がありますね。気持ち悪いですね。
 
 本来であれば
 
@@ -200,7 +201,7 @@ router.get('/:board_id', function(req, res) {
   });
 ```
 
-といった形で処理をするとわかりやすいのですが、`connection.query();`は**非同期処理**なので、このようには書けません。
+といった形で処理をするとわかりやすいのですが、`connection.query();`は実は**非同期処理**なのです。なのでこのようには書けません。
 
 では非同期処理とはなんなのか
 
