@@ -118,6 +118,8 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
+ここも特別なことをしていませんね。最後に`/login`にリダイレクトしていますが、まだ作っていないのでエラー画面が出ると思いますが、気にしないでください。
+
 ```HTML
 <!DOCTYPE html>
 <html>
@@ -146,6 +148,18 @@ module.exports = router;
 </html>
 ```
 
+View画面もこれで完了。ではさっそく`/register`にアクセスして、ユーザー登録してみましょう。
+
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/user_record.png)
-## express-sessionを導入しよう
+
+無事ユーザー登録完了できましたね！この調子でログイン機能を実装しましょう。
+
+## ログイン機能を実装しよう
+
+ログイン機能を実装する前にNode.jsでセッションを利用するためのmodule、`express-session`を導入しましょう。
+
+```
+$ npm install express-session --save
+```
+
