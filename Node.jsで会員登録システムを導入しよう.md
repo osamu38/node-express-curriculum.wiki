@@ -132,15 +132,19 @@ module.exports = router;
 <div class="wrapper">
     <p class="main-title">新規会員登録</p>
     <form action="/register" method="post" class="board-form">
-        <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br><br>
-        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br><br>
-        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br><br>
+        <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br>
+        <br>
+        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
+        <br>
+        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br>
+        <br>
         <button type="submit" class="submit">新規会員登録</button>
     </form>
     <a href="/">トップへもどる</a>
 </div>
 </body>
 </html>
+
 ```
 
 
