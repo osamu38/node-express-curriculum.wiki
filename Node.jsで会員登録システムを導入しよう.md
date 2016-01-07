@@ -164,3 +164,23 @@ View画面もこれで完了。ではさっそく`/register`にアクセスし�
 $ npm install express-session --save
 ```
 
+installが完了後にapp.jsを変更しましょう。
+
+```JavaScript
+// 中略
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(session({
+  secret: 'keyboard cat',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { secure: true }
+}));
+
+app.use('/', routes);
+// 中略
+```
+
+ここではセッションが使えるように`app.js`に設定していますが、何を設定しているかは今説明しても少し難しいので、特に説明しません。
+
+知りたい人は<a href="http://qiita.com/moomoo-ya/items/00f89e425a3034b8ea14">ここ</a>でも見てください。
+
