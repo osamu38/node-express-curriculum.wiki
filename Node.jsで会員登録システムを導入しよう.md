@@ -42,7 +42,15 @@
 
 ## データベースを会員登録用に変更しよう
 
+users
 
+|カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
+|---|---|---|---|---|---|---|---|---|---|
+|user_id|INT|11|false|false|false|false|PRI||auto_increment|
+|user_name|VARCHAR|255|false|false|false|false|||None|
+|email|VARCHAR|255|false|false|false|false|||None|
+|password|VARCHAR|255|false|false|false|false|||None|
+|created_at|DATETIME||false|false|false|false|||None|
 
 ## 新規登録機能を実装しよう
 
