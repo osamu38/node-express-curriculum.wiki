@@ -168,6 +168,15 @@ installが完了後にapp.jsを変更しましょう。
 
 ```JavaScript
 // 中略
+var bodyParser = require('body-parser');
+var session = require('express-session'); // 追加
+
+var routes = require('./routes/index');
+// 中略
+
+
+
+// 中略
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
   secret: 'keyboard cat',
