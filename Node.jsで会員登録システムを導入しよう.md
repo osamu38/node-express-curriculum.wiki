@@ -151,6 +151,7 @@ module.exports = router;
 View画面もこれで完了。ではさっそく`/register`にアクセスして、ユーザー登録してみましょう。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register_finished.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/user_record.png)
 
 無事ユーザー登録完了できましたね！この調子でログイン機能を実装しましょう。
