@@ -144,8 +144,8 @@ module.exports = router;
 </div>
 </body>
 </html>
-
 ```
 
-
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/user_record.png)
 ## express-sessionを導入しよう
