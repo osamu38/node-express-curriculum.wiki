@@ -106,7 +106,7 @@ module.exports = router;
     <!-- 中略 -->
     <p class="board-title"><%= board.title %></p>
     <form action="/boards" method="post" class="board-form">
-        <input type="text" name="message" class="input">
+        <input type="text" name="message" class="input" required>
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <button type="submit" class="submit">投稿</button>
     </form>
@@ -316,6 +316,5 @@ URLを直接叩けばページを表示することができますが、出来�
 これでリンクを設定することができました。試しに押してみると遷移すると思います。
 
 ここまででNode.jsの基礎中の基礎編は完了です。
-
 
 
