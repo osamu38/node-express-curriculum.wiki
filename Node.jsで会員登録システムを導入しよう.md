@@ -42,6 +42,18 @@
 
 ## データベースを会員登録用に変更しよう
 
+会員登録システムを実装するので、usersテーブルが必要になります。またそれに伴ってboardsとmessagesにも`user_id`を紐付けてあげましょう。
+
+### users
+
+|カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
+|---|---|---|---|---|---|---|---|---|---|
+|user_id|INT|11|false|false|false|false|PRI||auto_increment|
+|user_name|VARCHAR|255|false|false|false|false|||None|
+|email|VARCHAR|255|false|false|false|false|||None|
+|password|VARCHAR|255|false|false|false|false|||None|
+|created_at|DATETIME||false|false|false|false|||None|
+
 ### boards（user_idを追加）
 
 |カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
@@ -54,19 +66,82 @@
 |---|---|---|---|---|---|---|---|---|---|
 |user_id|INT|11|false|false|false|false|||None|
 
-### users
-
-|カラム|型|長さ|符号ﾅｼ|ｾﾞﾛﾌｨﾙ|ﾊﾞｲﾅﾘ|ﾇﾙ許可|キー|デフォルト|追加情報|
-|---|---|---|---|---|---|---|---|---|---|
-|user_id|INT|11|false|false|false|false|PRI||auto_increment|
-|user_name|VARCHAR|255|false|false|false|false|||None|
-|email|VARCHAR|255|false|false|false|false|||None|
-|password|VARCHAR|255|false|false|false|false|||None|
-|created_at|DATETIME||false|false|false|false|||None|
 
 ## 新規登録機能を実装しよう
 
 ではさっそく新規登録機能を実装しましょう。
+
+いつもどおり、`app.js`からいじっていきましょう。
+
+```JavaScript
+// 中略
+var boards = require('./routes/boards');
+var register = require('./routes/register'); // 追加
+
+var app = express();
+// 中略
+
+
+
+// 中略
+app.use('/boards', boards);
+app.use('/register', register); // 追加
+
+// catch 404 and forward to error handler
+app.use(function(req, res, next) {
+// 中略
+```
+
+次に`routes/register.js`を作成します。
+
+```JavaScript
+var express = require('express');
+var router = express.Router();
+var moment = require('moment');
+var connection = require('../mysqlConnection');
+
+router.get('/', function(req, res) {
+  res.render('register');
+});
+
+router.post('/', function(req, res) {
+  var userName = req.body.user_name;
+  var email = req.body.email;
+  var password = req.body.password;
+  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
+  var query = 'INSERT INTO users (userName, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")';
+  connection.query(query, function(err, rows) {
+    res.redirect('/login');
+  });
+});
+
+module.exports = router;
+```
+
+```HTML
+<!DOCTYPE html>
+<html>
+<head>
+<title>新規会員登録</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<link rel='stylesheet' href='/stylesheets/style.css'>
+</head>
+<body>
+<div class="wrapper">
+    <p class="main-title">新規会員登録</p>
+    <form action="/register" method="post" class="board-form">
+        <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br><br>
+        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br><br>
+        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br><br>
+        <button type="submit" class="submit">新規会員登録</button>
+    </form>
+    <a href="/">トップへもどる</a>
+</div>
+</body>
+</html>
+```
 
 
 ## express-sessionを導入しよう
