@@ -203,7 +203,7 @@ app.use(function(req, res, next) {
 
 ここではセッションが使えるように`app.js`に設定していますが（ついでにログインページのルーティングも設定しています）、何を設定しているかは今説明しても少し難しいので、特に説明しません。
 
-知りたい人は<a href="http://qiita.com/moomoo-ya/items/00f89e425a3034b8ea14">ここ</a>でも見てください。
+知りたい人は<a href="https://github.com/expressjs/session">ここ</a>を見てください。
 
 では次に`routes/login.js`を作成したいと思います。
 
@@ -240,7 +240,14 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
-ここでは
+まず先にPOSTの方から説明していきます。
+
+`var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';`　←今回のqueryはEメールとパスワードが一致しているユーザーを1件だけ返すSQLです。
+
+`var userId = (rows.length)? rows[0].user_id: false;`
+
+
+
 
 ```HTML
 <!DOCTYPE html>
