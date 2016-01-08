@@ -220,10 +220,10 @@ router.get('/:board_id', function(req, res) {
 router.post('/', function(req, res) {
   var email = req.body.email;
   var password = req.body.password;
-  var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT = 1';
+  var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '"';
   connection.query(query, function(err, rows) {
     var userId = (rows.length)? rows[0].user_id: false;
-    if (!err) {
+    if (userId) {
       req.session.userId = userId;
       res.redirect('/');
     } else {
@@ -235,4 +235,32 @@ router.post('/', function(req, res) {
 });
 
 module.exports = router;
+```
+
+では
+
+```HTML
+<!DOCTYPE html>
+<html>
+<head>
+<title>ログイン</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<link rel='stylesheet' href='/stylesheets/style.css'>
+</head>
+<body>
+<div class="wrapper">
+    <p class="main-title">ログイン</p>
+    <form action="/login" method="post" class="board-form">
+        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
+        <br>
+        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br>
+        <br>
+        <button type="submit" class="submit">ログイン</button>
+    </form>
+    <a href="/">トップへもどる</a>
+</div>
+</body>
+</html>
 ```
