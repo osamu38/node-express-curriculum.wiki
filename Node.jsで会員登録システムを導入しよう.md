@@ -331,3 +331,6 @@ module.exports = router;
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_3.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_4.png)
+
+うんうん。エラー用の文言がちゃんと表示されているのがわかると思います。
+
