@@ -220,7 +220,7 @@ router.get('/:board_id', function(req, res) {
 router.post('/', function(req, res) {
   var email = req.body.email;
   var password = req.body.password;
-  var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '"';
+  var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';
   connection.query(query, function(err, rows) {
     var userId = (rows.length)? rows[0].user_id: false;
     if (userId) {
@@ -237,7 +237,7 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
-では
+ここでは
 
 ```HTML
 <!DOCTYPE html>
@@ -259,6 +259,9 @@ module.exports = router;
         <br>
         <button type="submit" class="submit">ログイン</button>
     </form>
+    <% if (typeof noUser !== 'undefined') { %>
+        <p><%= noUser %></p><br>
+    <% } %>
     <a href="/">トップへもどる</a>
 </div>
 </body>
