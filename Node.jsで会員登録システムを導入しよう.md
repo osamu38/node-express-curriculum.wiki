@@ -314,4 +314,20 @@ module.exports = router;
 
 まぁこんな風に書けばいいのかーぐらいに思っておいてください。
 
+ではさっそくViewができたので`localhost:3000/login`にアクセスしてみましょう。
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login.png)
+
+画面の方は大丈夫そうですね！
+
+ではさっそくログインしてみます。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_2.png)
+
+
+うまく`/`にリダイレクトされていますね。
+
+では次にメールアドレスを異なったものを入力してPOSTしてみます。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_3.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_4.png)
