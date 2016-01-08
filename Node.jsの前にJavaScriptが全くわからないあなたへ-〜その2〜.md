@@ -170,8 +170,11 @@ var str = (flag)? '真実です': '虚偽です';
 console.log(str);
 ```
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/ternary_operation.png)
 
+三項演算子は`var 変数 = 条件式? trueの場合: falseの場合;`といった構文で、今回の場合は条件式が`false`になるので変数`str`には`'虚偽です'`が代入されます。
 
+if文を使うよりも短く書けるので、是非活用してください。
 
 #### 繰り返し処理をしてみよう
 
