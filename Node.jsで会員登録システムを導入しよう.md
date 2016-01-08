@@ -172,6 +172,12 @@ var bodyParser = require('body-parser');
 var session = require('express-session'); // 追加
 
 var routes = require('./routes/index');
+var users = require('./routes/users');
+var boards = require('./routes/boards');
+var register = require('./routes/register');
+var login = require('./routes/login');　// 追加
+
+var app = express();
 // 中略
 
 
@@ -186,10 +192,47 @@ app.use(session({
 }));
 
 app.use('/', routes);
+app.use('/users', users);
+app.use('/boards', boards);
+app.use('/register', register);
+app.use('/login', login); // 追加
+
+// catch 404 and forward to error handler
+app.use(function(req, res, next) {
 // 中略
 ```
 
-ここではセッションが使えるように`app.js`に設定していますが、何を設定しているかは今説明しても少し難しいので、特に説明しません。
+ここではセッションが使えるように`app.js`に設定していますが（ついでにログインページのルーティングも設定しています）、何を設定しているかは今説明しても少し難しいので、特に説明しません。
 
 知りたい人は<a href="http://qiita.com/moomoo-ya/items/00f89e425a3034b8ea14">ここ</a>でも見てください。
 
+では次に`routes/login.js`を作成したいと思います。
+
+```JavaScript
+var express = require('express');
+var router = express.Router();
+var connection = require('../mysqlConnection');
+
+router.get('/:board_id', function(req, res) {
+  res.render('login');
+});
+
+router.post('/', function(req, res) {
+  var email = req.body.email;
+  var password = req.body.password;
+  var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT = 1';
+  connection.query(query, function(err, rows) {
+    var userId = (rows.length)? rows[0].user_id: false;
+    if (!err) {
+      req.session.userId = userId;
+      res.redirect('/');
+    } else {
+      res.render('login', {
+        noUser: 'メールアドレスとパスワードが一致するユーザーはいません'
+      });
+    }
+  });
+});
+
+module.exports = router;
+```
