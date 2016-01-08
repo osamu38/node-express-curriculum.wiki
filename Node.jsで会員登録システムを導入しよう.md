@@ -240,14 +240,47 @@ router.post('/', function(req, res) {
 module.exports = router;
 ```
 
-まず先にPOSTの方から説明していきます。
+まず先にPOSTの処理から説明していきます。
 
-`var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';`　←今回のqueryはEメールとパスワードが一致しているユーザーを1件だけ返すSQLです。
+`var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';`
+
+今回のqueryはEメールとパスワードが一致しているユーザーを1件だけ返すSQLです。
 
 `var userId = (rows.length)? rows[0].user_id: false;`
 
+`userId`という変数にユーザーのユーザーのデータが返ってきた場合のみ`user_id`を代入しており、データが返ってこない（該当するユーザーが存在しない）場合は`false`を代入しています。
+
+つまり次のif文の条件式では
+
+該当するユーザーがいる場合は
+
+```JavaScript
+      req.session.userId = userId;
+      res.redirect('/');
+```
+
+を実行します。
+
+ここでは`'/'`にリダイレクトする前にセッションにユーザーIDを保存しています。←**超重要**
+
+該当するユーザーがいない場合は
+
+```JavaScript
+      res.render('login', {
+        noUser: 'メールアドレスとパスワードが一致するユーザーはいません'
+      });
+```
+
+を実行します。
+
+ここでは、Viewファイルに対してエラー用の文言を渡しています。
+
+次にGETの処理を説明します。
+
+ログインページは当然ですが既にログインしているユーザーが来るページではありません。そのため既にログインしている（`req.session.user_id`がある）ユーザーは`'/'`にリダイレクトするような処理を入れています。
 
 
+ログインするためのロジックはこれで完了したので、次にViewの実装をしましょう。
 
 ```HTML
 <!DOCTYPE html>
@@ -277,3 +310,9 @@ module.exports = router;
 </body>
 </html>
 ```
+
+基本的にはいつも通りですが、if文の書き方が少しだけ特殊です。
+
+まぁこんな風に書けばいいのかーぐらいに思っておいてください。
+
+
