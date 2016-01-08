@@ -325,7 +325,7 @@ module.exports = router;
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_2.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/new_design.png)
 
-うまく`/`にリダイレクトされていますね。
+うまく`/`にリダイレクトされていますね。この状態で`/login`にアクセスしても`/`にリダイレクトされると思うので試してみてください。
 
 では次にメールアドレスを異なったものを入力してPOSTしてみます。
 
@@ -334,3 +334,12 @@ module.exports = router;
 
 うんうん。エラー用の文言がちゃんと表示されているのがわかると思います。
 
+ではここまで確認ができたら次はトップページが表示される前に`user_id`をもとにユーザー情報をトップに表示させる処理を導入したいと思います。
+
+まず最初に
+
+
+
+
+
+このようにして会員登録機能は実装されているというのがわかったでしょうか？ちなみにサーバーを再起動するとセッションが消えてしまうので、
