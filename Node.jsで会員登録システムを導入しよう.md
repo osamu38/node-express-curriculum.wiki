@@ -164,7 +164,7 @@ View画面もこれで完了。ではさっそく`/register`にアクセスし�
 $ npm install express-session --save
 ```
 
-installが完了後にapp.jsを変更しましょう。
+install完了後にapp.jsを変更しましょう。
 
 ```JavaScript
 // 中略
