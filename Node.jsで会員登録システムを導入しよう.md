@@ -212,8 +212,12 @@ var express = require('express');
 var router = express.Router();
 var connection = require('../mysqlConnection');
 
-router.get('/:board_id', function(req, res) {
-  res.render('login');
+router.get('/', function(req, res) {
+  if (req.session.userId) {
+    res.redirect('/');
+  } else {
+    res.render('login');
+  }
 });
 
 router.post('/', function(req, res) {
