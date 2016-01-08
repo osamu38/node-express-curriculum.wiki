@@ -109,7 +109,7 @@ router.post('/', function(req, res) {
   var email = req.body.email;
   var password = req.body.password;
   var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
-  var query = 'INSERT INTO users (userName, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")';
+  var query = 'INSERT INTO users (user_name, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")';
   connection.query(query, function(err, rows) {
     res.redirect('/login');
   });
