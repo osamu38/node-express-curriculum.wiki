@@ -323,7 +323,7 @@ module.exports = router;
 ではさっそくログインしてみます。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_2.png)
-
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/new_design.png)
 
 うまく`/`にリダイレクトされていますね。
 
