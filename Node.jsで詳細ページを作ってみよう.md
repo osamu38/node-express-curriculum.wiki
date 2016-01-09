@@ -85,7 +85,7 @@ module.exports = router;
 </head>
 <body>
 <div class="wrapper">
-    <p class="board-title"><%= board.title %></p>
+    <p class="main-title"><%= board.title %></p>
     <a href="/">トップへもどる</a>
 </div>
 </body>
@@ -104,7 +104,7 @@ module.exports = router;
 
 ```HTML
     <!-- 中略 -->
-    <p class="board-title"><%= board.title %></p>
+    <p class="main-title"><%= board.title %></p>
     <form action="/boards" method="post" class="board-form">
         <input type="text" name="message" class="input" required>
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
