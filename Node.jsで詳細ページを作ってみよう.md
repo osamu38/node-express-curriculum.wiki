@@ -306,8 +306,8 @@ URLを直接叩けばページを表示することができますが、出来�
                 <!-- 中略 -->
                 <li class="main-list__item">
                     <a href="/boards/<%= boardItem.board_id %>" class="message">
-                        <p class="message__title"><%= messageItem.message %></p>
-                        <p class="message__date"><%= messageItem.created_at %></p>
+                        <p class="message__title"><%= boardItem.title %></p>
+                        <p class="message__date"><%= boardItem.created_at %></p>
                     </a>
                 </li>
                 <!-- 中略 -->
