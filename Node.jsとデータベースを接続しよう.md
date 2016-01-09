@@ -170,7 +170,7 @@ module.exports = connection;
 ```JavaScript
 // 中略
 var moment = require('moment');
-var connection = require('../mysqlConnection');
+var connection = require('../mysqlConnection'); // 追加
 
 /* GET home page. */
 router.get('/', function(req, res) {
