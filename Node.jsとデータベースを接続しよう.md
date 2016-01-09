@@ -148,10 +148,10 @@ $ npm install --save mysql
 var mysql = require('mysql');
 
 var connection = mysql.createConnection({
-    host: '127.0.0.1',
-    user: 'root',
-    password: '',
-    database: 'bulletin_board'
+  host: '127.0.0.1',
+  user: 'root',
+  password: '',
+  database: 'bulletin_board'
 });
 
 module.exports = connection;
