@@ -100,7 +100,7 @@ var router = express.Router();
 var moment = require('moment');
 var connection = require('../mysqlConnection');
 
-router.get('/', function(req, res) {
+router.get('/', function(req, res, next) {
   res.render('register');
 });
 
@@ -212,7 +212,7 @@ var express = require('express');
 var router = express.Router();
 var connection = require('../mysqlConnection');
 
-router.get('/', function(req, res) {
+router.get('/', function(req, res, next) {
   if (req.session.userId) {
     res.redirect('/');
   } else {
@@ -220,7 +220,7 @@ router.get('/', function(req, res) {
   }
 });
 
-router.post('/', function(req, res) {
+router.post('/', function(req, res, next) {
   var email = req.body.email;
   var password = req.body.password;
   var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';
