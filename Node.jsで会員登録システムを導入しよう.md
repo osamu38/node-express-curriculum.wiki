@@ -104,11 +104,11 @@ router.get('/', function(req, res) {
   res.render('register');
 });
 
-router.post('/', function(req, res) {
+router.post('/', function(req, res, next) {
   var userName = req.body.user_name;
   var email = req.body.email;
   var password = req.body.password;
-  var createdAt = moment().format("YYYY-MM-DD HH:mm:ss");
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO users (user_name, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")';
   connection.query(query, function(err, rows) {
     res.redirect('/login');
