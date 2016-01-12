@@ -61,6 +61,27 @@ user.say(); // Hello! My name is arata!
 
 このようにして、オブジェクトにメソッドやプロパティをもたせてプログラミングすることをオブジェクト指向と言います。JavaScriptにはこの方法以外でもオブジェクト指向を実装する方法はありますが、今回はそこまでは説明しません。（ちなみに厳密にはオブジェクト指向ではなく、オブジェクト指向っぽいものです。）
 
+#### 関数からオブジェクトのメソッドに変換しよう
+
+```JavaScript
+var calculation = {};
+
+function add(x, y) {
+    return x + y;
+}
+function subtract(x, y) {
+    return x - y;
+}
+function multiply(x, y) {
+    return x * y;
+}
+function divide(x, y) {
+    return x / y;
+}
+```
+
+`calculation`は空のオブジェクトです。このオブジェクトに4つの関数をメソッドとして紐付けてみましょう。
+
 #### 関数実行後に次の関数を実行させてみよう
 
 ```JavaScript
