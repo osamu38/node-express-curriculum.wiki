@@ -37,7 +37,7 @@
 
 ## フォームからリクエストを受け取ろう
 
-次にいじるのは`routes/index.js`です。
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 var express = require('express');
@@ -65,6 +65,8 @@ module.exports = router;
 ちなみにViewファイルは`views`フォルダの中の`~.js`です。この`~`の部分を第一引数に渡してあげましょう。なぜこのフォルダと紐付いているかというと、`app.js`の13行目の`app.set('views', path.join(__dirname, 'views'));`で`views`をViewフォルダとして設定しているからです。
 
 ではこのソースにpostされた場合の処理を追加してみましょう。
+
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -101,6 +103,8 @@ JavaScriptでは日付を取得することはできますが、このような�
 ```
 $ npm install --save moment
 ```
+
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 var express = require('express');
@@ -144,6 +148,8 @@ $ npm install --save mysql
 
 #### 汎用的なデータベース接続モジュールを作成しよう
 
+`mysqlConnection.js`を作成します。
+
 ```JavaScript
 var mysql = require('mysql');
 
@@ -166,6 +172,8 @@ module.exports = connection;
 これで`mysqlConnection.js`は完成です。データベースに接続するモジュールが完成しましたね！
 
 #### データベースにデータを入れてみよう
+
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
