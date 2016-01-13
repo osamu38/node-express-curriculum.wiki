@@ -10,7 +10,7 @@
 
 前回の課題でフォームからリクエストを送り、サーバーサイドからデータベースにデータの挿入をするところまではできるようになったので、今回はデータの取得をしてみたいと思います。
 
-`routes/index.js`を編集していきます。
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -29,6 +29,8 @@ router.get('/', function(req, res, next) {
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/rows.png)
 
 ちゃんとデータが取得できていますね！このデータをViewに渡してあげましょう。
+
+`routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -49,6 +51,8 @@ router.get('/', function(req, res, next) {
 ## 取得したデータを表示させてみよう
 
 データも取得してViewに渡せたので、View側で取得した値を展開しましょう。`views/index.ejs`を編集します。
+
+`views/index.ejs`を以下のように書き換えます。
 
 ```HTML
 // 中略
@@ -81,7 +85,7 @@ EJSではView側に配列が渡された場合に配列の`forEach(function() {}
 
 ## 見栄えが寂しいのでスタイルを当ててみよう
 
-`public/stylesheets/style.css`を変更します。
+`public/stylesheets/style.css`を以下のように書き換えます。
 
 ```CSS
 /* http://meyerweb.com/eric/tools/css/reset/
@@ -244,6 +248,8 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 ```
 
 スマートフォンで表示できるようにメタを追加しましょう。
+
+`views/index.ejs`を以下のように書き換えます。
 
 ```HTML
 <!-- 中略 -->
