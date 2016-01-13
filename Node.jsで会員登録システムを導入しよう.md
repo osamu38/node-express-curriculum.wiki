@@ -415,6 +415,7 @@ app.use(function(req, res, next) {
 
 `routes/logout.js`を作成します。
 
+```JavaScript
 var express = require('express');
 var router = express.Router();
 
@@ -424,12 +425,8 @@ router.get('/', function(req, res, next) {
 });
 
 module.exports = router;
+```
 
-ロジックはこれだけです。`req.session.destroy();`でセッションを破棄するので、ログアウトされている状態になります。
+ロジックはこれだけです。`/logout`にアクセスすると`req.session.destroy();`でセッションを破棄するので、ログアウトされている状態になります。
 
-
-
-
-
-
-このようにして会員登録機能は実装されているというのがわかったでしょうか？ちなみにサーバーを再起動するとセッションが消えてしまうので、
+このようにして会員登録機能は実装されているというのがわかったでしょうか？ちなみにサーバーを再起動するとセッションが消えてしまうので、注意しましょう！
