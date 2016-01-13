@@ -24,7 +24,7 @@ router.get('/', function(req, res, next) {
 // 中略
 ```
 
-このソースコードに変更したあとに`'/'`にアクセスすると...
+このソースコードに変更したあとに`'/'`にアクセスした後にターミナルを見ると...
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/rows.png)
 
