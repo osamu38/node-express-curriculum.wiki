@@ -71,7 +71,7 @@
 
 ではさっそく新規登録機能を実装しましょう。
 
-いつもどおり、`app.js`からいじっていきましょう。
+`app.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -92,7 +92,7 @@ app.use(function(req, res, next) {
 // 中略
 ```
 
-次に`routes/register.js`を作成します。
+`routes/register.js`を作成します。
 
 ```JavaScript
 var express = require('express');
@@ -119,6 +119,8 @@ module.exports = router;
 ```
 
 ここも特別なことをしていませんね。最後に`/login`にリダイレクトしていますが、まだ作っていないのでエラー画面が出ると思いますが、気にしないでください。
+
+`views/register.ejs`を作成します。
 
 ```HTML
 <!DOCTYPE html>
@@ -164,7 +166,7 @@ View画面もこれで完了。ではさっそく`/register`にアクセスし�
 $ npm install express-session --save
 ```
 
-install完了後にapp.jsを変更しましょう。
+`app.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -205,7 +207,7 @@ app.use(function(req, res, next) {
 
 知りたい人は<a href="https://github.com/expressjs/session">ここ</a>を見てください。
 
-では次に`routes/login.js`を作成したいと思います。
+`routes/login.js`を作成します。
 
 ```JavaScript
 var express = require('express');
@@ -280,6 +282,8 @@ module.exports = router;
 ログインページは既にログインしているユーザーが来るページではありません。そのため既にログインしている（`req.session.user_id`がある）ユーザーは`/`にリダイレクトするような処理を入れています。
 
 ログインするためのロジックはこれで完了したので、次にViewの実装をしましょう。
+
+`views/login.ejs`
 
 ```HTML
 <!DOCTYPE html>
