@@ -399,7 +399,7 @@ module.exports = function(req, res, next) {
 var login = require('./routes/login');
 var logout = require('../routes/logout'); // 追加
 
-var app = express();
+var setUser = require('../setUser');
 // 中略
 
 
