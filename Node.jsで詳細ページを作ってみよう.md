@@ -13,6 +13,8 @@
 
 新規ページを作成する場合は最初に`app.js`でルーティングの設定します。
 
+`app.js`を以下のように書き換えます。
+
 ```JavaScript
 // 中略
 var users = require('./routes/users');
@@ -34,7 +36,7 @@ app.use(function(req, res, next) {
 
 このあとに作る`routes/boards.js`を`/boards`というURLに紐付ける処理をしています。
 
-では`routes/boards.js`を作成しましょう。
+`routes/boards.js`を作成します。
 
 ```JavaScript
 var express = require('express');
@@ -71,7 +73,7 @@ module.exports = router;
 
 ちなみにboardは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`board[0]`で展開して渡すとView側で使いやすくなります。
 
-次に`/views/board.ejs`というViewファイルの作成をします。
+`/views/board.ejs`を作成します。
 
 ```HTML
 <!DOCTYPE html>
@@ -102,6 +104,8 @@ module.exports = router;
 
 では`/views/board.ejs`にメッセージを投稿するようのフォームを設置しましょう。
 
+`/views/board.ejs`を以下のように書き換えます。
+
 ```HTML
     <!-- 中略 -->
     <p class="main-title"><%= board.title %></p>
@@ -117,6 +121,8 @@ module.exports = router;
 前に作ったフォームと違うところは、`<input type="hidden" name="board_id" value="<%= board.board_id %>">`でしょう。
 
 サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって画面側には見えない形でデータの送ることが可能です。
+
+`routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
 var express = require('express');
@@ -161,7 +167,7 @@ module.exports = router;
 
 ## メッセージを表示させてみよう
 
-さっそく`routes/boards.js`を変更しましょう。
+`routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -264,6 +270,8 @@ JavaScriptは上から順番に処理されます。
 
 Viewに対してデータを渡すことはできたので、次にViewファイルをいじっていきましょう。
 
+`views/board.ejs`を以下のように書き換えます。
+
 ```HTML
     <!-- 中略 -->
     <p class="main-title"><%= board.title %></p>
@@ -301,6 +309,8 @@ Viewも完成したので、さっそくlocalhost:3000/boards/1をみてみま�
 ## トップページからリンクさせよう
 
 URLを直接叩けばページを表示することができますが、出来ればボードをクリックしたらリンクする方が便利なのでつないでみましょう。
+
+`views/index.ejs`を以下のように書き換えます。
 
 ```HTML
                 <!-- 中略 -->
