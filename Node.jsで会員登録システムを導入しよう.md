@@ -338,9 +338,95 @@ module.exports = router;
 
 うんうん。エラー用の文言がちゃんと表示されているのがわかると思います。
 
-ではここまで確認ができたら次はトップページが表示される前に`user_id`をもとにユーザー情報をトップに表示させる処理を導入したいと思います。
+ここまで確認ができたのでトップページが表示される前に`user_id`をもとにユーザー情報をトップに表示させる処理を導入したいと思います。
 
-まず最初に
+`app.js`を書き換えます。
+
+```JavaScript
+// 中略
+var login = require('./routes/login');
+
+var setUser = require('../setUser'); // 追加
+
+var app = express();
+// 中略
+
+
+
+// 中略
+}));
+
+app.use('/', setUser, routes); // 変更
+app.use('/users', users);
+app.use('/boards', setUser, boards); // 変更
+app.use('/register', register);
+// 中略
+```
+
+`setUser.js`を作成します。
+
+```JavaScript
+var connection = require('./mysqlConnection');
+
+module.exports = function(req, res, next) {
+  var userId = req.session.userId;
+  if (userId) {
+    var query = 'SELECT user_name FROM users WHERE user_id = ' + userId;
+    connection.query(query, function(err, rows) {
+      if (typeof rows !== 'undefined') {
+        res.locals.user = (rows.length)? rows[0]: false;
+      }
+    });
+  }
+  next();
+};
+
+```
+
+
+
+
+
+
+## ログアウト機能を実装しよう
+
+ログアウト機能は非常に簡単です。ただセッションを破棄すればいいだけです。
+
+`app.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+var login = require('./routes/login');
+var logout = require('../routes/logout'); // 追加
+
+var app = express();
+// 中略
+
+
+
+// 中略
+app.use('/login', login);
+app.use('/logout', logout); // 追加
+
+// catch 404 and forward to error handler
+app.use(function(req, res, next) {
+// 中略
+```
+
+`routes/logout.js`を作成します。
+
+var express = require('express');
+var router = express.Router();
+
+router.get('/', function(req, res, next) {
+  req.session.destroy();
+  res.redirect('/login');
+});
+
+module.exports = router;
+
+ロジックはこれだけです。`req.session.destroy();`でセッションを破棄するので、ログアウトされている状態になります。
+
 
 
 
