@@ -31,7 +31,7 @@ export NODE_PATH=$npm_dir
 
 ```
 
-↑を.bash_profileにコピペ
+↑を`.bash_profile`にコピペ
 
 ```
 $ source ~/.bash_profile (.bash_profileを適用)
