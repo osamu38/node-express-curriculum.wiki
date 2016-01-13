@@ -52,7 +52,7 @@ $ nvm use v5.1.0 (v5.1.0のNode.jsを使用)
 ## Expressを導入しよう
 
 ```
-$ cd 任意のディレクトリ (任意のディレクトリに移動)
+$ cd 任意のディレクトリ (※任意のディレクトリはデスクトップやドキュメントなどのあなたが作業しやすいディレクトリ)
 $ mkdir node-test (任意のディレクトリにnode-testというフォルダを作成)
 $ cd node-test (node-testに移動)
 $ npm install -g express-generator (グローバルでexpress-generatorを導入)
@@ -77,9 +77,11 @@ $ npm install socket.io --save (socket.ioをinstall)
 
 #### クライアントからリクエストを送ろう
 
-/views/index.ejsの9行目（`<p>Welcome to <%= title %></p>`）の下に以下のソースをコピペ
+`views/index.ejs`の9行目（`<p>Welcome to <%= title %></p>`）の下に以下のソースをコピペ
 
 ```JavaScript
+<!-- 中略 -->
+<p>Welcome to <%= title %></p>
 <button>Request!!</button>
 <script src="https://code.jquery.com/jquery-2.1.3.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
@@ -92,13 +94,16 @@ socket.on('response', function() {
     alert('Get Response!!');
 });
 </script>
+<!-- 中略 -->
 ```
 
 #### サーバーでリクエストを受け取ってレスポンスを返そう
 
-/bin/wwwの30行目（`server.on('listening', onListening);`）の下に以下のソースをコピペ
+`bin/www`の30行目の下に以下のソースをコピペ
 
 ```JavaScript
+// 中略
+server.on('listening', onListening);
 var socketIO = require('socket.io');
 var io = socketIO.listen(server);
 
@@ -107,6 +112,7 @@ io.on('connection', function(socket) {
         socket.broadcast.emit('response');
     });
 });
+// 中略
 ```
 
 #### スマートフォンと連動させてアラートを表示させてみよう
