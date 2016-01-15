@@ -81,7 +81,7 @@ $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 $ npm install socket.io --save (socket.ioをinstall)
 ```
 
-サーバーを**control + c**で停止させたので、`$ DEBUG=node-test:* npm start`で起動させましょう。
+サーバーを**control + c**で停止させたので、`DEBUG=node-test:* npm start`で起動させましょう。
 
 #### クライアントからリクエストを送ろう
 
