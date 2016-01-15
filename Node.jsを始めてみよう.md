@@ -17,10 +17,12 @@
 
 導入手順は基本的にターミナルで行いますので、ターミナルを起動してください。
 
+##### ちなみによく間違えてる人が多いので先に言っておきますが、$までコピーする必要はありません。`$ source ~/.bash_profile (.bash_profileを適用)`と書いてあったら`source ~/.bash_profile`だけをコピーしてください。
+
 Node.jsを導入する前に既にMacにNode.jsが入ってる場合があります。`node -v`を叩くと、`v5.0.0`といった値が返ってきた場合は既に導入済みなので、Expressを導入しようまで飛んで大丈夫です。
 
 ```JavaScript
-$ brew install nvm (nvmのinstall)
+$ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.30.1/install.sh | bash (nvmのinstall)
 $ vi .bash_profile (.bash_profileファイルを作成し、viで編集)
 ```
 
