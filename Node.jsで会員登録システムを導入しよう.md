@@ -287,7 +287,7 @@ module.exports = router;
 
 ログインするためのロジックはこれで完了したので、次にViewの実装をしましょう。
 
-`views/login.ejs`
+`views/login.ejs`を作成します。
 
 ```HTML
 <!DOCTYPE html>
@@ -344,7 +344,7 @@ module.exports = router;
 
 ここまで確認ができたのでトップページが表示される前に`user_id`をもとにユーザー情報をトップに表示させる処理を導入したいと思います。
 
-`app.js`を書き換えます。
+`app.js`を以下のように書き換えます。
 
 ```JavaScript
 // 中略
@@ -377,17 +377,26 @@ module.exports = function(req, res, next) {
   if (userId) {
     var query = 'SELECT user_name FROM users WHERE user_id = ' + userId;
     connection.query(query, function(err, rows) {
-      if (typeof rows !== 'undefined') {
+      if (!err) {
         res.locals.user = (rows.length)? rows[0]: false;
       }
     });
   }
   next();
 };
-
 ```
 
+`views/index.ejs`を以下のように書き換えます。
 
+```HTML
+<!-- 中略 -->
+    </ul>
+    <% if (typeof user !== 'undefined') { %>
+        <span class="login-user"><%= user.user_name %>さんとしてログインしています</span>
+    <% } %>
+</div>
+<!-- 中略 -->
+```
 
 
 
