@@ -252,7 +252,7 @@ module.exports = router;
 
 今回のqueryはEメールとパスワードが一致しているユーザーを1件だけ返すSQLです。
 
-`var userId = (rows.length)? rows[0].user_id: false;`
+`var userId = rows.length? rows[0].user_id: false;`
 
 `userId`という変数にユーザーのユーザーのデータが返ってきた場合のみ`user_id`を代入しており、データが返ってこない（該当するユーザーが存在しない）場合は`false`を代入しています。
 
@@ -367,6 +367,12 @@ app.use('/register', register);
 // 中略
 ```
 
+`app.use('/', setUser, routes);`
+
+`routes`の前に`setUser`が渡されていますね。こうすることによって`routes`の処理が実行される前に`setUser`を実行します。
+
+`boards`でも同様に`setUser`を渡しておきます。
+
 `setUser.js`を作成します。
 
 ```JavaScript
@@ -385,6 +391,16 @@ module.exports = function(req, res, next) {
   next();
 };
 ```
+
+ここではセッションに`user_id`がセットされているか確認します。
+
+セッションに`user_id`がある場合は`user_id`をもとにユーザーの情報を取得してViewファイルに対して値を渡します。
+
+ここで`res.locals.user = ~`という処理がありますが、これは今まで`res.render('index', { user: user });`のようにViewファイルに値を渡していましたが、実はこのように渡すことも可能です。
+
+セッションに`user_id`がない場合は何もしません。
+
+最後に`next();`で次の処理（`routes`や`boards`）にいきます。
 
 `views/index.ejs`を以下のように書き換えます。
 
