@@ -136,6 +136,6 @@ $ nodemon node-test (ディレクトリを監視)
 実は<a href="http://gulpjs.com/" target="_blank">gulp</a>というNode.js製のタスクランナーを導入すると、ソースコードを保存した際にサーバーを再起動させ、その後ブラウザを自動でリロードをすることも可能です。もし興味があれば<a href="https://github.com/nabeliwo" target="_blank">なべちゃん</a>が書いた記事、<a href="http://engineer.blue-corporation.jp/dev/gulp-nodemon-browser-sync/" target="_blank">gulpでnodemonとbrowser-syncを使ってサーバーの再起動からのブラウザ更新(ライブリロード)をする</a>を参考にしてみてください。
 
 ##### 今後は`nodemon node-test`でサーバーを起動し、`npm install ~`するときだけ`controll + c`でサーバーを停止します。
-##### `npm install ~`したあとは`nodemon node-test`してサーバーを起動してください。
+##### `npm install ~`したあとは`nodemon node-test`でサーバーを起動してください。
 
 <a href="https://github.com/osamu38/node-express-curriculum/wiki/MySQL%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E6%A7%8B%E7%AF%89%E3%81%97%E3%82%88%E3%81%86">MySQLを使ってデータベースを構築しよう</a>
