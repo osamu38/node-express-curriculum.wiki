@@ -94,7 +94,7 @@ module.exports = router;
 </html>
 ```
 
-これを作成したあとに、http://localhost:3000/boards/1にアクセスしてみましょう。
+これを作成したあとに、`http://localhost:3000/boards/1`にアクセスしてみましょう。
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/detail.png)
 
