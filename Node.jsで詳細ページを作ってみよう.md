@@ -120,7 +120,7 @@ module.exports = router;
 
 前に作ったフォームと違うところは、`<input type="hidden" name="board_id" value="<%= board.board_id %>">`でしょう。
 
-サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって画面側には見えない形でデータの送ることが可能です。
+サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって画面側には見えない形でサーバーサイドにデータを送ることが可能です。
 
 `routes/boards.js`を以下のように書き換えます。
 
