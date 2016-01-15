@@ -200,7 +200,7 @@ router.post('/', function(req, res, next) {
 
 では作った`mysqlConnection.js`をさっそく利用しましょう。
 
-`var connection = require('../mysqlConnection');`　いつものとおり`require`で呼び出すことができます。しかし今回の場合は自作したモジュールなので`require`するときにパスを通してあげないといけないです。`routes/index.js`から見て`mysqlConnection.js`はひとつ上の階層なので`require('../mysqlConnection');`のようにしてパスを通してあげましょう。また`.js`の部分は省略できます。
+`var connection = require('../mysqlConnection');`　このように`require`で呼び出すことができます。しかし今回の場合は自作したモジュールなので`require`するときにパスを通してあげないといけないです。`routes/index.js`から見て`mysqlConnection.js`はひとつ上の階層なので`require('../mysqlConnection');`のようにしてパスを通してあげましょう。また`.js`の部分は省略できます。
 
 データベースに接続する前にMySQLのクエリーを作りましょう。クエリーの書き方は既に勉強していると思うので割愛しますが、素でMySQLを書くのと違い、文字列を`+`を使って結合します。
 
