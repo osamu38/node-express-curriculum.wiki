@@ -398,6 +398,18 @@ module.exports = function(req, res, next) {
 <!-- 中略 -->
 ```
 
+`views/board.ejs`を以下のように書き換えます。
+
+```HTML
+<!-- 中略 -->
+    <a href="/">トップへもどる</a>
+    <% if (typeof user !== 'undefined') { %>
+        <span class="login-user"><%= user.user_name %>さんとしてログインしています</span>
+    <% } %>
+</div>
+<!-- 中略 -->
+```
+
 
 
 
