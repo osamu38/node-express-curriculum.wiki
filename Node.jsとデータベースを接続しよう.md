@@ -37,7 +37,7 @@
 
 ## フォームからリクエストを受け取ろう
 
-`routes/index.js`を以下のように書き換えます。
+`routes/index.js`を開いてください。
 
 ```JavaScript
 var express = require('express');
