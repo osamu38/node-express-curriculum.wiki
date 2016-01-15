@@ -381,7 +381,7 @@ var connection = require('./mysqlConnection');
 module.exports = function(req, res, next) {
   var userId = req.session.userId;
   if (userId) {
-    var query = 'SELECT user_name FROM users WHERE user_id = ' + userId;
+    var query = 'SELECT user_id, user_name FROM users WHERE user_id = ' + userId;
     connection.query(query, function(err, rows) {
       if (!err) {
         res.locals.user = rows.length? rows[0]: false;
@@ -430,6 +430,10 @@ module.exports = function(req, res, next) {
 
 ![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/login_index.png)
 ![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/login_board.png)
+
+右下にログインしてるユーザーが表示されていますね。今までではログインしている状態を見た目でわからなかったですが、このように表示されているとわかりやすいですね。
+
+
 
 
 ## ログアウト機能を実装しよう
