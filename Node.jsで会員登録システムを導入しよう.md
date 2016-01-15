@@ -426,7 +426,10 @@ module.exports = function(req, res, next) {
 <!-- 中略 -->
 ```
 
+ではViewファイルも対応したので、ログインした状態で`/`や`/boards`にアクセスしてみましょう。
 
+![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/login_index.png)
+![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/login_board.png)
 
 
 ## ログアウト機能を実装しよう
