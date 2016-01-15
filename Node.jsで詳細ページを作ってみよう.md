@@ -102,7 +102,7 @@ module.exports = router;
 
 ## メッセージを投稿しよう
 
-では`/views/board.ejs`にメッセージを投稿するようのフォームを設置しましょう。
+では`/views/board.ejs`にメッセージを投稿するフォームを設置しましょう。
 
 `/views/board.ejs`を以下のように書き換えます。
 
