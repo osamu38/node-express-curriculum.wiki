@@ -65,7 +65,7 @@ $ cd . && npm install (必要なnode_modulesをinstall)
 $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 ```
 
-ブラウザからlocalhost:3000にアクセスして
+ブラウザから`localhost:3000`にアクセスして
 
 ![](https://raw.githubusercontent.com/osamu38/node-express-curriculum/master/images/browser_view.png)
 
