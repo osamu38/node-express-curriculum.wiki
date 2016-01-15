@@ -101,7 +101,7 @@ res.render('index', { title: 'Express' });
 
 このように表示されます。このように動的な値を表示できるViewファイルをtemplate engineと呼びます。
 
-ちなみに今回は<a href="http://www.embeddedjs.com/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
+ちなみに今回は<a href="http://ejs.co/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
 
 #### app.js（サーバーサイド）
 app.jsはExpressの設定周りを担っています。ここでは書ききれないほど色々なことをしています。template engineの定義などもここでやっています。
