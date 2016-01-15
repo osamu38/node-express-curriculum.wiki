@@ -231,7 +231,7 @@ router.post('/', function(req, res, next) {
   var password = req.body.password;
   var query = 'SELECT user_id FROM users WHERE email = "' + email + '" AND password = "' + password + '" LIMIT 1';
   connection.query(query, function(err, rows) {
-    var userId = (rows.length)? rows[0].user_id: false;
+    var userId = rows.length? rows[0].user_id: false;
     if (userId) {
       req.session.userId = userId;
       res.redirect('/');
@@ -378,7 +378,7 @@ module.exports = function(req, res, next) {
     var query = 'SELECT user_name FROM users WHERE user_id = ' + userId;
     connection.query(query, function(err, rows) {
       if (!err) {
-        res.locals.user = (rows.length)? rows[0]: false;
+        res.locals.user = rows.length? rows[0]: false;
       }
     });
   }
