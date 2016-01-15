@@ -78,7 +78,11 @@ MySQLを起動出来たので、実際に使ってみましょう！ここから
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/add_database_name.png)
 
-データベースの名前は掲示板サービスを作りたいので`bulletin_board`にしましょう。入力が完了したら他はいじらずに**追加**を押してください。
+データベースの名前は掲示板サービスを作りたいので`bulletin_board`にしましょう。
+
+データベースのエンコーディが`デフォルト(utf8)`になっていない場合は`デフォルト(utf8)`に変更してください。
+
+入力が完了したら**追加**を押してください。
 
 これでデータベース作成です。
 
