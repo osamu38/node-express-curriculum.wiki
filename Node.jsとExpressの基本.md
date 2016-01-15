@@ -33,7 +33,7 @@ Expressを利用するとあなたが作成した任意のディレクトリ以�
 というディレクトリ及びファイルが追加されます。ではこのディレクトリやファイルが何をしているか説明します。
 
 #### bin（サーバーサイド）
-binの中にwwwというファイルが存在します。このwwwファイルをターミナルから`node ./bin/www`と叩くことによってサーバーを起動させ、アプリケーションがスタートします。
+binの中に`www`というファイルが存在します。この`www`をターミナルから`node ./bin/www`と叩くことによってサーバーを起動させ、アプリケーションがスタートします。
 
 #### node_modules（サーバーサイドとクライアントサイド）
 Expressで使うmoduleやあなたが`npm install`したmoduleが入る場所。作業をする上でこのディレクトリをいじることはない。
@@ -104,7 +104,7 @@ res.render('index', { title: 'Express' });
 ちなみに今回は<a href="http://ejs.co/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
 
 #### app.js（サーバーサイド）
-app.jsはExpressの設定周りを担っています。ここでは書ききれないほど色々なことをしています。template engineの定義などもここでやっています。
+`app.js`はExpressの設定周りを担っています。ここでは書ききれないほど色々なことをしています。template engineの定義などもここでやっています。
 
 #### package.json（サーバーサイドとクライアントサイド）
 アプリケーションで使うnpmモジュールの管理をしています。なのでアプリケーションを作る上で必要なmoduleがあれば必ずここに記述しなければいけません。でも毎回`npm install`するたびにpackage.jsonに記述するのは非常に手間です。
