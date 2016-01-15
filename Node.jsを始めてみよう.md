@@ -67,7 +67,7 @@ $ cd 任意のディレクトリ (※任意のディレクトリはデスクト�
 $ mkdir node-test (任意のディレクトリにnode-testというフォルダを作成)
 $ cd node-test (node-testに移動)
 $ npm install -g express-generator (グローバルでexpress-generatorを導入)
-$ express -e (expressのゴーストアプリを作成)
+$ express -e (expressの雛形アプリを作成)
 $ cd . && npm install (必要なnode_modulesをinstall)
 $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 ```
