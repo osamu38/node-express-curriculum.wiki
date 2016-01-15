@@ -77,7 +77,7 @@ EJSではView側に配列が渡された場合に配列の`forEach(function() {}
 
 今回の場合だと`boardList`という配列をひとつずつ`boardItem`というオブジェクトに展開しています。あとは内部で`<%= boardItem.title %>`や`<%= boardItem.created_at %>`のようにアクセスすればいいだけです。
 
-では`'/'`にアクセスすると...
+では`/`にアクセスすると...
 
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/list_view.png)
 
