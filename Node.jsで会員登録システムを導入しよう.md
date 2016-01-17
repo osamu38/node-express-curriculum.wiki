@@ -443,9 +443,9 @@ module.exports = function(req, res, next) {
 ```JavaScript
 // 中略
 var login = require('./routes/login');
-var logout = require('../routes/logout'); // 追加
+var logout = require('./routes/logout'); // 追加
 
-var setUser = require('../setUser');
+var setUser = require('./setUser');
 // 中略
 
 
