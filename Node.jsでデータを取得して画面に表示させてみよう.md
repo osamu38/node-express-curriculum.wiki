@@ -227,6 +227,15 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     margin: 20px 0;
     text-align: center;
 }
+.login-user {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    padding: 5px;
+    font-size: 12px;
+    border: 1px #ccc solid;
+    background-color: #fff;
+}
 .input {
     display: inline-block;
     padding: 10px;
@@ -234,6 +243,9 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     vertical-align: middle;
     border: 1px #ccc solid;
     background-color: #fff;
+}
+.label {
+  width: 100px;
 }
 .submit {
     display: inline-block;
