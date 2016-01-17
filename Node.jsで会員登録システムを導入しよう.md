@@ -122,8 +122,6 @@ module.exports = router;
 
 このままの処理でも大丈夫のように思えるのですが、同じメールアドレスで複数のアカウントを作ることが可能になってしまいます。そのため同じメールアドレスがある場合に登録できない処理を追加しましょう。
 
-
-
 `views/register.ejs`を作成します。
 
 ```HTML
@@ -350,7 +348,7 @@ module.exports = router;
 // 中略
 var login = require('./routes/login');
 
-var setUser = require('../setUser'); // 追加
+var setUser = require('./setUser'); // 追加
 
 var app = express();
 // 中略
