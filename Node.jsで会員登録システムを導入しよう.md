@@ -174,6 +174,9 @@ router.post('/', function(req, res, next) {
         <br>
         <button type="submit" class="submit">新規会員登録</button>
     </form>
+    <% if (typeof emailExists !== 'undefined') { %>
+      <p><%= emailExists %></p>
+    <% } %>
     <a href="/">トップへもどる</a>
 </div>
 </body>
