@@ -122,6 +122,34 @@ module.exports = router;
 
 このままの処理でも大丈夫のように思えるのですが、同じメールアドレスで複数のアカウントを作ることが可能になってしまいます。そのため同じメールアドレスがある場合に登録できない処理を追加しましょう。
 
+`routes/register.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+router.post('/', function(req, res, next) {
+  var userName = req.body.user_name;
+  var email = req.body.email;
+  var password = req.body.password;
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  var emailExistsQuery = 'SELECT * FROM users WHERE email = "' + email + '" LIMIT 1'; // 追加
+  var registerQuery = 'INSERT INTO users (user_name, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")'; // 変更
+  connection.query(emailExistsQuery, function(err, email) {
+    var emailExists = email.length === 1;
+    if (emailExists) {
+      res.render('register', {
+        emailExists: '既に登録されているメールアドレスです'
+      });
+    } else {
+      connection.query(registerQuery, function(err, rows) {
+        res.redirect('/login');
+      });
+    }
+  });
+});
+// 中略
+```
+
+
 `views/register.ejs`を作成します。
 
 ```HTML
