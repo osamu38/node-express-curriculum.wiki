@@ -149,6 +149,7 @@ router.post('/', function(req, res, next) {
 // 中略
 ```
 
+これでEmailアドレスの重複チェックが完了しました。ではViewファイルの実装をやりましょう。
 
 `views/register.ejs`を作成します。
 
