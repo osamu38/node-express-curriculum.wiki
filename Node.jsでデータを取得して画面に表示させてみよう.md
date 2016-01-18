@@ -221,6 +221,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 }
 .message__date {
     font-size: 10px;
+    color: #ccc;
     text-align: right;
 }
 .board-form {
