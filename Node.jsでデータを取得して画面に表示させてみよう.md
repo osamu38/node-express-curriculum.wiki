@@ -183,7 +183,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 */
 
 .wrapper {
-    padding: 10px;
+    padding: 10px 10px 37px;
 }
 .main-title {
     margin-bottom: 20px;
