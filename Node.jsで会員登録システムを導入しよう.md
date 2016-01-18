@@ -543,7 +543,7 @@ router.get('/', function(req, res) {
 
 またログインされていない状態での投稿は`user_id`が`0`になっているため、紐付けられるユーザーアカウントは存在しません。そのため`user_name`が`null`になってしまうので、MySQLの`ifnull`を使って、`null`の場合は「名無し」に変更するような処理をしています。
 
-これでユーザー名が取得できたので、Viewファイルでさっそく使ってみましょう。
+これでユーザー名が取得できたのでViewファイルで変更しましょう。
 
 `views/index.ejs`を以下のように書き換えます。
 
@@ -555,17 +555,33 @@ router.get('/', function(req, res) {
 　　　　　　　　　<!-- 中略 -->
 ```
 
+この状態で`/`にアクセスすると...
+
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/index_login_user_name.png)
+
+ボード作成者の名前が表示されていますね。では次にメッセージに`user_id`を紐付けてみましょう。この処理はボードに`user_id`を紐付ける作業とほぼ同じなので説明は省きます。
 
 `views/board.ejs`を以下のように書き換えます。
 
 ```HTML
+                          <!-- 中略 -->
+                          <p class="message__title"><%= messageItem.message %></p>
+                          <p class="message__date"><%= messageItem.user_name %> <%= messageItem.created_at %></p><!-- 変更 -->
+                      </div>
+                      <!-- 中略 -->
+
+
+
         <!-- 中略 -->
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"><!-- 追加 -->
         <button type="submit" class="submit">投稿</button>
         <!-- 中略 -->
 ```
+
+`routes/boards.js`を以下のように書き換えます。
+
+
 
 ## ログアウト機能を実装しよう
 
