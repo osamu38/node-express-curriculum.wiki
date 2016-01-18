@@ -519,9 +519,15 @@ module.exports = function(req, res, next) {
 
 クライアントから`user_id`が渡ってくるので、それをデータベースに入れるためにクエリーも修正しています。
 
+ではさっそくログインしている状態で投稿してみましょう。
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/index_login_post.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/index_login_post_2.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/login_user_post_board.png)
 
+4回目の投稿の`user_id`に`1`がセットされていますね。これでボードにユーザーIDを紐付けられました。
 
+ではこの`user_id`をもとにユーザ名を取得し、ボードにユーザー名を表示させましょう。
 
 `routes/index.js`を以下のように書き換えます。
 
@@ -533,14 +539,23 @@ router.get('/', function(req, res) {
   // 中略
 ```
 
+少し長いクエリーになってしまいましたが、ここでは2つのテーブル（`boards`と`users`）を`user_id`をもとに紐付ける処理を記述してあります。
+
+またログインされていない状態での投稿は`user_id`が`0`になっているため、紐付けられるユーザーアカウントは存在しません。そのため`user_name`が`null`になってしまうので、MySQLの`ifnull`を使って、`null`の場合は「名無し」に変更するような処理をしています。
+
+これでユーザー名が取得できたので、Viewファイルでさっそく使ってみましょう。
+
+`views/index.ejs`を以下のように書き換えます。
 
 ```HTML
                     <!-- 中略 -->
                     <p class="board__title"><%= boardItem.title %></p>
-                    <p class="board__date"><%= boardItem.user_name %> <%= boardItem.created_at %></p>
+                    <p class="board__date"><%= boardItem.user_name %> <%= boardItem.created_at %></p><!-- 変更 --> 
                 </a>
 　　　　　　　　　<!-- 中略 -->
 ```
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/index_login_user_name.png)
 
 `views/board.ejs`を以下のように書き換えます。
 
