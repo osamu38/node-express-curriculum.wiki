@@ -518,6 +518,20 @@ module.exports = function(req, res, next) {
 `routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
+// 中略
+router.get('/', function(req, res) {
+  var query = 'SELECT B.board_id, B.user_id, B.title, U.user_name, DATE_FORMAT(B.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards B LEFT OUTER JOIN users U ON B.user_id = U.user_id'; // 変更
+  connection.query(query, function(err, rows) {
+    rows.forEach(function(row) {
+      if (row.user_name === null) {
+        row.user_name = '名無し'
+      }
+    });
+    res.render('index', {
+  // 中略
+
+
+
   // 中略
 　var title = req.body.title;
   var userId = req.body.user_id? req.body.user_id: 0; // 追加
