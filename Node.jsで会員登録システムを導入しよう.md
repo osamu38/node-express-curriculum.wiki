@@ -583,6 +583,24 @@ router.get('/', function(req, res) {
 
 `routes/boards.js`を以下のように書き換えます。
 
+```JavaScript
+  // 中略
+  var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  var getMessagesQuery = 'SELECT M.message, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = 1 ORDER BY M.created_at ASC'; // 変更
+  connection.query(getBoardQuery, function(err, board) {
+  // 中略
+
+
+
+  // 中略
+  var boardId = req.body.board_id;
+  var userId = req.body.user_id; // 追加
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  var query = 'INSERT INTO messages (message, board_id, user_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")'; // 変更
+  connection.query(query, function(err, rows) {
+  // 中略
+```
+
 
 
 ## ログアウト機能を実装しよう
