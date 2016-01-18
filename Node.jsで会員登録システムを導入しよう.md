@@ -503,6 +503,45 @@ module.exports = function(req, res, next) {
         <!-- 中略 -->
 ```
 
+これでユーザーIDをサーバーにPOSTすることができるようになったので、次にサーバーサイドの実装をします。
+
+`routes/index.js`を以下のように書き換えます。
+
+```JavaScript
+  // 中略
+　var title = req.body.title;
+  var userId = req.body.user_id? req.body.user_id: 0; // 追加
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  var query = 'INSERT INTO boards (user_id, title, created_at) VALUES ("' + userId + '", ' + '"' +  title + '", ' + '"' + createdAt + '")'; // 変更
+  connection.query(query, function(err, rows) {
+  // 中略
+```
+
+クライアントから`user_id`が渡ってくるので、それをデータベースに入れるためにクエリーも修正しています。
+
+
+
+
+
+`routes/index.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+router.get('/', function(req, res) {
+  var query = 'SELECT B.board_id, B.user_id, B.title, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(B.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards B LEFT OUTER JOIN users U ON B.user_id = U.user_id ORDER BY B.created_at DESC'; // 変更
+  connection.query(query, function(err, rows) {
+  // 中略
+```
+
+
+```HTML
+                    <!-- 中略 -->
+                    <p class="board__title"><%= boardItem.title %></p>
+                    <p class="board__date"><%= boardItem.user_name %> <%= boardItem.created_at %></p>
+                </a>
+　　　　　　　　　<!-- 中略 -->
+```
+
 `views/board.ejs`を以下のように書き換えます。
 
 ```HTML
@@ -511,34 +550,6 @@ module.exports = function(req, res, next) {
         <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"><!-- 追加 -->
         <button type="submit" class="submit">投稿</button>
         <!-- 中略 -->
-```
-
-これでユーザーIDをサーバーにPOSTすることができるようになったので、次にサーバーサイドの実装をします。
-
-`routes/index.js`を以下のように書き換えます。
-
-```JavaScript
-// 中略
-router.get('/', function(req, res) {
-  var query = 'SELECT B.board_id, B.user_id, B.title, U.user_name, DATE_FORMAT(B.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM boards B LEFT OUTER JOIN users U ON B.user_id = U.user_id ORDER BY B.created_at DESC'; // 変更
-  connection.query(query, function(err, rows) {
-    rows.forEach(function(row) {
-      if (row.user_name === null) {
-        row.user_name = '名無し'
-      }
-    });
-    res.render('index', {
-  // 中略
-
-
-
-  // 中略
-　var title = req.body.title;
-  var userId = req.body.user_id? req.body.user_id: 0; // 追加
-  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
-  var query = 'INSERT INTO boards (user_id, title, created_at) VALUES ("' + userId + '", ' + '"' +  title + '", ' + '"' + createdAt + '")'; // 変更
-  connection.query(query, function(err, rows) {
-  // 中略
 ```
 
 ## ログアウト機能を実装しよう
