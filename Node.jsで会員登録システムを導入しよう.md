@@ -491,28 +491,41 @@ module.exports = function(req, res, next) {
 
 これで会員登録の機能自体は完了ですが、ボードやメッセージにも誰が投稿してるかを紐付けてみましょう。
 
-`views/index.ejs`と`views/board.ejs`を以下のように書き換えます。
+今回はまず最初にViewファイルから変更していきましょう。
 
-`views/index.ejs`
+`views/index.ejs`を以下のように書き換えます。
 
 ```HTML
         <!-- 中略 -->
         <br>
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>"> <!-- 追加 -->
+        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"> <!-- 追加 -->
         <button type="submit" class="submit">ボード作成</button>
         <!-- 中略 -->
 ```
 
-`views/board.ejs`
+`views/board.ejs`を以下のように書き換えます。
 
 ```HTML
         <!-- 中略 -->
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>"><!-- 追加 -->
+        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"><!-- 追加 -->
         <button type="submit" class="submit">投稿</button>
         <!-- 中略 -->
 ```
 
+これでユーザーIDをサーバーにPOSTすることができるようになったので、次にサーバーサイドの実装をします。
+
+`routes/index.js`を以下のように書き換えます。
+
+```JavaScript
+  // 中略
+　var title = req.body.title;
+  var userId = req.body.user_id? req.body.user_id: 0; // 追加
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  var query = 'INSERT INTO boards (user_id, title, created_at) VALUES ("' + userId + '", ' + '"' +  title + '", ' + '"' + createdAt + '")'; // 変更
+  connection.query(query, function(err, rows) {
+  // 中略
+```
 
 ## ログアウト機能を実装しよう
 
