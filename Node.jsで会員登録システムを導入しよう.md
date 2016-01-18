@@ -601,6 +601,8 @@ router.get('/', function(req, res) {
   // 中略
 ```
 
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/board_login_post.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/board_login_post_2.png)
 
 
 ## ログアウト機能を実装しよう
