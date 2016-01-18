@@ -149,7 +149,33 @@ router.post('/', function(req, res, next) {
 // 中略
 ```
 
-これでEmailアドレスの重複チェックが完了しました。ではViewファイルの実装をやりましょう。
+`var emailExistsQuery = 'SELECT * FROM users WHERE email = "' + email + '" LIMIT 1';`
+
+これはPOSTされたメールアドレスと一致するユーザー情報を1件返すクエリーです。
+
+そして次の行で`var emailExists = email.length === 1;`とありますが、`email`の配列の要素が1件ある（既に同じメールアドレスが存在する）場合に`emailExists`は`true`になり、そうでない（同じメールアドレスが存在しない）場合は`false`になります。
+
+つまりこの下のif文は
+
+**既に同じメールアドレスが存在する場合**
+
+```JavaScript
+      res.render('register', {
+        emailExists: '既に登録されているメールアドレスです'
+      });
+```
+
+**同じメールアドレスが存在しない場合**
+
+```JavaScript
+      connection.query(registerQuery, function(err, rows) {
+        res.redirect('/login');
+      });
+```
+
+といったように処理を分けています。
+
+これでメールアドレスの重複チェックが完了しました。ではViewファイルの実装をやりましょう。
 
 `views/register.ejs`を作成します。
 
@@ -288,7 +314,7 @@ module.exports = router;
 
 なので次のif文の条件式では
 
-該当するユーザーがいる場合は
+**該当するユーザーがいる場合**
 
 ```JavaScript
       req.session.userId = userId;
@@ -299,7 +325,7 @@ module.exports = router;
 
 ここでは`'/'`にリダイレクトする前にセッションにユーザーIDを保存しています。←**超重要**
 
-該当するユーザーがいない場合は
+**該当するユーザーがいない場合**
 
 ```JavaScript
       res.render('login', {
