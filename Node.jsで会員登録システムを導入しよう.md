@@ -557,13 +557,6 @@ router.get('/', function(req, res) {
                           <p class="message__date"><%= messageItem.user_name %> <%= messageItem.created_at %></p><!-- 変更 -->
                       </div>
                       <!-- 中略 -->
-
-
-
-        <!-- 中略 -->
-        <input type="hidden" name="board_id" value="<%= board.board_id %>">
-        <button type="submit" class="submit">投稿</button>
-        <!-- 中略 -->
 ```
 
 `routes/boards.js`を以下のように書き換えます。
