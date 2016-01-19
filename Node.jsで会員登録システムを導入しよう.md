@@ -277,7 +277,7 @@ var router = express.Router();
 var connection = require('../mysqlConnection');
 
 router.get('/', function(req, res, next) {
-  if (req.session.userId) {
+  if (req.session.user_id) {
     res.redirect('/');
   } else {
     res.render('login');
@@ -291,7 +291,7 @@ router.post('/', function(req, res, next) {
   connection.query(query, function(err, rows) {
     var userId = rows.length? rows[0].user_id: false;
     if (userId) {
-      req.session.userId = userId;
+      req.session.user_id = userId;
       res.redirect('/');
     } else {
       res.render('login', {
@@ -319,7 +319,7 @@ module.exports = router;
 **該当するユーザーがいる場合**
 
 ```JavaScript
-      req.session.userId = userId;
+      req.session.user_id = userId;
       res.redirect('/');
 ```
 
@@ -435,7 +435,7 @@ app.use('/register', register);
 var connection = require('./mysqlConnection');
 
 module.exports = function(req, res, next) {
-  var userId = req.session.userId;
+  var userId = req.session.user_id;
   if (userId) {
     var query = 'SELECT user_id, user_name FROM users WHERE user_id = ' + userId;
     connection.query(query, function(err, rows) {
@@ -505,7 +505,7 @@ module.exports = function(req, res, next) {
   // 中略
 ```
 
-ログインしているユーザーはsessionに`userId`を保持しているため、`req.session.userId`で取得できます。ログインしていない場合は`0`が入ります。それをデータベースに入れるためにクエリーも修正しています。
+ログインしているユーザーはsessionにユーザーIDを保持しているため、`req.session.user_id`で取得できます。ログインしていない場合は`0`を代入しています。`userId`はデータベースに入れるのでクエリーも修正しています。
 
 ではさっそくログインしている状態で投稿してみましょう。
 
