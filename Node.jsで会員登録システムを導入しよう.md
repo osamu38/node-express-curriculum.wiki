@@ -572,7 +572,7 @@ router.get('/', function(req, res) {
 
   // 中略
   var boardId = req.body.board_id;
-  var userId = req.session.userId? req.session.userId: 0; // 追加
+  var userId = req.session.user_id? req.session.user_id: 0; // 追加
   var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO messages (message, board_id, user_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")'; // 変更
   connection.query(query, function(err, rows) {
