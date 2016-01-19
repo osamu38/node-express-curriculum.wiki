@@ -493,33 +493,19 @@ module.exports = function(req, res, next) {
 
 ## ボードとメッセージにユーザーを紐付けよう
 
-今回はViewファイルから変更していきましょう。
-
-`views/index.ejs`を以下のように書き換えます。
-
-```HTML
-        <!-- 中略 -->
-        <br>
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"> <!-- 追加 -->
-        <button type="submit" class="submit">ボード作成</button>
-        <!-- 中略 -->
-```
-
-これでユーザーIDをサーバーにPOSTすることができるようになったので、次にサーバーサイドの実装をします。
-
 `routes/index.js`を以下のように書き換えます。
 
 ```JavaScript
   // 中略
   var title = req.body.title;
-  var userId = req.body.user_id? req.body.user_id: 0; // 追加
+  var userId = req.session.userId? req.session.userId: 0; // 追加
   var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO boards (user_id, title, created_at) VALUES ("' + userId + '", ' + '"' +  title + '", ' + '"' + createdAt + '")'; // 変更
   connection.query(query, function(err, rows) {
   // 中略
 ```
 
-クライアントから`user_id`が渡ってくるので、それをデータベースに入れるためにクエリーも修正しています。
+ログインしているユーザーはsessionに`userId`を保持しているため、`req.session.userId`で取得できます。ログインしていない場合は`0`が入ります。それをデータベースに入れるためにクエリーも修正しています。
 
 ではさっそくログインしている状態で投稿してみましょう。
 
@@ -576,7 +562,6 @@ router.get('/', function(req, res) {
 
         <!-- 中略 -->
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id %><% } %>"><!-- 追加 -->
         <button type="submit" class="submit">投稿</button>
         <!-- 中略 -->
 ```
@@ -594,7 +579,7 @@ router.get('/', function(req, res) {
 
   // 中略
   var boardId = req.body.board_id;
-  var userId = req.body.user_id; // 追加
+  var userId = req.session.userId? req.session.userId: 0; // 追加
   var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO messages (message, board_id, user_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")'; // 変更
   connection.query(query, function(err, rows) {
