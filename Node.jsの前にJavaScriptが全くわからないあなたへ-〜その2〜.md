@@ -173,7 +173,7 @@ if (age === 100) {
 } else if (age === 30) {
     console.log('三十路');
 } else if (age >= 20) {
-    console.log('成年');
+    console.log('成人');
 } else if (age < 20) {
     console.log('未成年');
 }
