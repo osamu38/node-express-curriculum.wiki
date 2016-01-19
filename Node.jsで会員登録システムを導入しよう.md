@@ -571,7 +571,7 @@ router.get('/', function(req, res) {
 ```JavaScript
   // 中略
   var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
-  var getMessagesQuery = 'SELECT M.message, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = 1 ORDER BY M.created_at ASC'; // 変更
+  var getMessagesQuery = 'SELECT M.message, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = ' + boardId + ' ORDER BY M.created_at ASC'; // 変更
   connection.query(getBoardQuery, function(err, board) {
   // 中略
 
