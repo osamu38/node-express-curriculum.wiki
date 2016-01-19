@@ -64,7 +64,7 @@ user.say(); // Hello! My name is arata!
 #### 関数からオブジェクトのメソッドに変換しよう
 
 ```JavaScript
-var calculation = {};
+var calc = {};
 
 function add(x, y) {
     return x + y;
@@ -80,7 +80,7 @@ function divide(x, y) {
 }
 ```
 
-`calculation`は空のオブジェクトです。このオブジェクトに4つの関数をメソッドとして紐付けてみましょう。
+`calc`は空のオブジェクトです。このオブジェクトに4つの関数をメソッドとして紐付けてみましょう。
 
 #### 関数実行後に次の関数を実行させてみよう
 
