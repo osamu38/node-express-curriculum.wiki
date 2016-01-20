@@ -380,7 +380,7 @@ module.exports = router;
         <button type="submit" class="submit">ログイン</button>
     </form>
     <% if (typeof noUser !== 'undefined') { %>
-        <p class="btn"><%= noUser %></p>
+        <p class="error"><%= noUser %></p>
     <% } %>
     <a href="/" class="btn">トップへもどる</a>
 </div>
