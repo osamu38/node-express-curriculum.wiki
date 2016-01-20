@@ -687,7 +687,6 @@ $ npm install ejs-locals --save
     <form action="/" method="post" class="board-form">
         タイトル: <input type="text" name="title" class="input" required><br>
         <br>
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>">
         <button type="submit" class="submit">ボード作成</button>
     </form>
     <ul class="main-list">
@@ -727,7 +726,6 @@ $ npm install ejs-locals --save
     <form action="/boards" method="post" class="board-form">
         <input type="text" name="message" class="input" required>
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
-        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>">
         <button type="submit" class="submit">投稿</button>
     </form>
     <% if (typeof user !== 'undefined') { %>
