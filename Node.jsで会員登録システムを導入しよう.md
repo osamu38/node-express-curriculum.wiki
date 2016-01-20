@@ -209,7 +209,7 @@ router.post('/', function(req, res, next) {
         <button type="submit" class="submit">新規会員登録</button>
     </form>
     <% if (typeof emailExists !== 'undefined') { %>
-      <p><%= emailExists %></p>
+        <p class="error"><%= emailExists %></p>
     <% } %>
     <a href="/" class="btn">トップへもどる</a>
 </div>
@@ -373,7 +373,7 @@ module.exports = router;
         <button type="submit" class="submit">ログイン</button>
     </form>
     <% if (typeof noUser !== 'undefined') { %>
-        <p><%= noUser %></p><br>
+        <p class="btn"><%= noUser %></p>
     <% } %>
     <a href="/" class="btn">トップへもどる</a>
 </div>
