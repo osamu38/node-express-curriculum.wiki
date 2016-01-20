@@ -104,7 +104,9 @@ var moment = require('moment');
 var connection = require('../mysqlConnection');
 
 router.get('/', function(req, res, next) {
-  res.render('register');
+  res.render('register', {
+    title: '新規会員登録'
+  });
 });
 
 router.post('/', function(req, res, next) {
@@ -140,6 +142,7 @@ router.post('/', function(req, res, next) {
     var emailExists = email.length === 1;
     if (emailExists) {
       res.render('register', {
+        title: '新規会員登録',
         emailExists: '既に登録されているメールアドレスです'
       });
     } else {
@@ -164,6 +167,7 @@ router.post('/', function(req, res, next) {
 
 ```JavaScript
       res.render('register', {
+        title: '新規会員登録',
         emailExists: '既に登録されているメールアドレスです'
       });
 ```
@@ -186,7 +190,7 @@ router.post('/', function(req, res, next) {
 <!DOCTYPE html>
 <html>
 <head>
-<title>新規会員登録</title>
+<title<%= title %></title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
@@ -281,7 +285,9 @@ router.get('/', function(req, res, next) {
   if (req.session.user_id) {
     res.redirect('/');
   } else {
-    res.render('login');
+    res.render('login', {
+      title: 'ログイン'
+    });
   }
 });
 
@@ -296,6 +302,7 @@ router.post('/', function(req, res, next) {
       res.redirect('/');
     } else {
       res.render('login', {
+        title: 'ログイン',
         noUser: 'メールアドレスとパスワードが一致するユーザーはいません'
       });
     }
@@ -330,6 +337,7 @@ module.exports = router;
 
 ```JavaScript
       res.render('login', {
+        title: 'ログイン',
         noUser: 'メールアドレスとパスワードが一致するユーザーはいません'
       });
 ```
@@ -348,7 +356,7 @@ module.exports = router;
 <!DOCTYPE html>
 <html>
 <head>
-<title>ログイン</title>
+<title><% title %></title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
@@ -642,7 +650,6 @@ $ npm install ejs-locals --save
 ```HTML
 
 ```
-
 
 
 
