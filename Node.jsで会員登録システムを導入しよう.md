@@ -7,6 +7,7 @@
 1. 新規登録機能を実装しよう
 1. ログイン機能を実装しよう
 1. ログインしたユーザーを表示させてみよう
+1. ログアウト機能を実装しよう
 
 ## 会員登録システムを知ろう
 
@@ -502,6 +503,45 @@ module.exports = function(req, res, next) {
 
 右下にログインしてるユーザーが表示されていますね。今までではログインしている状態を見た目でわからなかったですが、このように表示されているとわかりやすいですね。
 
-これで会員登録の機能自体は完了です。
+## ログアウト機能を実装しよう
 
-、ボードやメッセージにも誰が投稿してるかを紐付けてみましょう。
+ログアウト機能は非常に簡単です。ただセッションを破棄すればいいだけです。
+
+`app.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+var login = require('./routes/login');
+var logout = require('./routes/logout'); // 追加
+
+var setUser = require('./setUser');
+// 中略
+
+
+
+// 中略
+app.use('/login', login);
+app.use('/logout', logout); // 追加
+
+// catch 404 and forward to error handler
+app.use(function(req, res, next) {
+// 中略
+```
+
+`routes/logout.js`を作成します。
+
+```JavaScript
+var express = require('express');
+var router = express.Router();
+
+router.get('/', function(req, res, next) {
+  req.session.destroy();
+  res.redirect('/login');
+});
+
+module.exports = router;
+```
+
+ロジックはこれだけです。`/logout`にアクセスすると`req.session.destroy();`でセッションを破棄するので、ログアウトされている状態になります。
+
+このようにして会員登録機能は実装されているというのがわかったでしょうか？ちなみにサーバーを再起動するとセッションが消えてしまうので、注意しましょう！
