@@ -655,7 +655,121 @@ $ npm install ejs-locals --save
 `views/layout.ejs`を作成します
 
 ```HTML
-
+<!DOCTYPE html>
+<html>
+<head>
+<title><%= title %></title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<link rel='stylesheet' href='/stylesheets/style.css'>
+</head>
+<body>
+<div class="wrapper">
+    <%- body -%>
+    <% if (typeof user !== 'undefined') { %>
+        <a href="/logout" class="btn">ログアウト</a>
+    <% } else { %>
+        <a href="/register" class="btn">会員登録</a>
+        <a href="/login" class="btn">ログイン</a>
+    <% } %>
+</div>
+</body>
+</html>
 ```
 
+それに伴って作ったejsファイルを一通り変更します。
 
+`views/index.ejs`を以下のように書き換えます。
+
+```HTML
+    <% layout('layout') %>
+    <form action="/" method="post" class="board-form">
+        タイトル: <input type="text" name="title" class="input" required><br>
+        <br>
+        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>">
+        <button type="submit" class="submit">ボード作成</button>
+    </form>
+    <ul class="main-list">
+        <% boardList.forEach(function(boardItem) { %>
+            <li class="main-list__item">
+                <a href="/boards/<%= boardItem.board_id %>" class="board">
+                    <p class="board__title"><%= boardItem.title %></p>
+                    <p class="board__date"><%= boardItem.user_name %> <%= boardItem.created_at %></p>
+                </a>
+            </li>
+        <% }); %>
+    </ul>
+    <% if (typeof user !== 'undefined') { %>
+        <span class="login-user"><%= user.user_name %>さんとしてログインしています</span>
+    <% } %>
+```
+
+`views/board.ejs`を以下のように書き換えます。
+
+```HTML
+    <% layout('layout') %>
+    <p class="main-title"><%= board.title %></p>
+    <% if (messageList.length) { %>
+      <div class="white-bg">
+          <ul class="main-list">
+              <% messageList.forEach(function(messageItem) { %>
+                  <li class="main-list__item">
+                      <div class="message">
+                          <p class="message__title"><%= messageItem.message %></p>
+                          <p class="message__date"><%= messageItem.user_name %> <%= messageItem.created_at %></p>
+                      </div>
+                  </li>
+              <% }); %>
+          </ul>
+      </div>
+    <% } %>
+    <form action="/boards" method="post" class="board-form">
+        <input type="text" name="message" class="input" required>
+        <input type="hidden" name="board_id" value="<%= board.board_id %>">
+        <input type="hidden" name="user_id" class="input" value="<% if (typeof user !== 'undefined') { %><%= user.user_id%><% } %>">
+        <button type="submit" class="submit">投稿</button>
+    </form>
+    <% if (typeof user !== 'undefined') { %>
+        <span class="login-user"><%= user.user_name %>さんとしてログインしています</span>
+    <% } %>
+    <a href="/" class="btn">トップへもどる</a>
+```
+
+`views/register.ejs`を以下のように書き換えます。
+
+```HTML
+    <% layout('layout') %>
+    <p class="main-title">新規会員登録</p>
+    <form action="/register" method="post" class="board-form">
+        <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br>
+        <br>
+        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
+        <br>
+        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br>
+        <br>
+        <button type="submit" class="submit">新規会員登録</button>
+    </form>
+    <% if (typeof emailExists !== 'undefined') { %>
+        <p class="error"><%= emailExists %></p>
+    <% } %>
+    <a href="/" class="btn">トップへもどる</a>
+```
+
+`views/login.ejs`を以下のように書き換えます。
+
+```HTML
+    <% layout('layout') %>
+    <p class="main-title">ログイン</p>
+    <form action="/login" method="post" class="board-form">
+        <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
+        <br>
+        <span class="label">パスワード</span><input type="password" name="password" class="input" required><br>
+        <br>
+        <button type="submit" class="submit">ログイン</button>
+    </form>
+    <% if (typeof noUser !== 'undefined') { %>
+        <p class="error"><%= noUser %></p>
+    <% } %>
+    <a href="/" class="btn">トップへもどる</a>
+```
