@@ -61,10 +61,10 @@ module.exports = router;
 
 |メソッド|ルーティング（app.js）|ルーティング（個別のjs）|URL|
 |:---:|---|---|---|
-|GET|`app.use('/', routes);`|`router.get('/', ...`|localhost:3000|
-|POST|`app.use('/', routes);`|`router.post('/', ...`|localhost:3000|
-|POST|`app.use('/boards', boards);`|`router.post('/:board_id', ...`|localhost:3000/boards/1|
-|GET|`app.use('/boards', boards);`|`router.get('/:board_id', ...`|localhost:3000/boards/1|
+|GET|`app.use('/', routes);`|`router.get('/', `|localhost:3000|
+|POST|`app.use('/', routes);`|`router.post('/', `|localhost:3000|
+|POST|`app.use('/boards', boards);`|`router.post('/:board_id', `|localhost:3000/boards/1|
+|GET|`app.use('/boards', boards);`|`router.get('/:board_id', `|localhost:3000/boards/1|
 
 このように`app.js`と個別のjsの両方を用いてルーティングしているのがわかると思います。
 
