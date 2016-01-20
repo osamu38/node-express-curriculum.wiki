@@ -587,7 +587,7 @@ router.get('/', function(req, res) {
 
 
   // 中略
-  var boardId = req.body.board_id;
+  var boardId = req.params.board_id;
   var userId = req.session.user_id? req.session.user_id: 0; // 追加
   var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO messages (message, board_id, user_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")'; // 変更
@@ -723,9 +723,8 @@ $ npm install ejs-locals --save
           </ul>
       </div>
     <% } %>
-    <form action="/boards" method="post" class="board-form">
+    <form action="/boards/<%= board.board_id %>" method="post" class="board-form">
         <input type="text" name="message" class="input" required>
-        <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <button type="submit" class="submit">投稿</button>
     </form>
     <% if (typeof user !== 'undefined') { %>
