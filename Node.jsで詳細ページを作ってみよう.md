@@ -109,7 +109,7 @@ module.exports = router;
 
 ```HTML
     <!-- 中略 -->
-    <p class="main-title"><%= board.title %></p>
+    <p class="main-title"><%= title %></p>
     <form action="/boards" method="post" class="board-form">
         <input type="text" name="message" class="input" required>
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
@@ -179,6 +179,7 @@ router.get('/:board_id', function(req, res, next) {
   connection.query(getBoardQuery, function(err, board) {
     connection.query(getMessagesQuery, function(err, messages) {
       res.render('board', {
+        title: board[0].title,
         board: board[0],
         messageList: messages
       });
@@ -203,6 +204,7 @@ router.get('/:board_id', function(req, res, next) {
     messages = messages;
   });
   res.render('board', {
+    title: board[0].title,
     board: board[0],
     messageList: messages
   });
@@ -229,6 +231,7 @@ JavaScriptは上から順番に処理されます。
     messages = messages; // ⑤
   });
   res.render('board', { // ⑥
+    title: board[0].title,
     board: board[0],
     messageList: messages
   });
@@ -245,6 +248,7 @@ JavaScriptは上から順番に処理されます。
     messages = messages; // ⑤か⑥（いつ処理が終わるかわからないので、⑤か⑥かわからない）
   });
   res.render('board', { // ④
+    title: board[0].title, // ④の時点ではboard[0].titleはundefined
     board: board[0], // ④の時点ではboard[0]はundefined
     messageList: messages // ④の時点ではmessagesはundefined
   });
@@ -258,6 +262,7 @@ JavaScriptは上から順番に処理されます。
   connection.query(getBoardQuery, function(err, board) { // ①
     connection.query(getMessagesQuery, function(err, messages) { // ②（①の処理がいつ終わるかわかんないけど、次の処理はこれ）
       res.render('board', { // ③（②の処理がいつ終わるかわかんないけど、次の処理はこれ）
+        title: board[0].title,
         board: board[0], // ①の処理は終わっているのでboard[0]は存在する
         messageList: messages // ②の処理は終わっているのでmessagesは存在する
       });
