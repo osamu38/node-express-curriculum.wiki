@@ -708,7 +708,7 @@ $ npm install ejs-locals --save
 
 ```HTML
     <% layout('layout') %>
-    <p class="main-title"><%= board.title %></p>
+    <p class="main-title"><%= title %></p>
     <% if (messageList.length) { %>
       <div class="white-bg">
           <ul class="main-list">
@@ -738,7 +738,7 @@ $ npm install ejs-locals --save
 
 ```HTML
     <% layout('layout') %>
-    <p class="main-title">新規会員登録</p>
+    <p class="main-title"><%= title %></p>
     <form action="/register" method="post" class="board-form">
         <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br>
         <br>
@@ -758,7 +758,7 @@ $ npm install ejs-locals --save
 
 ```HTML
     <% layout('layout') %>
-    <p class="main-title">ログイン</p>
+    <p class="main-title"><%= title %></p>
     <form action="/login" method="post" class="board-form">
         <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
         <br>
