@@ -48,8 +48,8 @@ router.get('/:board_id', function(req, res, next) {
   var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(getBoardQuery, function(err, board) {
     res.render('board', {
-        title: board[0].title,
-        board: board[0]
+      title: board[0].title,
+      board: board[0]
     });
   });
 });
@@ -133,8 +133,8 @@ router.get('/:board_id', function(req, res, next) {
   var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(query, function(err, rows) {
     res.render('board', {
-        title: rows[0].title,
-        board: rows[0]
+      title: rows[0].title,
+      board: rows[0]
     });
   });
 });
@@ -300,7 +300,9 @@ Viewに対してデータを渡すことはできたので、次にViewファイ
 
 これもトップページで作ったものと同じような実装ですが、今回はif文を使っています。
 
-`<% if (messageList.length) { %>`　これはメッセージが1件でもある場合のみリストを表示させるような処理をしています。
+`<% if (messageList.length) { %>`
+
+これはメッセージが1件でもある場合のみリストを表示させるような処理をしています。
 
 他にも「ログインしているユーザー」や「ブロックされている」などで場合分けが可能です。
 
