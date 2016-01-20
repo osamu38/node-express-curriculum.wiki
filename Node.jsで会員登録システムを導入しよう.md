@@ -198,7 +198,7 @@ router.post('/', function(req, res, next) {
 </head>
 <body>
 <div class="wrapper">
-    <p class="main-title">新規会員登録</p>
+    <p class="main-title"><%= title %></p>
     <form action="/register" method="post" class="board-form">
         <span class="label">ユーザー名</span><input type="text" name="user_name" class="input" required><br>
         <br>
@@ -211,7 +211,7 @@ router.post('/', function(req, res, next) {
     <% if (typeof emailExists !== 'undefined') { %>
       <p><%= emailExists %></p>
     <% } %>
-    <a href="/">トップへもどる</a>
+    <a href="/" class="btn">トップへもどる</a>
 </div>
 </body>
 </html>
@@ -364,7 +364,7 @@ module.exports = router;
 </head>
 <body>
 <div class="wrapper">
-    <p class="main-title">ログイン</p>
+    <p class="main-title"><%= title %></p>
     <form action="/login" method="post" class="board-form">
         <span class="label">Eメール</span><input type="email" name="email" class="input" required><br>
         <br>
@@ -375,7 +375,7 @@ module.exports = router;
     <% if (typeof noUser !== 'undefined') { %>
         <p><%= noUser %></p><br>
     <% } %>
-    <a href="/">トップへもどる</a>
+    <a href="/" class="btn">トップへもどる</a>
 </div>
 </body>
 </html>
@@ -483,7 +483,7 @@ module.exports = function(req, res, next) {
 
 ```HTML
 <!-- 中略 -->
-    <a href="/">トップへもどる</a>
+    <a href="/" class="btn">トップへもどる</a>
     <% if (typeof user !== 'undefined') { %>
         <span class="login-user"><%= user.user_name %>さんとしてログインしています</span>
     <% } %>
@@ -650,7 +650,6 @@ $ npm install ejs-locals --save
 ```HTML
 
 ```
-
 
 
 
