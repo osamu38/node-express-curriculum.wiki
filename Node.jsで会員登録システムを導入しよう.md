@@ -223,7 +223,14 @@ View画面もこれで完了。ではさっそく`/register`にアクセスし�
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register_finished.png)
 ![](https://github.com/osamu38/node-express-curriculum/blob/master/images/user_record.png)
 
-無事ユーザー登録完了できましたね！この調子でログイン機能を実装しましょう。
+無事ユーザー登録完了できましたね！
+
+では次に既に登録しているメールアドレスと同じアドレスで登録してみましょう。
+
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/register_finished.png)
+![](https://github.com/osamu38/node-express-curriculum/blob/master/images/fail_register.png)
+
+うんうん。警告がちゃんとされていますね！これで会員登録の実装は完了です。この調子でログイン機能を実装しましょう。
 
 ## ログイン機能を実装しよう
 
@@ -650,6 +657,5 @@ $ npm install ejs-locals --save
 ```HTML
 
 ```
-
 
 
