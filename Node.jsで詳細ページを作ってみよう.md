@@ -48,6 +48,7 @@ router.get('/:board_id', function(req, res, next) {
   var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(getBoardQuery, function(err, board) {
     res.render('board', {
+        title: board[0].title,
         board: board[0]
     });
   });
@@ -79,7 +80,7 @@ module.exports = router;
 <!DOCTYPE html>
 <html>
 <head>
-<title><%= board.title %></title>
+<title><%= title %></title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
