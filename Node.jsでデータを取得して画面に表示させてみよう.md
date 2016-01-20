@@ -248,6 +248,14 @@ input:-webkit-autofill, textarea:-webkit-autofill {
 .label {
   width: 100px;
 }
+.btn {
+    display: inline-block;
+    padding: 5px;
+    margin: 10px 0 0 10px;
+    border: 1px #ccc solid;
+    border-radius: 5px;
+    background-color: #fff;
+}
 .submit {
     display: inline-block;
     padding: 7px 10px;
