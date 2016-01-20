@@ -281,7 +281,7 @@ Viewに対してデータを渡すことはできたので、次にViewファイ
 
 ```HTML
     <!-- 中略 -->
-    <p class="main-title"><%= board.title %></p>
+    <p class="main-title"><%= title %></p>
     <% if (messageList.length) { %>
         <div class="white-bg">
             <ul class="main-list">
