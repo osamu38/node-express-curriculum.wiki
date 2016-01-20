@@ -256,6 +256,13 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     border-radius: 5px;
     background-color: #fff;
 }
+.error {
+    padding: 10px;
+    margin: 0 10px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #F08080;
+}
 .submit {
     display: inline-block;
     padding: 7px 10px;
