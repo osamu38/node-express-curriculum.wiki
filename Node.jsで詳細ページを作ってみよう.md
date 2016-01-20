@@ -88,7 +88,7 @@ module.exports = router;
 </head>
 <body>
 <div class="wrapper">
-    <p class="main-title"><%= board.title %></p>
+    <p class="main-title"><%= title %></p>
     <a href="/">トップへもどる</a>
 </div>
 </body>
