@@ -89,7 +89,7 @@ module.exports = router;
 <body>
 <div class="wrapper">
     <p class="main-title"><%= title %></p>
-    <a href="/">トップへもどる</a>
+    <a href="/" class="btn">トップへもどる</a>
 </div>
 </body>
 </html>
@@ -115,7 +115,7 @@ module.exports = router;
         <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <button type="submit" class="submit">投稿</button>
     </form>
-    <a href="/">トップへもどる</a>
+    <a href="/" class="btn">トップへもどる</a>
     <!-- 中略 -->
 ```
 
@@ -136,6 +136,7 @@ router.get('/:board_id', function(req, res, next) {
   var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(query, function(err, rows) {
     res.render('board', {
+        title: rows[0].title,
         board: rows[0]
     });
   });
