@@ -110,18 +110,15 @@ module.exports = router;
 ```HTML
     <!-- 中略 -->
     <p class="main-title"><%= title %></p>
-    <form action="/boards" method="post" class="board-form">
+    <form action="/boards/<%= board.board_id %>" method="post" class="board-form">
         <input type="text" name="message" class="input" required>
-        <input type="hidden" name="board_id" value="<%= board.board_id %>">
         <button type="submit" class="submit">投稿</button>
     </form>
     <a href="/" class="btn">トップへもどる</a>
     <!-- 中略 -->
 ```
 
-前に作ったフォームと違うところは、`<input type="hidden" name="board_id" value="<%= board.board_id %>">`でしょう。
-
-サーバーサイドで取得した値をinputタグのtype属性にhiddenを指定して見えない状態にした上で`board.board_id`を渡しています。こうすることによって画面側には見えない形でサーバーサイドにデータを送ることが可能です。
+こうすることによって画面側には見えない形でサーバーサイドにデータを送ることが可能です。
 
 `routes/boards.js`を以下のように書き換えます。
 
@@ -142,9 +139,9 @@ router.get('/:board_id', function(req, res, next) {
   });
 });
 
-router.post('/', function(req, res, next) {
+router.post('/:board_id', function(req, res, next) {
   var message = req.body.message;
-  var boardId = req.body.board_id;
+  var boardId = req.params.board_id;
   var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
   var query = 'INSERT INTO messages (message, board_id, created_at) VALUES ("' + message + '", ' + '"' + boardId + '", ' + '"' + createdAt + '")';
   connection.query(query, function(err, rows) {
@@ -296,7 +293,7 @@ Viewに対してデータを渡すことはできたので、次にViewファイ
             </ul>
         </div>
     <% } %>
-    <form action="/boards" method="post" class="board-form">
+    <form action="/boards/<%= board.board_id %>>" method="post" class="board-form">
     <!-- 中略 -->
 ```
 
