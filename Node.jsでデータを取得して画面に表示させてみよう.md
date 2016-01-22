@@ -218,6 +218,7 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     background-color: #fff;
 }
 .message__image {
+    display: block;
     margin-bottom: 10px;
     width: 100%;
     height: 70px;
