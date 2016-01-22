@@ -245,6 +245,32 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     border: 1px #ccc solid;
     background-color: #fff;
 }
+
+.file-wrap {
+    position: relative;
+    padding: 10px 30px;
+    margin: 4px auto 0;
+    width: 200px;
+    overflow: hidden;
+    line-height: 1;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.2);
+    vertical-align: middle;
+    border-radius: 5px;
+    background-color: #008b8b;
+    box-sizing: border-box;
+}
+.file {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
 .label {
   width: 100px;
 }
