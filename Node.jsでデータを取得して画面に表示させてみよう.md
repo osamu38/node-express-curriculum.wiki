@@ -217,6 +217,13 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     border: 1px #ccc solid;
     background-color: #fff;
 }
+.message__image {
+    margin-bottom: 10px;
+    width: 100%;
+    height: 70px;
+    background-size: cover;
+    background-position: center;
+}
 .message__title {
 }
 .message__date {
@@ -245,7 +252,6 @@ input:-webkit-autofill, textarea:-webkit-autofill {
     border: 1px #ccc solid;
     background-color: #fff;
 }
-
 .file-wrap {
     position: relative;
     padding: 10px 30px;
