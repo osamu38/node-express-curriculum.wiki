@@ -27,7 +27,7 @@
 
 ##### ちなみによく間違えてる人が多いので先に言っておきますが、$までコピーする必要はありません。`$ source ~/.bash_profile (.bash_profileを適用)`と書いてあったら`source ~/.bash_profile`だけをコピーしてください。あと$がでてきたらターミナルを開いてコピペするってことを覚えておいてください。
 
-Node.jsを導入する前に既にMacにNode.jsが入ってる場合があります。`node -v`を叩くと、`v5.0.0`といった値が返ってきた場合は既に導入済みなので、Expressを導入しようまで飛んで大丈夫です。
+Node.jsを導入する前に既にMacにNode.jsが入ってる場合があります。`node -v`を叩くと、`v5.5.0`といった値が返ってきた場合は既に導入済みなので、Expressを導入しようまで飛んで大丈夫です。
 
 ```
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.30.1/install.sh | bash (nvmのinstall)
@@ -49,16 +49,19 @@ export NODE_PATH=$npm_dir
 $ source ~/.bash_profile (.bash_profileを適用)
 $ nvm ls-remote (Node.jsのバージョンを一覧で表示)
 
-　v0.1.14
-　v0.1.15
-　:
-　:
-　v5.0.0
-　v5.1.0
+  v0.1.14
+  v0.1.15
+  v0.1.16
+  .
+  .
+  .
+  v5.4.0
+  v5.4.1
+  v5.5.0
 
-$ nvm install v5.1.0 (v5.1.0のNode.jsをinstall)
-$ nvm alias default v5.1.0 (defaultで使用するNode.jsを設定)
-$ nvm use v5.1.0 (v5.1.0のNode.jsを使用)
+$ nvm install v5.5.0 (v5.5.0のNode.jsをinstall)
+$ nvm alias default v5.5.0 (defaultで使用するNode.jsを設定)
+$ nvm use v5.5.0 (v5.5.0のNode.jsを使用)
 ```
 
 ## Expressを導入しよう
