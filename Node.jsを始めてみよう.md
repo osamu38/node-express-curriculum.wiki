@@ -92,8 +92,6 @@ $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 $ npm install socket.io --save (socket.ioをinstall)
 ```
 
-サーバーを**control + c**で停止させたので、`DEBUG=node-test:* npm start`で起動させましょう。
-
 #### クライアントからリクエストを送ろう
 
 `views/index.ejs`の9行目（`<p>Welcome to <%= title %></p>`）の下に以下のソースをコピペ
@@ -133,6 +131,8 @@ io.on('connection', function(socket) {
 });
 // 中略
 ```
+
+サーバーを**control + c**で停止させたので、`DEBUG=node-test:* npm start`で起動させましょう。
 
 #### スマートフォンと連動させてアラートを表示させてみよう
 
