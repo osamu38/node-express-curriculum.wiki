@@ -293,7 +293,7 @@ Viewに対してデータを渡すことはできたので、次にViewファイ
             </ul>
         </div>
     <% } %>
-    <form action="/boards/<%= board.board_id %>>" method="post" class="board-form">
+    <form action="/boards/<%= board.board_id %>" method="post" class="board-form">
     <!-- 中略 -->
 ```
 
