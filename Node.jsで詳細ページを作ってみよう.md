@@ -45,7 +45,7 @@ var connection = require('../mysqlConnection');
 
 router.get('/:board_id', function(req, res, next) {
   var boardId = req.params.board_id;
-  var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  var query = 'SELECT * FROM boards WHERE board_id = ' + boardId;
   connection.query(getBoardQuery, function(err, board) {
     res.render('board', {
       title: board[0].title,
