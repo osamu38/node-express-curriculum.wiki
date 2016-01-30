@@ -74,7 +74,7 @@ module.exports = router;
 
 ちなみにboardは1件しかデータが返ってこない場合でも必ず配列で返ってくるので、`board[0]`で展開して渡すとView側で使いやすくなります。
 
-`/views/board.ejs`を作成します。
+`views/board.ejs`を作成します。
 
 ```HTML
 <!DOCTYPE html>
