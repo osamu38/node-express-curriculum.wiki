@@ -118,8 +118,6 @@ module.exports = router;
     <!-- 中略 -->
 ```
 
-こうすることによって画面側には見えない形でサーバーサイドにデータを送ることが可能です。
-
 `routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
