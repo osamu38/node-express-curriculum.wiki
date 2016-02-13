@@ -78,7 +78,7 @@ module.exports = router;
 
 ```HTML
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <title><%= title %></title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
