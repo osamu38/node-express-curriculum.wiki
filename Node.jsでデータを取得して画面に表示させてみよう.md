@@ -55,7 +55,7 @@ router.get('/', function(req, res, next) {
 `views/index.ejs`を以下のように書き換えます。
 
 ```HTML
-// 中略
+    <!-- 中略 -->
     </form>
     <ul class="main-list">
         <% boardList.forEach(function(boardItem) { %>
@@ -68,7 +68,7 @@ router.get('/', function(req, res, next) {
         <% }); %>
     </ul>
 </div>
-// 中略
+<!-- 中略 -->
 ```
 
 前にも説明した通り、今回はEJSというtemplate engineを使っています。
