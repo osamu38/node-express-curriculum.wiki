@@ -124,7 +124,8 @@ router.post('/', function(req, res, next) {
   console.log(title);
   console.log(createdAt); // 追加
 });
-// 中略
+
+module.exports = router;
 ```
 
 `$ npm install --save moment`したあとに`var moment = require('moment');`でinstallしたライブラリを使用することができます。
@@ -162,9 +163,7 @@ var dbConfig = {
   database: 'bulletin_board'
 };
 
-var connection = mysql.createConnection(dbConfig);
-
-module.exports = connection;
+module.exports = mysql.createConnection(dbConfig);
 ```
 
 先ほど`var moment = require('moment')`したように`var mysql = require('mysql')`をします。これでnpmでインストールしたmysqlが使えるようになります。
@@ -197,7 +196,8 @@ router.post('/', function(req, res, next) {
     res.redirect('/');
   });
 });
-// 中略
+
+module.exports = router;
 ```
 
 では作った`mysqlConnection.js`をさっそく利用しましょう。
