@@ -163,7 +163,9 @@ var dbConfig = {
   database: 'bulletin_board'
 };
 
-module.exports = mysql.createConnection(dbConfig);
+var connection = mysql.createConnection(dbConfig);
+
+module.exports = connection;
 ```
 
 先ほど`var moment = require('moment')`したように`var mysql = require('mysql')`をします。これでnpmでインストールしたmysqlが使えるようになります。
