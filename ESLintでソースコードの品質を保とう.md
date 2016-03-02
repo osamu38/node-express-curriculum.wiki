@@ -148,6 +148,14 @@ var setUser = require('./setUser');
 
 var app = express();
 // 中略
+
+
+
+// 中略
+app.use(function(req, res, next) {
+  var err = new Error('Not Found');
+  err.status = 404;
+// 中略
 ```
 
 見事に`var`しかありません。この変数は基本的に変更するものではないため、`const`に変更しましょう。
@@ -174,6 +182,14 @@ const setUser = require('./setUser');
 
 const app = express();
 // 中略
+
+
+
+// 中略
+app.use(function(req, res, next) {
+  const err = new Error('Not Found');
+  err.status = 404;
+// 中略
 ```
 
 変更したのでもう一度lintしてみましょう。
@@ -188,7 +204,6 @@ $ eslint app.js
   46:9   warning  Missing function expression name           func-names
   46:9   error    Unexpected function expression             prefer-arrow-callback
   46:17  error    Missing space before function parentheses  space-before-function-paren
-  47:3   error    Unexpected var, use let or const instead   no-var
   57:11  warning  Missing function expression name           func-names
   57:11  error    Unexpected function expression             prefer-arrow-callback
   57:19  error    Missing space before function parentheses  space-before-function-paren
@@ -198,10 +213,10 @@ $ eslint app.js
   68:17  error    Missing space before function parentheses  space-before-function-paren
   72:14  error    Missing trailing comma                     comma-dangle
 
-✖ 15 problems (12 errors, 3 warnings)
+✖ 14 problems (11 errors, 3 warnings)
 ```
 
-15個に減りましたね。ここからは1つずつ潰していきます。
+14個に減りましたね。ここからは1つずつ潰していきます。
 
 次に`A space is required after '{'`と`A space is required before '}'`とあります。
 
@@ -238,7 +253,7 @@ $ eslint app.js
 .
 .
 
-✖ 13 problems (10 errors, 3 warnings)
+✖ 12 problems (9 errors, 3 warnings)
 ```
 
 2つ減りましたね。
