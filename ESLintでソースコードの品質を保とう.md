@@ -45,4 +45,34 @@ $ npm install -g eslint eslint-config-airbnb eslint-plugin-react
 }
 ```
 
+これだけで準備は完了です。
+
 ## ESLintを実行してみよう
+
+ではさっそく実行してみましょう。
+
+```
+$ eslint ./
+
+.
+.
+.
+/Users/osamu38/Desktop/work/node-test/setUser.js
+  1:1   error    Unexpected var, use let or const instead                         no-var
+  3:18  warning  Missing function expression name                                 func-names
+  3:26  error    Missing space before function parentheses                        space-before-function-paren
+  4:3   error    Unexpected var, use let or const instead                         no-var
+  6:5   error    All 'var' declarations must be at the top of the function scope  vars-on-top
+  6:5   error    Unexpected var, use let or const instead                         no-var
+  6:17  error    Unexpected string concatenation                                  prefer-template
+  7:29  warning  Missing function expression name                                 func-names
+  7:29  error    Unexpected function expression                                   prefer-arrow-callback
+  7:37  error    Missing space before function parentheses                        space-before-function-paren
+  9:9   error    Assignment to function parameter 'res'                           no-param-reassign
+  9:38  error    Infix operators must be spaced                                   space-infix-ops
+
+✖ 194 problems (169 errors, 25 warnings)
+```
+
+194 problems
+
