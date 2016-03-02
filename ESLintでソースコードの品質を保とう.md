@@ -57,6 +57,7 @@ $ eslint ./
 .
 .
 .
+
 /Users/osamu38/Desktop/work/node-test/setUser.js
   1:1   error    Unexpected var, use let or const instead                         no-var
   3:18  warning  Missing function expression name                                 func-names
@@ -74,5 +75,47 @@ $ eslint ./
 ✖ 194 problems (169 errors, 25 warnings)
 ```
 
-194 problems
+### 194 problems だと...
+
+全体的にlintをかけたので、次はひとつのファイルに対象を絞ってlintしてみましょう。
+
+
+```
+$ eslint app.js
+
+/Users/osamu38/Desktop/work/node-test/app.js
+   1:1   error    Unexpected var, use let or const instead   no-var
+   2:1   error    Unexpected var, use let or const instead   no-var
+   3:1   error    Unexpected var, use let or const instead   no-var
+   4:1   error    Unexpected var, use let or const instead   no-var
+   5:1   error    Unexpected var, use let or const instead   no-var
+   6:1   error    Unexpected var, use let or const instead   no-var
+   7:1   error    Unexpected var, use let or const instead   no-var
+   9:1   error    Unexpected var, use let or const instead   no-var
+  10:1   error    Unexpected var, use let or const instead   no-var
+  11:1   error    Unexpected var, use let or const instead   no-var
+  12:1   error    Unexpected var, use let or const instead   no-var
+  13:1   error    Unexpected var, use let or const instead   no-var
+  14:1   error    Unexpected var, use let or const instead   no-var
+  16:1   error    Unexpected var, use let or const instead   no-var
+  18:1   error    Unexpected var, use let or const instead   no-var
+  29:31  error    A space is required after '{'              object-curly-spacing
+  29:47  error    A space is required before '}'             object-curly-spacing
+  35:26  error    Missing trailing comma                     comma-dangle
+  46:9   warning  Missing function expression name           func-names
+  46:9   error    Unexpected function expression             prefer-arrow-callback
+  46:17  error    Missing space before function parentheses  space-before-function-paren
+  47:3   error    Unexpected var, use let or const instead   no-var
+  57:11  warning  Missing function expression name           func-names
+  57:11  error    Unexpected function expression             prefer-arrow-callback
+  57:19  error    Missing space before function parentheses  space-before-function-paren
+  61:17  error    Missing trailing comma                     comma-dangle
+  68:9   warning  Missing function expression name           func-names
+  68:9   error    Unexpected function expression             prefer-arrow-callback
+  68:17  error    Missing space before function parentheses  space-before-function-paren
+  72:14  error    Missing trailing comma                     comma-dangle
+
+✖ 30 problems (27 errors, 3 warnings)
+```
+
 
