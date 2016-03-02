@@ -32,8 +32,7 @@ ESLintはこのような負の連鎖をなくそうという試みです。
 ## ESLintを導入してみよう
 
 ```
-$ npm install -g eslint
-$ npm install --save-dev eslint-config-airbnb
+$ npm install -g eslint eslint-config-airbnb eslint-plugin-react
 ```
 
 .eslintrcを作成します。
