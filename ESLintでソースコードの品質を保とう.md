@@ -31,6 +31,17 @@ ESLintはこのような負の連鎖をなくそうという試みです。
 
 ## ESLintを導入してみよう
 
+```
+$ npm install -g eslint
+$ npm install --save-dev eslint-config-airbnb
+```
 
+.eslintrcを作成します。
+
+```JSON
+{
+  "extends": "airbnb"
+}
+```
 
 ## ESLintを実行してみよう
