@@ -234,20 +234,9 @@ app.use(cookieParser());
 ```
 $ eslint app.js
 
-/Users/osamu38/Desktop/work/node-test/app.js
-  35:26  error    Missing trailing comma                     comma-dangle
-  46:9   warning  Missing function expression name           func-names
-  46:9   error    Unexpected function expression             prefer-arrow-callback
-  46:17  error    Missing space before function parentheses  space-before-function-paren
-  47:3   error    Unexpected var, use let or const instead   no-var
-  57:11  warning  Missing function expression name           func-names
-  57:11  error    Unexpected function expression             prefer-arrow-callback
-  57:19  error    Missing space before function parentheses  space-before-function-paren
-  61:17  error    Missing trailing comma                     comma-dangle
-  68:9   warning  Missing function expression name           func-names
-  68:9   error    Unexpected function expression             prefer-arrow-callback
-  68:17  error    Missing space before function parentheses  space-before-function-paren
-  72:14  error    Missing trailing comma                     comma-dangle
+.
+.
+.
 
 ✖ 13 problems (10 errors, 3 warnings)
 ```
