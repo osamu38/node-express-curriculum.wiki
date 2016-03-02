@@ -126,7 +126,7 @@ $ eslint app.js
 
 これは`var`なんか使わずに`let`か`const`使えよという意味です。
 
-では`app.js`を開いてみましょう。
+`app.js`を開いてください。
 
 ```JavaScript
 var express = require('express');
@@ -152,6 +152,8 @@ var app = express();
 
 見事に`var`しかありません。この変数は基本的に変更するものではないため、`const`に変更しましょう。
 
+`app.js`を以下のように書き換えます。
+
 ```JavaScript
 const express = require('express');
 const engine = require('ejs-locals');
@@ -174,7 +176,7 @@ const app = express();
 // 中略
 ```
 
-すべて`const`に変更できたので、もう一度lintしてみましょう。
+変更したのでもう一度lintしてみましょう。
 
 ```
 $ eslint app.js
@@ -198,3 +200,58 @@ $ eslint app.js
 
 ✖ 15 problems (12 errors, 3 warnings)
 ```
+
+15個に減りましたね。ここからは1つずつ潰していきます。
+
+次に`A space is required after '{'`と`A space is required before '}'`とあります。
+
+これはオブジェクトを1行で書くときは`{ key: value }`と書きますが、`key`の左と`value`の右にスペースを空けてくれというエラーです。
+
+なので`{key: value}`はNGです。
+
+```JavaScript
+// 中略
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: false}));
+app.use(cookieParser());
+// 中略
+```
+
+なるほど、確かに左右にスペースが空いていませんね。
+
+`app.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(cookieParser());
+// 中略
+```
+
+変更したのでもう一度lintしてみましょう。
+
+```
+$ eslint app.js
+
+/Users/osamu38/Desktop/work/node-test/app.js
+  35:26  error    Missing trailing comma                     comma-dangle
+  46:9   warning  Missing function expression name           func-names
+  46:9   error    Unexpected function expression             prefer-arrow-callback
+  46:17  error    Missing space before function parentheses  space-before-function-paren
+  47:3   error    Unexpected var, use let or const instead   no-var
+  57:11  warning  Missing function expression name           func-names
+  57:11  error    Unexpected function expression             prefer-arrow-callback
+  57:19  error    Missing space before function parentheses  space-before-function-paren
+  61:17  error    Missing trailing comma                     comma-dangle
+  68:9   warning  Missing function expression name           func-names
+  68:9   error    Unexpected function expression             prefer-arrow-callback
+  68:17  error    Missing space before function parentheses  space-before-function-paren
+  72:14  error    Missing trailing comma                     comma-dangle
+
+✖ 13 problems (10 errors, 3 warnings)
+```
+
+2つ減りましたね。
+
+
