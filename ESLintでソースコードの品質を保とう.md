@@ -77,7 +77,9 @@ $ eslint ./
 
 ### 194 problems だと...
 
-全体的にlintをかけたので、次はひとつのファイルに対象を絞ってlintしてみましょう。
+全体的にlintをかけたので、エラーの数が多くなってしまいました。
+
+次は`app.js`のみに対象を絞ってlintしてみましょう。
 
 
 ```
@@ -118,4 +120,81 @@ $ eslint app.js
 ✖ 30 problems (27 errors, 3 warnings)
 ```
 
+それでも30個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
 
+まず15個ぐらいが`Unexpected var, use let or const instead`というエラーが表示されています。
+
+これは`var`なんか使わずに`let`か`const`使えよという意味です。
+
+では`app.js`を開いてみましょう。
+
+```JavaScript
+var express = require('express');
+var engine = require('ejs-locals');
+var path = require('path');
+var logger = require('morgan');
+var cookieParser = require('cookie-parser');
+var bodyParser = require('body-parser');
+var session = require('express-session');
+
+var routes = require('./routes/index');
+var users = require('./routes/users');
+var boards = require('./routes/boards');
+var register = require('./routes/register');
+var login = require('./routes/login');
+var logout = require('./routes/logout');
+
+var setUser = require('./setUser');
+
+var app = express();
+// 中略
+```
+
+見事に`var`しかありません。この変数は基本的に変更するものではないため、`const`に変更しましょう。
+
+```JavaScript
+const express = require('express');
+const engine = require('ejs-locals');
+const path = require('path');
+const logger = require('morgan');
+const cookieParser = require('cookie-parser');
+const bodyParser = require('body-parser');
+const session = require('express-session');
+
+const routes = require('./routes/index');
+const users = require('./routes/users');
+const boards = require('./routes/boards');
+const register = require('./routes/register');
+const login = require('./routes/login');
+const logout = require('./routes/logout');
+
+const setUser = require('./setUser');
+
+const app = express();
+// 中略
+```
+
+すべて`const`に変更できたので、もう一度lintしてみましょう。
+
+```
+$ eslint app.js
+
+/Users/osamu38/Desktop/work/node-test/app.js
+  29:31  error    A space is required after '{'              object-curly-spacing
+  29:47  error    A space is required before '}'             object-curly-spacing
+  35:26  error    Missing trailing comma                     comma-dangle
+  46:9   warning  Missing function expression name           func-names
+  46:9   error    Unexpected function expression             prefer-arrow-callback
+  46:17  error    Missing space before function parentheses  space-before-function-paren
+  47:3   error    Unexpected var, use let or const instead   no-var
+  57:11  warning  Missing function expression name           func-names
+  57:11  error    Unexpected function expression             prefer-arrow-callback
+  57:19  error    Missing space before function parentheses  space-before-function-paren
+  61:17  error    Missing trailing comma                     comma-dangle
+  68:9   warning  Missing function expression name           func-names
+  68:9   error    Unexpected function expression             prefer-arrow-callback
+  68:17  error    Missing space before function parentheses  space-before-function-paren
+  72:14  error    Missing trailing comma                     comma-dangle
+
+✖ 15 problems (12 errors, 3 warnings)
+```
