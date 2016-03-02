@@ -31,11 +31,13 @@ ESLintはこのような負の連鎖をなくそうという試みです。
 
 ## ESLintを導入してみよう
 
+ESLintの利点として「自分でルールを作る」ことができるのですが、自分でルールを作るのは面倒なので、<a　href="https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb" target="_blank">airbnb</a>のルールを使ってみます。
+
 ```
 $ npm install -g eslint eslint-config-airbnb eslint-plugin-react
 ```
 
-.eslintrcを作成します。
+`.eslintrc`を作成します。
 
 ```JSON
 {
