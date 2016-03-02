@@ -122,7 +122,7 @@ $ eslint app.js
 
 それでも30個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
 
-まず15個ぐらいが`Unexpected var, use let or const instead`というエラーが表示されています。
+16個が`Unexpected var, use let or const instead`というエラーが表示されています。
 
 これは`var`なんか使わずに`let`か`const`使えよという意味です。
 
@@ -218,7 +218,7 @@ $ eslint app.js
 
 14個に減りましたね。ここからは1つずつ潰していきます。
 
-次に`A space is required after '{'`と`A space is required before '}'`とあります。
+次に`A space is required after '{'`と`A space is required before '}'`というエラーが表示されています。
 
 これはオブジェクトを1行で書くときは`{ key: value }`と書きますが、`key`の左と`value`の右にスペースを空けてくれというエラーです。
 
@@ -257,5 +257,4 @@ $ eslint app.js
 ```
 
 2つ減りましたね。
-
 
