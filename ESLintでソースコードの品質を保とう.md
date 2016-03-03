@@ -130,7 +130,7 @@ $ eslint routes/boards.js
 
 それでも32個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
 
-16個が`Unexpected var, use let or const instead`というエラーが表示されています。
+17個が`Unexpected var, use let or const instead`というエラーが表示されています。
 
 これは`var`なんか使わずに`let`か`const`使えよという意味です。
 
@@ -189,59 +189,149 @@ module.exports = router;
 
 ```JavaScript
 const express = require('express');
-const engine = require('ejs-locals');
-const path = require('path');
-const logger = require('morgan');
-const cookieParser = require('cookie-parser');
-const bodyParser = require('body-parser');
-const session = require('express-session');
+const router = express.Router();
+const moment = require('moment');
+const multer = require('multer');
+const connection = require('../mysqlConnection');
+const upload = multer({ dest: './public/images/uploads/' });
+const cloudinary = require('cloudinary');
+cloudinary.config({
+  cloud_name: '[CLOUD_NAME]',
+  api_key: '[API_KEY]',
+  api_secret: '[API_SECRET]'
+});
 
-const routes = require('./routes/index');
-const users = require('./routes/users');
-const boards = require('./routes/boards');
-const register = require('./routes/register');
-const login = require('./routes/login');
-const logout = require('./routes/logout');
+router.get('/:board_id', function(req, res) {
+  const boardId = req.params.board_id;
+  const getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  const getMessagesQuery = 'SELECT M.message, M.image_path, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = ' + boardId + ' ORDER BY M.created_at ASC';
+  connection.query(getBoardQuery, function(err, board) {
+    connection.query(getMessagesQuery, function(err, messages) {
+      res.render('board', {
+        title: board[0].title,
+        board: board[0],
+        messageList: messages
+      });
+    });
+  });
+});
 
-const setUser = require('./setUser');
+router.post('/:board_id', upload.single('image_file'), function(req, res) {
+  const path = req.file.path;
+  const message = req.body.message;
+  const boardId = req.params.board_id;
+  const userId = req.session.user_id? req.session.user_id: 0;
+  const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  cloudinary.uploader.upload(path, function(result) {
+    const imagePath = result.url;
+    const query = 'INSERT INTO messages (image_path, message, board_id, user_id, created_at) VALUES ("' + imagePath + '", ' + '"' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")';
+    connection.query(query, function(err, rows) {
+      res.redirect('/boards/' + boardId);
+    });
+  });
+});
 
-const app = express();
+module.exports = router;
+```
+
+変更したのでもう一度lintしてみましょう。
+
+```
+$ eslint routes/boards.js
+
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  14:26  error  Unexpected function expression                  prefer-arrow-callback
+  16:25  error  Unexpected string concatenation                 prefer-template
+  17:1   error  Line 17 exceeds the maximum line length of 100  max-len
+  17:28  error  Unexpected string concatenation                 prefer-template
+  18:35  error  Unexpected function expression                  prefer-arrow-callback
+  19:40  error  Unexpected function expression                  prefer-arrow-callback
+  19:49  error  'err' is already declared in the upper scope    no-shadow
+  29:56  error  Unexpected function expression                  prefer-arrow-callback
+  33:37  error  Infix operators must be spaced                  space-infix-ops
+  35:36  error  Unexpected function expression                  prefer-arrow-callback
+  37:1   error  Line 37 exceeds the maximum line length of 100  max-len
+  37:19  error  Unexpected string concatenation                 prefer-template
+  38:29  error  Unexpected function expression                  prefer-arrow-callback
+  38:43  error  'rows' is defined but never used                no-unused-vars
+  39:20  error  Unexpected string concatenation                 prefer-template
+
+✖ 15 problems (15 errors, 0 warnings)
+```
+
+15個に減りましたね。ここからは1つずつ潰していきます。
+
+次に`Unexpected function expression`というエラーがあります。これはcallbackとかで無名関数使うならArrow Function使えよってことです。
+
+というわけで無名関数をArrow Functionに書き換えたいと思います。
+
+`routes/boards.js`を以下のように書き換えます。
+
+```JavaScript
 // 中略
+router.get('/:board_id', (req, res) => {
+  const boardId = req.params.board_id;
+  const getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  const getMessagesQuery = 'SELECT M.message, M.image_path, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = ' + boardId + ' ORDER BY M.created_at ASC';
+  connection.query(getBoardQuery, (err, board) => {
+    connection.query(getMessagesQuery, (err, messages) => {
+      res.render('board', {
+        title: board[0].title,
+        board: board[0],
+        messageList: messages
+      });
+    });
+  });
+});
 
-
-
-// 中略
-app.use(function(req, res, next) {
-  const err = new Error('Not Found');
-  err.status = 404;
+router.post('/:board_id', upload.single('image_file'), (req, res) => {
+  const path = req.file.path;
+  const message = req.body.message;
+  const boardId = req.params.board_id;
+  const userId = req.session.user_id? req.session.user_id: 0;
+  const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  cloudinary.uploader.upload(path, (result) => {
+    const imagePath = result.url;
+    const query = 'INSERT INTO messages (image_path, message, board_id, user_id, created_at) VALUES ("' + imagePath + '", ' + '"' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")';
+    connection.query(query, (err, rows) => {
+      res.redirect('/boards/' + boardId);
+    });
+  });
+});
 // 中略
 ```
 
 変更したのでもう一度lintしてみましょう。
 
 ```
-$ eslint app.js
+$ eslint routes/boards.js
 
-/Users/osamu38/Desktop/work/node-test/app.js
-  29:31  error    A space is required after '{'              object-curly-spacing
-  29:47  error    A space is required before '}'             object-curly-spacing
-  35:26  error    Missing trailing comma                     comma-dangle
-  46:9   warning  Missing function expression name           func-names
-  46:9   error    Unexpected function expression             prefer-arrow-callback
-  46:17  error    Missing space before function parentheses  space-before-function-paren
-  57:11  warning  Missing function expression name           func-names
-  57:11  error    Unexpected function expression             prefer-arrow-callback
-  57:19  error    Missing space before function parentheses  space-before-function-paren
-  61:17  error    Missing trailing comma                     comma-dangle
-  68:9   warning  Missing function expression name           func-names
-  68:9   error    Unexpected function expression             prefer-arrow-callback
-  68:17  error    Missing space before function parentheses  space-before-function-paren
-  72:14  error    Missing trailing comma                     comma-dangle
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  16:25  error  Unexpected string concatenation                 prefer-template
+  17:1   error  Line 17 exceeds the maximum line length of 100  max-len
+  17:28  error  Unexpected string concatenation                 prefer-template
+  19:41  error  'err' is already declared in the upper scope    no-shadow
+  33:37  error  Infix operators must be spaced                  space-infix-ops
+  37:1   error  Line 37 exceeds the maximum line length of 100  max-len
+  37:19  error  Unexpected string concatenation                 prefer-template
+  38:35  error  'rows' is defined but never used                no-unused-vars
+  39:20  error  Unexpected string concatenation                 prefer-template
 
-✖ 14 problems (11 errors, 3 warnings)
+✖ 9 problems (9 errors, 0 warnings)
 ```
 
-14個に減りましたね。ここからは1つずつ潰していきます。
+
+
+
+
+
+
+
+
+
+
+
+
 
 次に`A space is required after '{'`と`A space is required before '}'`というエラーが表示されています。
 
