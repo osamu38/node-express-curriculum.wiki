@@ -128,7 +128,7 @@ $ eslint routes/boards.js
 
 それでも32個もエラーが出てしまいましたが、項目毎に解決していきましょう。
 
-17個が`Unexpected var, use let or const instead`というエラーが表示されています。
+17個が`no-var`というエラーが表示されています。
 
 これは`var`なんか使わずに`let`か`const`使えよという意味です。
 
@@ -232,7 +232,7 @@ router.post('/:board_id', upload.single('image_file'), function(req, res) {
 module.exports = router;
 ```
 
-変更したのでもう一度lintしてみましょう。
+変更したのでlintしてみましょう。
 
 ```
 $ eslint routes/boards.js
@@ -259,7 +259,7 @@ $ eslint routes/boards.js
 
 15個に減りましたね。
 
-次に`Unexpected function expression`というエラーがあります。これは無名関数使うならArrow Function使えよという意味です。
+次に`prefer-arrow-callback`というエラーがあります。これは無名関数使うならArrow Function使えよという意味です。
 
 というわけで無名関数をArrow Functionに書き換えたいと思います。
 
@@ -299,7 +299,7 @@ router.post('/:board_id', upload.single('image_file'), (req, res) => {
 // 中略
 ```
 
-変更したのでもう一度lintしてみましょう。
+変更したのでlintしてみましょう。
 
 ```
 $ eslint routes/boards.js
@@ -320,7 +320,7 @@ $ eslint routes/boards.js
 
 9個に減りましたね。
 
-次に`Unexpected string concatenation`というエラーがあります。これは文字列連結使うならTemplate String使えよという意味です。
+次に`prefer-template`というエラーがあります。これは文字列連結使うならTemplate String使えよという意味です。
 
 というわけで文字列連結をTemplate Stringに書き換えたいと思います。
 
@@ -360,7 +360,7 @@ router.post('/:board_id', upload.single('image_file'), (req, res) => {
 // 中略
 ```
 
-変更したのでもう一度lintしてみましょう。
+変更したのでlintしてみましょう。
 
 ```
 $ eslint routes/boards.js
@@ -377,11 +377,85 @@ $ eslint routes/boards.js
 
 5個に減りましたね。
 
-次に`Line 17 exceeds the maximum line length of 100`というエラーがあります。これは文字列連結使うならTemplate String使えよという意味です。
+次に`max-len`というエラーがあります。これは1行は100文字以内に抑えろよという意味です。
 
-というわけで文字列連結をTemplate Stringに書き換えたいと思います。
+というわけで1行に100文字超えている行をいい感じの位置で改行したいと思います。
 
 `routes/boards.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+router.get('/:board_id', (req, res) => {
+  const boardId = req.params.board_id;
+  const getBoardQuery = `
+    SELECT *
+    FROM boards
+    WHERE board_id = ${boardId}
+  `;
+  const getMessagesQuery = `
+    SELECT M.message,
+           M.image_path,
+           ifnull(U.user_name, '名無し') AS user_name,
+           DATE_FORMAT(M.created_at, '%Y年%m月%d日 %k時%i分%s秒') AS created_at
+    FROM   messages M
+           LEFT OUTER JOIN users U
+                        ON M.user_id = U.user_id
+    WHERE M.board_id = ${boardId}
+    ORDER BY M.created_at ASC
+  `;
+  connection.query(getBoardQuery, (err, board) => {
+    connection.query(getMessagesQuery, (err, messages) => {
+      res.render('board', {
+        title: board[0].title,
+        board: board[0],
+        messageList: messages
+      });
+    });
+  });
+});
+
+router.post('/:board_id', upload.single('image_file'), (req, res) => {
+  const path = req.file.path;
+  const message = req.body.message;
+  const boardId = req.params.board_id;
+  const userId = req.session.user_id? req.session.user_id: 0;
+  const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  cloudinary.uploader.upload(path, result => {
+    const imagePath = result.url;
+    const query = `
+      INSERT INTO messages
+                 (image_path,
+                  message,
+                  board_id,
+                  user_id,
+                  created_at)
+      VALUES    ('${imagePath}',
+                 '${message}',
+                 '${boardId}',
+                 '${userId}',
+                 '${createdAt}')
+    `;
+    connection.query(query, (err, rows) => {
+      res.redirect(`/boards/${boardId}`);
+    });
+  });
+});
+// 中略
+```
+
+変更したのでlintしてみましょう。
+
+```
+$ eslint routes/boards.js
+
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  33:41  error  'err' is already declared in the upper scope  no-shadow
+  47:37  error  Infix operators must be spaced                space-infix-ops
+  64:35  error  'rows' is defined but never used              no-unused-vars
+
+✖ 3 problems (3 errors, 0 warnings)
+```
+
 
 
 
