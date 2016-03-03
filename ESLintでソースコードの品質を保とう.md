@@ -325,7 +325,6 @@ $ eslint routes/boards.js
 
 というわけで文字列連結をTemplate Stringに書き換えたいと思います。
 
-
 `routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
@@ -362,9 +361,28 @@ router.post('/:board_id', upload.single('image_file'), (req, res) => {
 // 中略
 ```
 
+変更したのでもう一度lintしてみましょう。
 
+```
+$ eslint routes/boards.js
 
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  17:1   error  Line 17 exceeds the maximum line length of 100  max-len
+  19:41  error  'err' is already declared in the upper scope    no-shadow
+  33:37  error  Infix operators must be spaced                  space-infix-ops
+  37:1   error  Line 37 exceeds the maximum line length of 100  max-len
+  38:35  error  'rows' is defined but never used                no-unused-vars
 
+✖ 5 problems (5 errors, 0 warnings)
+```
+
+5個に減りましたね。
+
+次に`Line 17 exceeds the maximum line length of 100`というエラーがあります。これは文字列連結使うならTemplate String使えよという意味です。
+
+というわけで文字列連結をTemplate Stringに書き換えたいと思います。
+
+`routes/boards.js`を以下のように書き換えます。
 
 
 
