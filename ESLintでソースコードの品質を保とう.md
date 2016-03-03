@@ -458,5 +458,37 @@ $ eslint routes/boards.js
 
 3個に減りましたね。
 
-次に`no-shadow`というエラーがあります。これは1行は100文字以内に抑えろよという意味です。
+次に`no-shadow`というエラーがあります。これはひとつ上のscopeで同じ変数名が使われてるからダメだよという意味です。
 
+`routes/boards.js`を開いてください。
+
+```JavaScript
+// 中略
+ connection.query(getBoardQuery, (err, board) => {
+    connection.query(getMessagesQuery, (err, messages) => {
+// 中略
+```
+
+2つめの`err`がかぶっていますね。変数名を変えてあげましょう。
+
+`routes/boards.js`を以下のように書き換えます。
+
+```JavaScript
+// 中略
+ connection.query(getBoardQuery, (getBoardQueryErr, board) => {
+    connection.query(getMessagesQuery, (getMessagesQueryErr, messages) => {
+// 中略
+```
+
+変更したのでlintしてみましょう。
+
+
+```
+$ eslint routes/boards.js
+
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  47:37  error  Infix operators must be spaced    space-infix-ops
+  64:35  error  'rows' is defined but never used  no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+```
