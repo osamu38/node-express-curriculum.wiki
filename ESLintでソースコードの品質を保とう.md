@@ -524,8 +524,7 @@ $ eslint routes/boards.js
 `routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
-  // 中略
-  `;
+    // 中略
     connection.query(query, () => {
       res.redirect(`/boards/${boardId}`);
       // 中略
