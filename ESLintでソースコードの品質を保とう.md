@@ -482,7 +482,6 @@ $ eslint routes/boards.js
 
 変更したのでlintしてみましょう。
 
-
 ```
 $ eslint routes/boards.js
 
@@ -492,3 +491,52 @@ $ eslint routes/boards.js
 
 ✖ 2 problems (2 errors, 0 warnings)
 ```
+
+2個に減りましたね。
+
+次に`space-infix-ops`というエラーがあります。これは三項演算子を使うときに`?`と`:`の左右にスペースを空けてという意味です。
+
+`routes/boards.js`を以下のように書き換えます。
+
+```JavaScript
+  // 中略
+  const boardId = req.params.board_id;
+  const userId = req.session.user_id ? req.session.user_id : 0;
+  const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  // 中略
+```
+
+変更したのでlintしてみましょう。
+
+```
+$ eslint routes/boards.js
+
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+  64:35  error  'rows' is defined but never used  no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+```
+
+ついに残り1つになりました。
+
+次に`no-unused-vars`というエラーがあります。これは使っていないcallbackの引数を消してという意味です。
+
+`routes/boards.js`を以下のように書き換えます。
+
+```JavaScript
+  // 中略
+  `;
+    connection.query(query, () => {
+      res.redirect(`/boards/${boardId}`);
+      // 中略
+```
+
+変更したのでlintしてみましょう。
+
+```
+$ eslint routes/boards.js
+```
+
+### エラー消えたぁあああ！！！！
+
+このようにして
