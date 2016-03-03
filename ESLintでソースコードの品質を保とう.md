@@ -456,46 +456,7 @@ $ eslint routes/boards.js
 ✖ 3 problems (3 errors, 0 warnings)
 ```
 
+3個に減りましたね。
 
+次に`no-shadow`というエラーがあります。これは1行は100文字以内に抑えろよという意味です。
 
-
-
-次に`A space is required after '{'`と`A space is required before '}'`というエラーが表示されています。
-
-これはオブジェクトを1行で書くときは`{ key: value }`と書きますが、`key`の左と`value`の右にスペースを空けてくれというエラーです。
-
-なので`{key: value}`はNGです。
-
-```JavaScript
-// 中略
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({extended: false}));
-app.use(cookieParser());
-// 中略
-```
-
-確かに左右にスペースが空いていませんね。
-
-`app.js`を以下のように書き換えます。
-
-```JavaScript
-// 中略
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(cookieParser());
-// 中略
-```
-
-変更したのでもう一度lintしてみましょう。
-
-```
-$ eslint app.js
-
-.
-.
-.
-
-✖ 12 problems (9 errors, 3 warnings)
-```
-
-2つ減りましたね。
