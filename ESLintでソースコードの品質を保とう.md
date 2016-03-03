@@ -42,7 +42,10 @@ $ npm install -g eslint eslint-config-airbnb eslint-plugin-react
 ```JSON
 {
   "extends": "airbnb",
-  "env": { "node": true },
+  "env": {
+    "browser": true,
+    "node": true
+  },
   "rules": {
     "func-names": 0,
     "comma-dangle": 0,
