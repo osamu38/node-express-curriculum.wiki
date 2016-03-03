@@ -85,88 +85,107 @@ $ eslint ./
 
 全体的にlintをかけたので、エラーの数が多くなってしまいました。
 
-次は`app.js`のみに対象を絞ってlintしてみましょう。
+では次に一番エラーの多かった`routes/boards.js`のみに対象を絞ってlintしてみましょう。
 
 
 ```
-$ eslint app.js
+$ eslint routes/boards.js
 
-/Users/osamu38/Desktop/work/node-test/app.js
-   1:1   error    Unexpected var, use let or const instead   no-var
-   2:1   error    Unexpected var, use let or const instead   no-var
-   3:1   error    Unexpected var, use let or const instead   no-var
-   4:1   error    Unexpected var, use let or const instead   no-var
-   5:1   error    Unexpected var, use let or const instead   no-var
-   6:1   error    Unexpected var, use let or const instead   no-var
-   7:1   error    Unexpected var, use let or const instead   no-var
-   9:1   error    Unexpected var, use let or const instead   no-var
-  10:1   error    Unexpected var, use let or const instead   no-var
-  11:1   error    Unexpected var, use let or const instead   no-var
-  12:1   error    Unexpected var, use let or const instead   no-var
-  13:1   error    Unexpected var, use let or const instead   no-var
-  14:1   error    Unexpected var, use let or const instead   no-var
-  16:1   error    Unexpected var, use let or const instead   no-var
-  18:1   error    Unexpected var, use let or const instead   no-var
-  29:31  error    A space is required after '{'              object-curly-spacing
-  29:47  error    A space is required before '}'             object-curly-spacing
-  35:26  error    Missing trailing comma                     comma-dangle
-  46:9   warning  Missing function expression name           func-names
-  46:9   error    Unexpected function expression             prefer-arrow-callback
-  46:17  error    Missing space before function parentheses  space-before-function-paren
-  47:3   error    Unexpected var, use let or const instead   no-var
-  57:11  warning  Missing function expression name           func-names
-  57:11  error    Unexpected function expression             prefer-arrow-callback
-  57:19  error    Missing space before function parentheses  space-before-function-paren
-  61:17  error    Missing trailing comma                     comma-dangle
-  68:9   warning  Missing function expression name           func-names
-  68:9   error    Unexpected function expression             prefer-arrow-callback
-  68:17  error    Missing space before function parentheses  space-before-function-paren
-  72:14  error    Missing trailing comma                     comma-dangle
+/Users/osamu38/Desktop/work/node-test/routes/boards.js
+   1:1   error  Unexpected var, use let or const instead        no-var
+   2:1   error  Unexpected var, use let or const instead        no-var
+   3:1   error  Unexpected var, use let or const instead        no-var
+   4:1   error  Unexpected var, use let or const instead        no-var
+   5:1   error  Unexpected var, use let or const instead        no-var
+   6:1   error  Unexpected var, use let or const instead        no-var
+   7:1   error  Unexpected var, use let or const instead        no-var
+  14:26  error  Unexpected function expression                  prefer-arrow-callback
+  15:3   error  Unexpected var, use let or const instead        no-var
+  16:3   error  Unexpected var, use let or const instead        no-var
+  16:23  error  Unexpected string concatenation                 prefer-template
+  17:1   error  Line 17 exceeds the maximum line length of 100  max-len
+  17:3   error  Unexpected var, use let or const instead        no-var
+  17:26  error  Unexpected string concatenation                 prefer-template
+  18:35  error  Unexpected function expression                  prefer-arrow-callback
+  19:40  error  Unexpected function expression                  prefer-arrow-callback
+  19:49  error  'err' is already declared in the upper scope    no-shadow
+  29:56  error  Unexpected function expression                  prefer-arrow-callback
+  30:3   error  Unexpected var, use let or const instead        no-var
+  31:3   error  Unexpected var, use let or const instead        no-var
+  32:3   error  Unexpected var, use let or const instead        no-var
+  33:3   error  Unexpected var, use let or const instead        no-var
+  33:35  error  Infix operators must be spaced                  space-infix-ops
+  34:3   error  Unexpected var, use let or const instead        no-var
+  35:36  error  Unexpected function expression                  prefer-arrow-callback
+  36:5   error  Unexpected var, use let or const instead        no-var
+  37:1   error  Line 37 exceeds the maximum line length of 100  max-len
+  37:5   error  Unexpected var, use let or const instead        no-var
+  37:17  error  Unexpected string concatenation                 prefer-template
+  38:29  error  Unexpected function expression                  prefer-arrow-callback
+  38:43  error  'rows' is defined but never used                no-unused-vars
+  39:20  error  Unexpected string concatenation                 prefer-template
 
-✖ 30 problems (27 errors, 3 warnings)
+✖ 32 problems (32 errors, 0 warnings)
 ```
 
-それでも30個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
+それでも32個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
 
 16個が`Unexpected var, use let or const instead`というエラーが表示されています。
 
 これは`var`なんか使わずに`let`か`const`使えよという意味です。
 
-`app.js`を開いてください。
+`routes/boards.js`を開いてください。
 
 ```JavaScript
 var express = require('express');
-var engine = require('ejs-locals');
-var path = require('path');
-var logger = require('morgan');
-var cookieParser = require('cookie-parser');
-var bodyParser = require('body-parser');
-var session = require('express-session');
+var router = express.Router();
+var moment = require('moment');
+var multer = require('multer');
+var connection = require('../mysqlConnection');
+var upload = multer({ dest: './public/images/uploads/' });
+var cloudinary = require('cloudinary');
+cloudinary.config({
+  cloud_name: '[CLOUD_NAME]',
+  api_key: '[API_KEY]',
+  api_secret: '[API_SECRET]'
+});
 
-var routes = require('./routes/index');
-var users = require('./routes/users');
-var boards = require('./routes/boards');
-var register = require('./routes/register');
-var login = require('./routes/login');
-var logout = require('./routes/logout');
+router.get('/:board_id', function(req, res) {
+  var boardId = req.params.board_id;
+  var getBoardQuery = 'SELECT * FROM boards WHERE board_id = ' + boardId;
+  var getMessagesQuery = 'SELECT M.message, M.image_path, ifnull(U.user_name, \'名無し\') AS user_name, DATE_FORMAT(M.created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM messages M LEFT OUTER JOIN users U ON M.user_id = U.user_id WHERE M.board_id = ' + boardId + ' ORDER BY M.created_at ASC';
+  connection.query(getBoardQuery, function(err, board) {
+    connection.query(getMessagesQuery, function(err, messages) {
+      res.render('board', {
+        title: board[0].title,
+        board: board[0],
+        messageList: messages
+      });
+    });
+  });
+});
 
-var setUser = require('./setUser');
+router.post('/:board_id', upload.single('image_file'), function(req, res) {
+  var path = req.file.path;
+  var message = req.body.message;
+  var boardId = req.params.board_id;
+  var userId = req.session.user_id? req.session.user_id: 0;
+  var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+  cloudinary.uploader.upload(path, function(result) {
+    var imagePath = result.url;
+    var query = 'INSERT INTO messages (image_path, message, board_id, user_id, created_at) VALUES ("' + imagePath + '", ' + '"' + message + '", ' + '"' + boardId + '", ' + '"' + userId + '", ' + '"' + createdAt + '")';
+    connection.query(query, function(err, rows) {
+      res.redirect('/boards/' + boardId);
+    });
+  });
+});
 
-var app = express();
-// 中略
-
-
-
-// 中略
-app.use(function(req, res, next) {
-  var err = new Error('Not Found');
-  err.status = 404;
-// 中略
+module.exports = router;
 ```
 
-見事に`var`しかありません。この変数は基本的に変更するものではないため、`const`に変更しましょう。
+確かに`var`しかありません。この変数は基本的に変更するものではないため、`const`に変更しましょう。
 
-`app.js`を以下のように書き換えます。
+`routes/boards.js`を以下のように書き換えます。
 
 ```JavaScript
 const express = require('express');
