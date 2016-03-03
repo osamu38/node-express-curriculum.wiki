@@ -85,8 +85,7 @@ $ eslint ./
 
 全体的にlintをかけたので、エラーの数が多くなってしまいました。
 
-では次に一番エラーの多かった`routes/boards.js`のみに対象を絞ってlintしてみましょう。
-
+では1番エラーの多かった`routes/boards.js`のみに対象を絞ってlintしてみましょう。
 
 ```
 $ eslint routes/boards.js
@@ -128,7 +127,7 @@ $ eslint routes/boards.js
 ✖ 32 problems (32 errors, 0 warnings)
 ```
 
-それでも32個もエラーが出てしまいましたが、これを1つずつ解決していきましょう。
+それでも32個もエラーが出てしまいましたが、項目毎に解決していきましょう。
 
 17個が`Unexpected var, use let or const instead`というエラーが表示されています。
 
@@ -259,9 +258,9 @@ $ eslint routes/boards.js
 ✖ 15 problems (15 errors, 0 warnings)
 ```
 
-15個に減りましたね。ここからは1つずつ潰していきます。
+15個に減りましたね。
 
-次に`Unexpected function expression`というエラーがあります。これはcallbackとかで無名関数使うならArrow Function使えよってことです。
+次に`Unexpected function expression`というエラーがあります。これは無名関数使うならArrow Function使えよという意味です。
 
 というわけで無名関数をArrow Functionに書き換えたいと思います。
 
@@ -320,11 +319,18 @@ $ eslint routes/boards.js
 ✖ 9 problems (9 errors, 0 warnings)
 ```
 
+9個に減りましたね。
+
+次に`Unexpected string concatenation`というエラーがあります。これは文字列連結使うならTemplate String使えよという意味です。
+
+というわけで文字列連結をTemplate Stringに書き換えたいと思います。
 
 
+`routes/boards.js`を以下のように書き換えます。
 
-
-
+```JavaScript
+// 中略
+```
 
 
 
