@@ -538,4 +538,4 @@ $ eslint routes/boards.js
 
 このようにしてソースコードの品質を地道に高めることによって、秩序を保つことができます。
 
-**Let's Lint!!**
+**Let's lint!!**
