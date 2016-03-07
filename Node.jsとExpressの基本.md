@@ -2,9 +2,9 @@
 
 ## 目次
 
-  1. Node.jsの基本
-  1. Expressの基本
-  1. Node.jsでの開発効率をあげるための便利なmodule、nodemon
+  * Node.jsの基本
+  * Expressの基本
+  * Node.jsでの開発効率をあげるための便利なmodule、nodemon
 
 ## Node.jsの基本
 
