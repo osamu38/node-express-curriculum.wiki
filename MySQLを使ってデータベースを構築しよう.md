@@ -2,9 +2,9 @@
 
 ## 目次
 
-  1. MySQLを導入しよう
-  1. MySQLを立ち上げよう
-  1. MySQLを使ってみよう
+  * MySQLを導入しよう
+  * MySQLを立ち上げよう
+  * MySQLを使ってみよう
 
 ## MySQLを導入しよう
 
