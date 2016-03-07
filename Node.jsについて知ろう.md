@@ -2,10 +2,10 @@
 
 ## 目次
 
-  1. Node.jsとは？
-  1. Node.jsの利点
-  1. Node.jsの欠点
-  1. Node.jsを使う上で必要な単語
+  * Node.jsとは？
+  * Node.jsの利点
+  * Node.jsの欠点
+  * Node.jsを使う上で必要な単語
 
 ## Node.jsとは？
 
