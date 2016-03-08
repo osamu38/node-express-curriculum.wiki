@@ -48,4 +48,6 @@
   <dd>双方向通信を実装するためのnode_modules。他の言語に比べてとても簡単に導入出来るため、この機能目当てにNode.jsを採用するプロジェクトも多い。</dd>
 </dl>
 
-<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsを始めてみよう</a>
+前のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E6%A7%8B%E9%80%A0%E3%82%92%E7%90%86%E8%A7%A3%E3%81%97%E3%82%88%E3%81%86">アプリケーションの構造を理解しよう</a>
+
+次のページ：<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsを始めてみよう</a>
