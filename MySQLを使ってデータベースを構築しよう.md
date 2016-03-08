@@ -121,4 +121,6 @@ MySQLを起動出来たので、実際に使ってみましょう！ここから
 
 ここまででデータベース周りの設定は終了です。お疲れさまでした。
 
-<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E6%8E%A5%E7%B6%9A%E3%81%97%E3%82%88%E3%81%86">Node.jsとデータベースを接続しよう</a>
+前のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A8Express%E3%81%AE%E5%9F%BA%E6%9C%AC">Node.jsとExpressの基本</a>
+
+次のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E6%8E%A5%E7%B6%9A%E3%81%97%E3%82%88%E3%81%86">Node.jsとデータベースを接続しよう</a>
