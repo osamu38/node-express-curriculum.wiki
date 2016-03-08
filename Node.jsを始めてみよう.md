@@ -148,4 +148,6 @@ IPアドレス（192.168.1.5 みたいなやつ）に:3000を加えたURLにス�
 
 そのあとはRequestボタンを押して双方向通信を体感してください。
 
-<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A8Express%E3%81%AE%E5%9F%BA%E6%9C%AC">Node.jsとExpressの基本</a>
+前のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9F%A5%E3%82%8D%E3%81%86">Node.jsについて知ろう</a>
+
+次のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A8Express%E3%81%AE%E5%9F%BA%E6%9C%AC">Node.jsとExpressの基本</a>
