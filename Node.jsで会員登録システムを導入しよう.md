@@ -546,4 +546,6 @@ module.exports = router;
 
 このようにして会員登録機能は実装されているというのがわかったでしょうか？ちなみにサーバーを再起動するとセッションが消えてしまうので、注意しましょう！
 
-<a href="https://github.com/osamu38/node-express-curriculum/wiki/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E6%83%85%E5%A0%B1%E3%82%92%E6%8A%95%E7%A8%BF%E3%81%AB%E7%B4%90%E4%BB%98%E3%81%91%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">ユーザー情報を投稿に紐付けてみよう</a>
+前のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/Node.js%E3%81%A7%E8%A9%B3%E7%B4%B0%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsで詳細ページを作ってみよう</a>
+
+次のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E6%83%85%E5%A0%B1%E3%82%92%E6%8A%95%E7%A8%BF%E3%81%AB%E7%B4%90%E4%BB%98%E3%81%91%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">ユーザー情報を投稿に紐付けてみよう</a>
