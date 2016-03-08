@@ -138,4 +138,6 @@ $ nodemon node-test (ディレクトリを監視)
 ##### 今後は`nodemon node-test`でサーバーを起動し、`npm install ~`するときだけ`controll + c`でサーバーを停止します。
 ##### `npm install ~`したあとは`nodemon node-test`でサーバーを起動してください。
 
-<a href="https://github.com/osamu38/node-express-curriculum/wiki/MySQL%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E6%A7%8B%E7%AF%89%E3%81%97%E3%82%88%E3%81%86">MySQLを使ってデータベースを構築しよう</a>
+前のページ：<a href="https://github.com/osamu38/node-express-socketio-sample/wiki/Node.js%E3%82%92%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Node.jsを始めてみよう</a>
+
+次のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/MySQL%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%82%92%E6%A7%8B%E7%AF%89%E3%81%97%E3%82%88%E3%81%86">MySQLを使ってデータベースを構築しよう</a>
