@@ -5,31 +5,31 @@
 ```JavaScript
 
 var userList = [
-    {
-        name: 'arata',
-        age: 26,
-        favorites: [
-            'Card Game',
-            'Basket Ball',
-            'Programming'
-        ]
-    },
-    {
-        name: 'watanabe',
-        age: 83,
-        favorites: [
-            'Tinder',
-            'The Legend of Zelda'
-        ]
-    },
-    {
-        name: 'totani',
-        age: 23,
-        favorites: [
-            'Football',
-            'Smash Bros.'
-        ]
-    }
+  {
+    name: 'arata',
+    age: 26,
+    favorites: [
+      'Card Game',
+      'Basket Ball',
+      'Programming'
+    ]
+  },
+  {
+    name: 'watanabe',
+    age: 83,
+    favorites: [
+      'Tinder',
+      'The Legend of Zelda'
+    ]
+  },
+  {
+    name: 'totani',
+    age: 23,
+    favorites: [
+      'Football',
+      'Smash Bros.'
+    ]
+  }
 ];
 ```
 
@@ -43,10 +43,10 @@ var userList = [
 
 ```JavaScript
 var user = {
-    name: 'arata',
-    say: function() {
-        console.log('Hello! My name is ' + this.name + '!');
-    }
+  name: 'arata',
+  say: function() {
+    console.log('Hello! My name is ' + this.name + '!');
+  }
 };
 user.say(); // Hello! My name is arata!
 ```
@@ -67,16 +67,16 @@ user.say(); // Hello! My name is arata!
 var calc = {};
 
 function add(x, y) {
-    return x + y;
+  return x + y;
 }
 function subtract(x, y) {
-    return x - y;
+  return x - y;
 }
 function multiply(x, y) {
-    return x * y;
+  return x * y;
 }
 function divide(x, y) {
-    return x / y;
+  return x / y;
 }
 ```
 
@@ -86,13 +86,13 @@ function divide(x, y) {
 
 ```JavaScript
 function delay(callback) {
-    console.log('delaying...');
-    setTimeout(function() {
-        callback();
-    }, 2000);
+  console.log('delaying...');
+  setTimeout(function() {
+    callback();
+  }, 2000);
 }
 delay(function() {
-    console.log('finish!!');
+  console.log('finish!!');
 });
 ```
 
@@ -112,10 +112,10 @@ delay(function() {
 
 ```JavaScript
 // 中略
-    console.log('delaying...'); // コンソールにdelaying...が表示され
-    setTimeout(function() { // 2秒後に
-        callback(); // callbackが実行される
-    }, 2000);
+  console.log('delaying...'); // コンソールにdelaying...が表示され
+  setTimeout(function() { // 2秒後に
+    callback(); // callbackが実行される
+  }, 2000);
 // 中略
 ```
 
@@ -132,9 +132,9 @@ delay(function() {
 ```JavaScript
 var bool = false;
 if (bool) {
-    console.log('真実です');
+  console.log('真実です');
 } else {
-    console.log('虚偽です');
+  console.log('虚偽です');
 }
 ```
 
