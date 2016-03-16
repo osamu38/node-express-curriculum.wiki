@@ -150,9 +150,9 @@ if (bool) {
 
 ```JavaScript
 if (条件式) {
-    // 条件式がtrueの場合の処理
+  // 条件式がtrueの場合の処理
 } else {
-    // 条件式がfalseの場合の処理
+  // 条件式がfalseの場合の処理
 }
 ```
 
@@ -165,17 +165,17 @@ if (条件式) {
 ```JavaScript
 var age = 26;
 if (age === 100) {
-    console.log('紀寿');
+  console.log('紀寿');
 } else if (age === 88) {
-    console.log('米寿');
+  console.log('米寿');
 } else if (age === 60) {
-    console.log('還暦');
+  console.log('還暦');
 } else if (age === 30) {
-    console.log('三十路');
+  console.log('三十路');
 } else if (age >= 20) {
-    console.log('成人');
+  console.log('成人');
 } else if (age < 20) {
-    console.log('未成年');
+  console.log('未成年');
 }
 ```
 
@@ -201,7 +201,7 @@ if文を使うよりも短く書けるので、是非活用してください。
 
 ```JavaScript
 for (var i = 0; i < 10; i++) {
-    console.log(i + '回目のコンソール');
+  console.log(i + '回目のコンソール');
 }
 ```
 
