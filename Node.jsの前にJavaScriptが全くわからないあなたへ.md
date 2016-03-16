@@ -158,10 +158,10 @@ var arata = ['荒田', '26', 'A', 'card'];
 
 ```JavaScript
 var arata = {
-    name: 'arata',
-    age: 26,
-    bloodType: 'A',
-    favorite: 'card'
+  name: 'arata',
+  age: 26,
+  bloodType: 'A',
+  favorite: 'card'
 };
 console.log(arata.bloodType);
 ```
@@ -180,7 +180,7 @@ console.log(arata.bloodType);
 
 ```JavaScript
 function add(x, y) {
-    return x + y;
+  return x + y;
 }
 console.log(add(11, 23));
 ```
