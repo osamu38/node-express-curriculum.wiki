@@ -187,7 +187,7 @@ if (age === 100) {
 
 ```JavaScript
 var flag = false;
-var str = (flag)? '真実です': '虚偽です';
+var str = (flag) ? '真実です' : '虚偽です';
 console.log(str);
 ```
 
