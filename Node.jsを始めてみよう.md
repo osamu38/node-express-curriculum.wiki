@@ -105,10 +105,10 @@ $ npm install socket.io --save (socket.ioをinstall)
 <script>
 var socket = io.connect();
 $('button').on('click', function() {
-    socket.emit('request');
+  socket.emit('request');
 });
 socket.on('response', function() {
-    alert('Get Response!!');
+  alert('Get Response!!');
 });
 </script>
 <!-- 中略 -->
@@ -125,9 +125,9 @@ var socketIO = require('socket.io');
 var io = socketIO.listen(server);
 
 io.on('connection', function(socket) {
-    socket.on('request', function() {
-        socket.broadcast.emit('response');
-    });
+  socket.on('request', function() {
+    socket.broadcast.emit('response');
+  });
 });
 // 中略
 ```
