@@ -103,7 +103,7 @@ boardsテーブルには`title`以外にも`created_at`というDATETIME型の�
 JavaScriptでは日付を取得することはできますが、このような形に整形するのは少し面倒なので、日付用のライブラリ<a href="http://momentjs.com/">Moment.js</a>を導入しましょう。
 
 ```
-$ npm install --save moment
+$ npm i -S moment
 ```
 
 `routes/index.js`を以下のように書き換えます。
