@@ -70,7 +70,7 @@ $ nvm use v5.5.0 (v5.5.0のNode.jsを使用)
 $ cd 任意のディレクトリ (※任意のディレクトリはデスクトップやドキュメントなどのあなたが作業しやすいディレクトリ)
 $ mkdir node-test (任意のディレクトリにnode-testというフォルダを作成)
 $ cd node-test (node-testに移動)
-$ npm install -g express-generator (グローバルでexpress-generatorを導入)
+$ npm i -g express-generator (グローバルでexpress-generatorを導入)
 $ express -e (expressの雛形アプリを作成)
 $ cd . && npm install (必要なnode_modulesをinstall)
 $ DEBUG=node-test:* npm start (アプリを立ち上げ)
@@ -89,7 +89,7 @@ $ DEBUG=node-test:* npm start (アプリを立ち上げ)
 今のままだとサーバーが起動している状態なので、サーバーを一度停止させる必要があります。サーバーを停止させる方法はターミナルで**control + c**です。
 
 ```
-$ npm install socket.io --save (socket.ioをinstall)
+$ npm i -S socket.io (socket.ioをinstall)
 ```
 
 #### クライアントからリクエストを送ろう
