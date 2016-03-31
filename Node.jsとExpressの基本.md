@@ -129,7 +129,7 @@ npmの使い方についてわかりやすく説明してある記事を見つ�
 Node.jsで開発する際にサーバーサイドのソースを更新するとその度に`control + c`でサーバーを停止させ、`DEBUG=node-test:* npm start`でサーバーを起動するのは非常に面倒です。なのでソースコードを保存した際に、自動で再起動をかけてくれるmodule、<a href="https://github.com/remy/nodemon" target="_blank">nodemon</a>を導入しましょう。
 
 ```
-$ npm install -g nodemon (nodemonをグローバルインストール)
+$ npm i -g nodemon (nodemonをグローバルインストール)
 $ nodemon node-test (ディレクトリを監視)
 ```
 
