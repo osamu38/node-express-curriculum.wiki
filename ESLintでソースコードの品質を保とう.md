@@ -398,8 +398,8 @@ router.get('/:board_id', (req, res) => {
     FROM   messages M
            LEFT OUTER JOIN users U
                         ON M.user_id = U.user_id
-    WHERE M.board_id = ${boardId}
-    ORDER BY M.created_at ASC
+    WHERE  M.board_id = ${boardId}
+    ORDER  BY M.created_at ASC
   `;
   connection.query(getBoardQuery, (err, board) => {
     connection.query(getMessagesQuery, (err, messages) => {
