@@ -36,11 +36,10 @@ $ vi .bash_profile (.bash_profileファイルを作成し、viで編集)
 
 ```
 # nvm設定
-[[ -s ~/.nvm/nvm.sh ]] && . ~/.nvm/nvm.sh
-nvm use default
-npm_dir=${NVM_PATH}_modules
-export NODE_PATH=$npm_dir
-
+if [ -e $(brew --prefix nvm)/nvm.sh ]; then
+  export NVM_DIR="${HOME}/.nvm"
+  source $(brew --prefix nvm)/nvm.sh
+fi
 ```
 
 ↑を`.bash_profile`にコピペ
