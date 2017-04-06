@@ -101,7 +101,7 @@ res.render('index', { title: 'Express' });
 
 このように表示されます。このように動的な値を表示できるViewファイルをtemplate engineと呼びます。
 
-ちなみに今回は<a href="http://ejs.co/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。僕的にはECTはパフォーマンスが良いのでオススメですね！
+ちなみに今回は<a href="http://ejs.co/" target="_blank">EJS</a>というtemplate engineを使っていますが、他にも種類はたくさんあり、<a href="http://jade-lang.com/" tarfet="_blank">Jade</a>や<a href="http://ectjs.com/">ECT</a>等があります。
 
 #### app.js（サーバーサイド）
 `app.js`はExpressの設定周りを担っています。ここでは書ききれないほど色々なことをしています。template engineの定義などもここでやっています。
@@ -133,7 +133,7 @@ $ npm i -g nodemon (nodemonをグローバルインストール)
 $ nodemon node-test (ディレクトリを監視)
 ```
 
-実は<a href="http://gulpjs.com/" target="_blank">gulp</a>というNode.js製のタスクランナーを導入すると、ソースコードを保存した際にサーバーを再起動させ、その後ブラウザを自動でリロードをすることも可能です。もし興味があれば<a href="https://github.com/nabeliwo" target="_blank">なべちゃん</a>が書いた記事、<a href="http://engineer.blue-corporation.jp/dev/gulp-nodemon-browser-sync/" target="_blank">gulpでnodemonとbrowser-syncを使ってサーバーの再起動からのブラウザ更新(ライブリロード)をする</a>を参考にしてみてください。
+実は<a href="http://gulpjs.com/" target="_blank">gulp</a>というNode.js製のタスクランナーを導入すると、ソースコードを保存した際にサーバーを再起動させ、その後ブラウザを自動でリロードをすることも可能です。
 
 ##### 今後は`nodemon node-test`でサーバーを起動し、`npm install ~`するときだけ`controll + c`でサーバーを停止します。
 ##### `npm install ~`したあとは`nodemon node-test`でサーバーを起動してください。
