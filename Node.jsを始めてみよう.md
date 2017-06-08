@@ -36,9 +36,8 @@ $ vi .bash_profile (.bash_profileファイルを作成し、viで編集)
 
 ```
 # nvm設定
-if [ -e $(brew --prefix nvm)/nvm.sh ]; then
-  export NVM_DIR="${HOME}/.nvm"
-  source $(brew --prefix nvm)/nvm.sh
+if [[ -s ~/.nvm/nvm.sh ]];
+ then source ~/.nvm/nvm.sh
 fi
 ```
 
