@@ -137,7 +137,7 @@ router.post('/', function(req, res, next) {
   var emailExistsQuery = 'SELECT * FROM users WHERE email = "' + email + '" LIMIT 1'; // 追加
   var registerQuery = 'INSERT INTO users (user_name, email, password, created_at) VALUES ("' + userName + '", ' + '"' + email + '", ' + '"' + password + '", ' + '"' + createdAt + '")'; // 変更
   connection.query(emailExistsQuery, function(err, email) {
-    var emailExists = email.length === 1;
+    var emailExists = email.length;
     if (emailExists) {
       res.render('register', {
         title: '新規会員登録',
@@ -157,7 +157,7 @@ router.post('/', function(req, res, next) {
 
 これはPOSTされたメールアドレスと一致するユーザー情報を1件返すクエリーです。
 
-そして次の行で`var emailExists = email.length === 1;`とありますが、`email`の配列の要素が1件ある（既に同じメールアドレスが存在する）場合に`emailExists`は`true`になり、そうでない（同じメールアドレスが存在しない）場合は`false`になります。
+そして次の行で`var emailExists = email.length;`とありますが、`email`の配列の要素がある（既に同じメールアドレスが存在する）場合に`emailExists`は`true`になり、そうでない（同じメールアドレスが存在しない）場合は`false`になります。
 
 つまりこの下のif文は
 
