@@ -13,12 +13,10 @@
 
 ## Node.jsの利点
 
-+ 他の言語と比べ、双方向通信が得意
 + 既にJavaScriptを勉強している人だと勉強コストが低い
 + クライアントとソースを共有できる
 + 導入コストが低い
 + コンパイルする必要がない
-+ 割と簡単
 + **超面白い**
 
 ## Node.jsの欠点
@@ -27,7 +25,7 @@
 + 非同期処理がやたら多い（コールバック地獄問題）
 + 技術者が少ない
 + ドキュメントが少ない
-+ Node.js単体の案件が少ない
++ Node.js単体のお仕事が少ない
 
 ## Node.jsを使う上で必要な単語
 
@@ -41,11 +39,11 @@
   <dt>package.json</dt>
   <dd>Node.jsの開発に必要な情報が記述された設定ファイル。</dd>
   <dt>.bash_profile</dt>
-  <dd>.bash_profileはTerminalを起動時に.bash_profileに記述されているShellScriptを実行してくれる。nvmはターミナル起動時だとpathが通っていないので使えないが、.bash_profileに記述するばいける。便利。</dd>
+  <dd>.bash_profileはTerminalを起動時に.bash_profileに記述されているShellScriptを実行してくれる。nvmはターミナル起動時だとpathが通っていないので使えないが、.bash_profileに記述するばいける。</dd>
   <dt>Express</dt>
   <dd>Node.js Web Application Framework。大した機能はないが、導入が非常に簡単でわかりやすい。おそらくNode.jsで一番使われているFramework。このカリキュラムではExpressを使用する。</dd>
   <dt>Socket.IO</dt>
-  <dd>双方向通信を実装するためのnode_modules。他の言語に比べてとても簡単に導入出来るため、この機能目当てにNode.jsを採用するプロジェクトも多い。</dd>
+  <dd>双方向通信を実装するためのnode_modules。</dd>
 </dl>
 
 前のページ：<a href="https://github.com/osamu38/node-express-curriculum/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E6%A7%8B%E9%80%A0%E3%82%92%E7%90%86%E8%A7%A3%E3%81%97%E3%82%88%E3%81%86">アプリケーションの構造を理解しよう</a>
