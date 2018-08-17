@@ -53,13 +53,13 @@ $ nvm ls-remote (Node.jsのバージョンを一覧で表示)
   .
   .
   .
-  v5.4.0
-  v5.4.1
-  v5.5.0
+  v10.7.0
+  v10.8.0
+  v10.9.0
 
-$ nvm install v5.5.0 (v5.5.0のNode.jsをinstall)
-$ nvm alias default v5.5.0 (defaultで使用するNode.jsを設定)
-$ nvm use v5.5.0 (v5.5.0のNode.jsを使用)
+$ nvm install v10.9.0 (v10.9.0のNode.jsをinstall)
+$ nvm alias default v10.9.0 (defaultで使用するNode.jsを設定)
+$ nvm use v10.9.0 (v10.9.0のNode.jsを使用)
 ```
 
 ## Expressを導入しよう
