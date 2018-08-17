@@ -17,11 +17,11 @@
 <!-- 中略 -->
 <body>
 <div class="wrapper">
-    <form action="/" method="post" class="board-form">
-        タイトル: <input type="text" name="title" class="input" required><br>
-        <br>
-        <button type="submit" class="submit">ボード作成</button>
-    </form>
+  <form action="/" method="post" class="board-form">
+    タイトル: <input type="text" name="title" class="input" required><br>
+    <br>
+    <button type="submit" class="submit">ボード作成</button>
+  </form>
 </div>
 </body>
 <!-- 中略 -->
