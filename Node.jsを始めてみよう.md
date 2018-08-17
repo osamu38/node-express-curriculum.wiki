@@ -142,7 +142,7 @@ io.on('connection', function(socket) {
 
 ![](https://raw.githubusercontent.com/osamu38/node-express-socketio-sample/master/images/network.png)
 
-IPアドレス（192.168.1.5 みたいなやつ）に:3000を加えたURLにスマートフォンからアクセス！
+IPアドレス（192.168.1.5 みたいなやつ）に:3000を加えたURL（192.168.1.5:3000）にスマートフォンからアクセス！
 
 そのあとはRequestボタンを押して双方向通信を体感してください。
 
