@@ -98,7 +98,7 @@ $ npm i -S socket.io (socket.ioをinstall)
 <!-- 中略 -->
 <p>Welcome to <%= title %></p>
 <button>Request!!</button>
-<script src="https://code.jquery.com/jquery-2.1.3.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
 <script>
 var socket = io.connect();
