@@ -35,9 +35,9 @@
   <dt>npm</dt>
   <dd>Node Package Managerの略。後述するnode_modulesを管理するためのコマンド。Node.jsを導入することで使用できる。<code>npm install</code>を叩くことでpackage.jsonに記述されているnode_modulesをinstallする。</dd>
   <dt>node_modules</dt>
-  <dd>Node.jsの開発に必要なモジュールのこと。</dd>
+  <dd>Node.jsでの開発及び実行に必要なモジュールのこと。</dd>
   <dt>package.json</dt>
-  <dd>Node.jsの開発に必要な情報が記述された設定ファイル。</dd>
+  <dd>Node.jsでの開発及び実行に必要な情報が記述された設定ファイル。</dd>
   <dt>.bash_profile</dt>
   <dd>.bash_profileはTerminalを起動時に.bash_profileに記述されているShellScriptを実行してくれる。nvmはターミナル起動時だとpathが通っていないので使えないが、.bash_profileに記述するばいける。</dd>
   <dt>Express</dt>
