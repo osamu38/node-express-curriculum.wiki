@@ -8,7 +8,7 @@
 
 ## MySQLを導入しよう
 
-MySQLを導入したいと思います。既にMySQLかMAMP~~（死語）~~をinstallしている人は導入を省いてください。
+MySQLを導入したいと思います。既にMySQLかMAMP ~~（死語）~~ をinstallしている人は導入を省いてください。
 
 ```
 $ brew install mysql
